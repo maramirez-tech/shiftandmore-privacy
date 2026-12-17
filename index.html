@@ -9,9 +9,12 @@
   <meta property="og:title" content="Shift &amp; More · Calendario de turnos y agenda">
   <meta property="og:description" content="Consulta tus turnos y tus planes de un vistazo.">
   <title>Shift &amp; More · Calendario de turnos y agenda</title>
+  <link rel="alternate" hreflang="es" href="./">
+  <link rel="alternate" hreflang="en" href="en/">
   <link rel="icon" href="assets/shift-more.png">
-  <link rel="stylesheet" href="styles.css">
-  <script src="demo.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="demo-languages.js" defer></script>
+  <script src="demo.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -21,6 +24,7 @@
       <a href="#funciones">Funciones</a>
       <a href="#privacidad">Privacidad</a>
       <a class="nav-demo" href="#demo">Ver el calendario</a>
+      <a class="language-link" href="en/" lang="en" hreflang="en">English</a>
     </nav>
   </header>
 
@@ -34,16 +38,16 @@
           <a class="button" href="#demo">Probar el calendario <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="#funciones">Ver funciones <span aria-hidden="true">↓</span></a>
         </div>
+        <p class="availability">Próximamente en Google Play</p>
       </div>
       <div class="demo-stage" id="demo">
         <section class="product" aria-label="Demo interactiva del calendario">
-          <div class="demo-brand"><img src="assets/shift-more.png" width="26" height="26" alt=""> Shift &amp; More <button id="demo-help" class="demo-tool" type="button">Ayuda</button></div>
+          <div class="demo-brand"><img src="assets/shift-more.png" width="26" height="26" alt=""> Shift &amp; More <button id="demo-shifts" class="demo-tool" type="button">Mis turnos</button></div>
           <div class="demo-tools" aria-label="Herramientas del calendario">
             <button type="button" class="demo-tool" id="demo-calendars">Calendarios</button>
-            <button type="button" class="demo-tool" id="demo-shifts">Mis turnos</button>
-            <button type="button" class="demo-tool" id="demo-year">Año</button>
             <button type="button" class="demo-tool" id="demo-stats">Estadísticas</button>
-            <button type="button" class="demo-tool" id="demo-export">Exportar .ics</button>
+            <button type="button" class="demo-tool" id="demo-year">Año</button>
+            <button type="button" class="demo-tool" id="demo-today">Hoy</button>
           </div>
           <div class="month-nav">
             <h2 id="month-title">Diciembre de 2026</h2>
@@ -55,21 +59,16 @@
           <div class="demo-tools demo-paint" aria-label="Modo del calendario">
             <button type="button" class="demo-tool" id="demo-agenda" aria-pressed="true">Ver agenda</button>
             <button type="button" class="demo-tool" id="demo-paint" aria-pressed="false">Pintar turnos</button>
-            <button type="button" class="demo-tool" id="demo-undo" disabled>Deshacer</button>
           </div>
           <div class="demo-tools" id="demo-brushes" aria-label="Elige un color para pintar" hidden></div>
+          <p class="demo-caption" id="demo-caption">Toca un día para abrir su agenda.</p>
           <div class="calendar">
             <div class="weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
             <div class="days" id="calendar-days" role="group" aria-labelledby="month-title"></div>
           </div>
           <noscript><p>Activa JavaScript para explorar el calendario de ejemplo.</p></noscript>
           <div class="day-detail" id="day-detail" aria-live="polite"></div>
-          <div class="demo-tools day-tools" aria-label="Acciones del día">
-            <button type="button" class="demo-tool" id="demo-add-shift">Añadir turno</button>
-            <button type="button" class="demo-tool" id="demo-appointment">Añadir cita</button>
-            <button type="button" class="demo-tool" id="demo-alarm">Añadir alarma</button>
-            <button type="button" class="demo-tool" id="demo-photo">Foto del día</button>
-          </div>
+          <p class="demo-caption demo-disclaimer">Demo con datos ficticios. Los avisos y la cámara se simulan.</p>
         </section>
       </div>
     </section>
@@ -114,7 +113,7 @@
         </article>
         <article>
           <div class="symbol" aria-hidden="true">?</div>
-          <h3>Ayuda paso a paso</h3>
+          <h3>Ayuda paso a paso en la app</h3>
           <p>Practica con ejemplos y flechas que señalan los controles. Puedes ensayar sin cambiar tus calendarios ni tus citas.</p>
         </article>
       </div>

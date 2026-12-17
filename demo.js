@@ -6,7 +6,7 @@ let shifts = {
   duty: { label: 'Guardia', color: '#edb7d1' },
 };
 
-const months = [
+const sampleMonths = [
   {
     year: 2026, month: 10, selected: 26,
     assignments: {
@@ -51,9 +51,25 @@ Object.assign(shifts.night, { start:'22:00', end:'08:00', price:120, unit:'shift
 Object.assign(shifts.duty, { start:'08:00', end:'20:00', price:140, unit:'shift' });
 Object.assign(shifts.off, { start:'08:00', end:'15:00', price:0, unit:'shift', free:true });
 
-const monthFormat = new Intl.DateTimeFormat('es-ES', { month:'long', year:'numeric', timeZone:'UTC' });
-const dayFormat = new Intl.DateTimeFormat('es-ES', { weekday:'long', day:'numeric', month:'long', timeZone:'UTC' });
-const euros = new Intl.NumberFormat('es-ES', { style:'currency', currency:'EUR' });
+const months = Array.from({length:24}, (_, index) => {
+  const year = 2026 + Math.floor(index / 12);
+  const month = index % 12;
+  return sampleMonths.find(seed => seed.year === year && seed.month === month)
+    ?? {year, month, selected:1, assignments:{}, appointments:{}};
+});
+const locale = document.documentElement.lang === 'en' ? 'en-GB' : 'es-ES';
+const t = value => locale === 'en-GB' && Object.hasOwn(window.demoEnglish, value)
+  ? window.demoEnglish[value] : value;
+for (const type of Object.values(shifts)) type.label = t(type.label);
+for (const month of sampleMonths) {
+  for (const events of Object.values(month.appointments)) {
+    for (const event of events) event[1] = t(event[1]);
+  }
+}
+const monthFormat = new Intl.DateTimeFormat(locale, { month:'long', year:'numeric', timeZone:'UTC' });
+const shortMonth = new Intl.DateTimeFormat(locale, { month:'long', timeZone:'UTC' });
+const dayFormat = new Intl.DateTimeFormat(locale, { weekday:'long', day:'numeric', month:'long', timeZone:'UTC' });
+const euros = new Intl.NumberFormat(locale, { style:'currency', currency:'EUR' });
 const get = id => document.getElementById(id);
 const title = get('month-title');
 const days = get('calendar-days');
@@ -62,15 +78,15 @@ const previous = get('previous');
 const next = get('next');
 const dialog = get('demo-dialog');
 const dialogContent = get('dialog-content');
-const defaultRules = { credit:600, bonus:0, sunday:false, holiday:'', template:'general', color:'#315d4c' };
+const defaultRules = { credit:600, bonus:0, bonusMode:'none', sunday:false, holidays:[], template:'general', color:'#315d4c' };
 const seedShifts = structuredClone(shifts);
-const calendars = [{ name:'Calendario de ejemplo', months, types:shifts, rules:{...defaultRules} }];
+const calendars = [{ name:t('Calendario de ejemplo'), months, types:shifts, rules:{...defaultRules} }];
 let calendarIndex = 0;
-let monthIndex = 1;
+let monthIndex = 11;
 let selected = 16;
 let paint = false;
-let brush = 'night';
-let history = [];
+let brush = 'morning';
+let lastPaint;
 let tonePlayer;
 const active = () => calendars[calendarIndex];
 const period = () => active().months[monthIndex];
@@ -91,21 +107,24 @@ function element(tag, value, className) {
 }
 
 function control(label, action) {
-  const button = element('button', label, 'demo-tool');
+  const button = element('button', t(label), 'demo-tool');
   button.type = 'button';
   button.addEventListener('click', action);
   return button;
 }
 
 function notify(message) {
-  get('demo-feedback').textContent = message;
+  get('demo-feedback').textContent = t(message);
 }
 
 function openPanel(heading, ...children) {
-  get('dialog-title').textContent = heading;
+  const title = get('dialog-title');
+  title.tabIndex = -1;
+  title.textContent = t(heading);
   dialogContent.replaceChildren(...children);
   notify('');
   if (!dialog.open) dialog.showModal();
+  title.focus();
 }
 
 function dot(color) {
@@ -124,47 +143,81 @@ function fillFor(types) {
 }
 
 function showDay() {
-  const month = period();
   for (const button of days.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(Number(button.dataset.day) === selected));
   }
-  const heading = element('strong', capitalize(dayFormat.format(Date.UTC(month.year, month.month, selected))));
+  const heading = element('strong', selectedDayLabel());
+  detail.replaceChildren(heading, dayEntries(false));
+  detail.hidden = paint;
+  if (!paint) {
+    const open = control('Abrir día', dayPanel);
+    open.classList.add('demo-summary-open');
+    detail.append(open);
+  }
+}
+
+function selectedDayLabel() {
+  const month = period();
+  return capitalize(dayFormat.format(Date.UTC(month.year, month.month, selected)));
+}
+
+function shiftsOn(month, day) {
+  return (month.assignments[day] ?? []).filter(id => shifts[id])
+    .sort((left, right) => shifts[left].start.localeCompare(shifts[right].start));
+}
+
+function dayEntries(interactive) {
+  const month = period();
   const list = element('ul', undefined, 'detail-list');
   const currentDay = selected;
-  for (const type of month.assignments[selected] ?? []) {
+  for (const type of shiftsOn(month, selected)) {
     const item = element('li');
-    const edit = element('button', shifts[type].label);
-    edit.type = 'button';
-    edit.addEventListener('click', () => editAssignment(type));
-    item.append(dot(shifts[type].color), edit);
+    item.append(dot(shifts[type].color));
+    if (interactive) {
+      const shift = shifts[type];
+      item.append(control(shift.label + (shift.free ? '' : ' · ' + shift.start + '–' + shift.end), () => editAssignment(type)));
+    } else item.append(shifts[type].label);
     list.append(item);
   }
   for (const [index, [time, name, kind]] of (month.appointments[selected] ?? []).entries()) {
     const item = element('li');
-    const edit = element('button', time + ' · ' + name + (kind === 'alarm' ? ' · Alarma' : ''));
-    edit.type = 'button';
-    edit.addEventListener('click', () => editEvent(currentDay, index, kind === 'alarm'));
-    item.append(edit);
+    const label = time + ' · ' + name + (kind === 'alarm' ? ' · ' + t('Alarma') : '');
+    item.append(interactive ? control(label, () => editEvent(currentDay, index, kind === 'alarm')) : label);
     list.append(item);
   }
   if (month.photos?.[selected]) {
     const item = element('li');
-    item.append(control('Ver foto', photoPanel));
+    item.append(interactive ? control('Ver foto', photoPanel) : t('Foto'));
     list.append(item);
   }
-  if (!list.children.length) list.append(element('li', 'Sin turnos ni citas'));
-  detail.replaceChildren(heading, list);
+  if (!list.children.length) list.append(element('li', t('Sin turnos ni citas')));
+  return list;
+}
+
+function dayPanel() {
+  const actions = element('div', undefined, 'demo-day-actions');
+  actions.append(
+    control('Añadir turno', () => editAssignment()),
+    control('Añadir cita', () => editEvent(selected)),
+    control('Añadir alarma', () => editEvent(selected, undefined, true)),
+    control('Foto del día', photoPanel),
+  );
+  openPanel(selectedDayLabel(), dayEntries(true), actions);
 }
 
 function repaint(month, day, replacement) {
-  history.push({ month, day, old:[...(month.assignments[day] ?? [])] });
+  if (paint) lastPaint = { month, day, old:[...(month.assignments[day] ?? [])] };
   month.assignments[day] = replacement;
   renderMonth();
 }
 
 function chooseDay(day) {
   selected = day;
-  if (!paint) return showDay();
+  if (!paint) {
+    showDay();
+    dayPanel();
+    return;
+  }
   const month = period();
   const assigned = month.assignments[day] ?? [];
   const nextTypes = brush === null ? [] : assigned.includes(brush)
@@ -179,7 +232,9 @@ function renderBrushes() {
   brushes.hidden = !paint;
   get('demo-agenda').setAttribute('aria-pressed', String(!paint));
   get('demo-paint').setAttribute('aria-pressed', String(paint));
-  get('demo-undo').disabled = history.length === 0;
+  get('demo-caption').textContent = t(paint
+    ? 'Elige un turno y toca las fechas. Toca otra vez para quitarlo.'
+    : 'Toca un día para abrir su agenda.');
   if (!paint) return;
   const options = Object.entries(shifts).map(([id, type]) => {
     const item = control(type.label, () => { brush = id; renderBrushes(); });
@@ -191,12 +246,17 @@ function renderBrushes() {
   const eraser = control('Borrador', () => { brush = null; renderBrushes(); });
   eraser.setAttribute('aria-pressed', String(brush === null));
   brushes.replaceChildren(...options, eraser);
+  if (lastPaint) brushes.append(control('Deshacer último toque', undoPaint));
 }
 
 function renderMonth() {
   const current = period();
   title.textContent = capitalize(monthFormat.format(Date.UTC(current.year, current.month)));
-  get('demo-calendars').textContent = active().name;
+  get('demo-calendars').replaceChildren(dot(active().rules.color), element('span', active().name));
+  const minutes = Object.values(current.assignments).flat().reduce((sum, id) => sum + netMinutes(shifts[id]), 0);
+  const stats = get('demo-stats');
+  stats.textContent = t('{hours} planificadas').replace('{hours}', duration(minutes));
+  stats.setAttribute('aria-label', t('Estadísticas') + ' · ' + stats.textContent);
   previous.disabled = monthIndex === 0;
   next.disabled = monthIndex === active().months.length - 1;
 
@@ -213,7 +273,7 @@ function renderMonth() {
       fragment.append(empty);
       continue;
     }
-    const types = (current.assignments[day] ?? []).map(type => shifts[type]).filter(Boolean);
+    const types = shiftsOn(current, day).map(type => shifts[type]);
     const events = current.appointments[day] ?? [];
     const button = element('button', undefined, 'day');
     button.type = 'button';
@@ -225,8 +285,11 @@ function renderMonth() {
       ...events.map(([time, name]) => time + ' ' + name),
     ].join(', '));
     button.append(element('b', day));
-    if (events.length) button.append(element('span', events[0][1], 'appointment'));
-    if (current.photos?.[day]) button.append(element('span', 'Foto', 'appointment'));
+    for (const [time, name] of events.slice(0, 3)) {
+      button.append(element('span', time + ' ' + name, 'appointment'));
+    }
+    if (events.length > 3) button.append(element('span', '+' + (events.length - 3)));
+    if (current.photos?.[day]) button.append(element('span', t('Foto'), 'appointment'));
     button.addEventListener('click', () => chooseDay(day));
     fragment.append(button);
   }
@@ -236,28 +299,58 @@ function renderMonth() {
   showDay();
 }
 
-function moveMonth(index) {
+function moveMonth(index, day = selected) {
   monthIndex = index;
-  selected = period().selected;
+  const month = period();
+  selected = Math.min(day, new Date(Date.UTC(month.year, month.month + 1, 0)).getUTCDate());
   renderMonth();
 }
 
-function showYear() {
-  const list = element('div', undefined, 'demo-tools');
+function showYear(year = period().year) {
+  const navigation = element('div', undefined, 'demo-tools');
+  const last = control('Año anterior', () => showYear(year - 1));
+  const upcoming = control('Año siguiente', () => showYear(year + 1));
+  last.disabled = year === 2026;
+  upcoming.disabled = year === 2027;
+  navigation.append(last, upcoming);
+  const list = element('div', undefined, 'demo-year-grid');
   for (const [index, month] of active().months.entries()) {
-    list.append(control(capitalize(monthFormat.format(Date.UTC(month.year, month.month))), () => {
-      moveMonth(index);
+    if (month.year !== year) continue;
+    const tile = control(capitalize(shortMonth.format(Date.UTC(month.year, month.month))), () => {
+      moveMonth(index, 1);
       dialog.close();
-    }));
+    });
+    tile.classList.add('demo-year-month');
+    const mini = element('span', undefined, 'demo-mini-grid');
+    mini.setAttribute('aria-hidden', 'true');
+    const start = (new Date(Date.UTC(year, month.month, 1)).getUTCDay() + 6) % 7;
+    const end = new Date(Date.UTC(year, month.month + 1, 0)).getUTCDate();
+    for (let day = 1 - start; day <= 42 - start; day++) {
+      const cell = element('i');
+      if (day > 0 && day <= end) {
+        const colors = shiftsOn(month, day).map(type => shifts[type]);
+        const fill = fillFor(colors);
+        if (fill) cell.style.setProperty('--fill', fill);
+      } else cell.style.visibility = 'hidden';
+      mini.append(cell);
+    }
+    tile.append(mini);
+    list.append(tile);
   }
-  openPanel('Vista anual', element('p', 'Elige uno de los meses disponibles en la demo.'), list);
+  openPanel(t('Vista anual') + ' · ' + year, navigation, list);
 }
 
 function editor(markup, submit) {
   const form = element('form', undefined, 'demo-form');
   form.innerHTML = markup;
+  const labels = document.createTreeWalker(form, NodeFilter.SHOW_TEXT);
+  while (labels.nextNode()) {
+    const node = labels.currentNode;
+    const label = node.nodeValue.trim();
+    if (label) node.nodeValue = node.nodeValue.replace(label, t(label));
+  }
   const choices = element('div', undefined, 'demo-tools');
-  const save = element('button', 'Guardar', 'demo-tool');
+  const save = element('button', t('Guardar'), 'demo-tool');
   save.type = 'submit';
   choices.append(save);
   form.append(choices);
@@ -295,7 +388,7 @@ function editAssignment(existing) {
     }));
   }
   if (!select.options.length) {
-    openPanel('Añadir turno', element('p', 'Crea primero un tipo de turno.'), control('Mis turnos', listShifts));
+    openPanel('Añadir turno', element('p', t('Crea primero un tipo de turno.')), control('Mis turnos', listShifts));
     return;
   }
   openPanel(existing ? 'Cambiar turno' : 'Añadir turno', form);
@@ -306,7 +399,7 @@ function listShifts() {
   for (const [id, type] of Object.entries(shifts)) {
     const item = element('li');
     const name = element('span');
-    name.append(dot(type.color), type.label + (type.free ? ' · Sin horas' : ' · ' + type.start + '–' + type.end));
+    name.append(dot(type.color), type.label + (type.free ? ' · ' + t('Sin horas') : ' · ' + type.start + '–' + type.end));
     item.append(name, control('Editar', () => editShift(id)));
     list.append(item);
   }
@@ -354,8 +447,16 @@ function editShift(id) {
     },
   );
   setFields(form, {...type, split:Boolean(type.secondStart), module:type.module ?? 60});
+  const secondFields = ['secondStart', 'secondEnd'].map(name => form.elements.namedItem(name));
+  const moduleField = form.elements.namedItem('module');
+  function showRelevantFields() {
+    for (const field of secondFields) field.closest('label').hidden = !form.elements.namedItem('split').checked;
+    moduleField.closest('label').hidden = form.elements.namedItem('unit').value !== 'module';
+  }
+  form.addEventListener('change', showRelevantFields);
+  showRelevantFields();
   if (id) choices.append(control('Eliminar', () => {
-    openPanel('Eliminar tipo de turno', element('p', '¿Quieres eliminar este tipo y sus asignaciones de la demo?'),
+    openPanel('Eliminar tipo de turno', element('p', t('¿Quieres eliminar este tipo y sus asignaciones de la demo?')),
       control('Volver', () => editShift(id)), control('Sí, eliminar', () => {
         for (const month of active().months) {
           for (const day of Object.keys(month.assignments)) {
@@ -364,7 +465,7 @@ function editShift(id) {
         }
         delete shifts[id];
         if (brush === id) brush = Object.keys(shifts)[0] ?? null;
-        history = [];
+        lastPaint = null;
         renderMonth();
         listShifts();
       }));
@@ -397,9 +498,9 @@ function editEvent(day, index, alarm = false) {
   const saved = current.appointments[day]?.[index];
   const [form, choices] = editor(
     '<label class="wide">Título<input name="name" required maxlength="80"></label>' +
-    '<label>Fecha<input name="date" type="date" min="2026-11-01" max="2027-01-31" required></label>' +
+    '<label>Fecha<input name="date" type="date" min="2026-01-01" max="2027-12-31" required></label>' +
     '<label>Hora<input name="time" type="time" required></label>' +
-    '<label>Recordatorio<select name="notice"><option value="">Sin recordatorio</option><option value="0">En el momento</option><option value="10">10 minutos antes</option><option value="30">30 minutos antes</option></select></label>' +
+    '<label>Recordatorio<select name="notice"><option value="">Sin recordatorio</option><option value="0">En el momento</option><option value="5">5 min antes</option><option value="15">15 min antes</option><option value="30">30 min antes</option><option value="60">60 min antes</option><option value="120">120 min antes</option><option value="1440">1 día antes</option></select></label>' +
     '<label>Sonido<select name="tone"><option value="soft">Suave</option><option value="classic">Clásico</option><option value="bright">Intenso</option></select></label>',
     (values) => {
       const [year, month, dayOfMonth] = values.get('date').split('-').map(Number);
@@ -421,14 +522,24 @@ function editEvent(day, index, alarm = false) {
     name:saved?.[1], date:isoDay(current, day), time:saved?.[0] ?? '17:00',
     notice:saved?.[3] ?? (alarm ? '0' : ''), tone:saved?.[4] ?? 'soft',
   });
-  choices.append(control('Escuchar tono', () => playTone(form.elements.namedItem('tone').value)));
+  const tone = form.elements.namedItem('tone');
+  const reminder = form.elements.namedItem('notice');
+  if (alarm) reminder.options[0].remove();
+  const preview = control('Escuchar tono', () => playTone(tone.value));
+  const showTone = () => {
+    tone.closest('label').hidden = !alarm && reminder.value === '';
+    preview.hidden = tone.closest('label').hidden;
+  };
+  reminder.addEventListener('change', showTone);
+  showTone();
+  choices.append(preview);
   if (saved) choices.append(control('Eliminar', () => {
     current.appointments[day].splice(index, 1);
     renderMonth();
     dialog.close();
   }));
   openPanel(alarm ? 'Alarma' : 'Cita personal', form,
-    element('p', 'Aquí puedes escuchar los tonos. En la app puedes programar avisos y elegir un sonido propio.'));
+    element('p', t('Aquí puedes escuchar los tonos. En la app puedes programar avisos y elegir un sonido propio.')));
 }
 
 function photoPanel() {
@@ -437,7 +548,7 @@ function photoPanel() {
   const photos = month.photos ??= {};
   const actions = element('div', undefined, 'demo-tools');
   const current = photos[day];
-  const preview = element('div', current === 2 ? 'Imagen de ejemplo 2' : 'Imagen de ejemplo 1', 'demo-photo');
+  const preview = element('div', t(current === 2 ? 'Imagen de ejemplo 2' : 'Imagen de ejemplo 1'), 'demo-photo');
   preview.hidden = !current;
   if (current === 2) preview.style.background = 'linear-gradient(160deg,#d0bde9 30%,#aed9eb 30% 65%,#c9dda9 65%)';
   actions.append(control(current ? 'Cambiar imagen de ejemplo' : 'Añadir imagen de ejemplo', () => {
@@ -450,13 +561,13 @@ function photoPanel() {
     renderMonth();
     photoPanel();
   }));
-  openPanel('Foto del día', element('p', 'La app permite elegir una foto o hacerla con la cámara. En la demo puedes probar con una imagen de ejemplo.'), preview, actions);
+  openPanel('Foto del día', element('p', t('La app permite elegir una foto o hacerla con la cámara. En la demo puedes probar con una imagen de ejemplo.')), preview, actions);
 }
 
 function switchCalendar(index) {
   calendarIndex = index;
   shifts = active().types;
-  history = [];
+  lastPaint = null;
   brush = Object.keys(shifts)[0] ?? null;
   paint = false;
   moveMonth(monthIndex);
@@ -476,23 +587,31 @@ function listCalendars() {
     item.append(name, control('Editar', () => editCalendar(index)));
     list.append(item);
   }
-  openPanel('Mis calendarios', control('Crear calendario', () => editCalendar()), list);
+  const tools = element('div', undefined, 'demo-tools');
+  tools.append(control('Crear calendario', () => editCalendar()), control('Guardar calendario (.ics)', exportPanel));
+  openPanel('Mis calendarios', list, tools);
 }
 
 function editCalendar(index) {
   const existing = calendars[index];
+  const savedRules = existing?.rules ?? defaultRules;
+  const holidays = new Set(savedRules.holidays);
   const [form, choices] = editor(
     '<label class="wide">Nombre<input name="name" required maxlength="32"></label><label>Color<input type="color" name="color"></label>' +
     '<label>Plantilla<select name="template"><option value="general">General</option><option value="nursing">Sanidad · Enfermería</option><option value="medical">Sanidad · Medicina</option><option value="hospitality">Hostelería</option><option value="logistics">Logística</option><option value="custom">Personalizado</option></select></label>' +
-    '<label>Minutos computados por 10 h de noche<input name="credit" type="number" min="0" max="3000"></label>' +
-    '<label>Extra por turno festivo (€)<input name="bonus" type="number" min="0" step=".01"></label>' +
-    '<label>Fecha festiva de ejemplo<input name="holiday" type="date"></label>' +
+    '<p class="wide">Cómputo por 10 h nocturnas</p><label>Horas<input name="creditHours" type="number" min="0" max="50" required></label><label>Minutos<input name="creditMinutes" type="number" min="0" max="59" required></label>' +
+    '<label>Cómo se paga el extra<select name="bonusMode"><option value="none">Sin extra</option><option value="shift">Importe fijo por turno</option><option value="hour">Importe por hora trabajada</option><option value="relative">Según el precio del turno</option></select></label>' +
+    '<label><span id="demo-bonus-label">Euros extra por turno</span><input name="bonus" type="number" min="0" step=".01"></label>' +
+    '<label>Festivo<input name="holiday" type="date"></label>' +
     '<label class="check"><input name="sunday" type="checkbox"> Aplicar extra los domingos</label>',
     (values) => {
       const name = values.get('name').trim();
       if (!name) return notify('Escribe un nombre para el calendario.');
-      const rules = { color:values.get('color'), template:values.get('template'), credit:Number(values.get('credit')),
-        bonus:Number(values.get('bonus')), holiday:values.get('holiday'), sunday:values.has('sunday') };
+      const credit = Number(values.get('creditHours')) * 60 + Number(values.get('creditMinutes'));
+      if (credit > 3000) return notify('El cómputo no puede superar las 50 horas.');
+      if (values.get('holiday')) holidays.add(values.get('holiday'));
+      const rules = { color:values.get('color'), template:values.get('template'), credit,
+        bonus:Number(values.get('bonus')), bonusMode:values.get('bonusMode'), holidays:[...holidays], sunday:values.has('sunday') };
       if (existing) {
         existing.name = name;
         existing.rules = rules;
@@ -512,9 +631,39 @@ function editCalendar(index) {
       listCalendars();
     },
   );
-  setFields(form, {...(existing?.rules ?? defaultRules), name:existing?.name});
+  setFields(form, {...savedRules, name:existing?.name, creditHours:Math.floor(savedRules.credit / 60), creditMinutes:savedRules.credit % 60});
+  const list = element('div', undefined, 'demo-tools');
+  const holidayInput = form.elements.namedItem('holiday');
+  const addHoliday = control('Añadir festivo', () => {
+    if (!holidayInput.value) return holidayInput.focus();
+    holidays.add(holidayInput.value);
+    holidayInput.value = '';
+    listHolidays();
+  });
+  function listHolidays() {
+    list.replaceChildren(addHoliday, ...[...holidays].sort().map(date => {
+      const button = control(date + ' ×', () => { holidays.delete(date); listHolidays(); });
+      button.setAttribute('aria-label', t('Quitar festivo') + ' ' + date);
+      return button;
+    }));
+  }
+  const bonusMode = form.elements.namedItem('bonusMode');
+  const bonus = form.elements.namedItem('bonus');
+  const bonusLabel = form.querySelector('#demo-bonus-label');
+  function refreshBonus() {
+    const labels = { shift:'Euros extra por turno', hour:'Euros extra por hora', relative:'Euros extra por cada 100 €' };
+    bonus.closest('label').hidden = bonusMode.value === 'none';
+    bonus.disabled = bonusMode.value === 'none';
+    bonus.step = bonusMode.value === 'relative' ? '1' : '.01';
+    bonus.max = bonusMode.value === 'relative' ? '500' : '';
+    bonusLabel.textContent = t(labels[bonusMode.value] ?? labels.shift);
+  }
+  listHolidays();
+  form.insertBefore(list, choices);
+  bonusMode.addEventListener('change', refreshBonus);
+  refreshBonus();
   if (existing && calendars.length > 1) choices.append(control('Eliminar calendario', () => {
-    openPanel('Eliminar calendario', element('p', '¿Quieres quitar «' + existing.name + '» de la demo?'),
+    openPanel('Eliminar calendario', element('p', t('¿Quieres quitar {name} de la demo?').replace('{name}', '«' + existing.name + '»')),
       control('Volver', () => editCalendar(index)), control('Sí, eliminar', () => {
         calendars.splice(index, 1);
         switchCalendar(0);
@@ -522,7 +671,7 @@ function editCalendar(index) {
       }));
   }));
   openPanel(existing ? 'Editar calendario y reglas' : 'Crear calendario', form,
-    element('p', 'Las cifras son ejemplos. Cada calendario puede tener sus propias reglas de noches y festivos.'));
+    element('p', t('Las cifras son ejemplos. Cada calendario puede tener sus propias reglas de noches y festivos.')));
 }
 
 function netMinutes(type) {
@@ -536,8 +685,8 @@ function statsPanel() {
   const [form] = editor(
     '<label>Periodo<select name="scope"><option value="month">Mes visible</option><option value="year">Año visible</option><option value="range">Rango de fechas</option></select></label>' +
     '<label>Gráfica<select name="metric"><option value="minutes">Horas</option><option value="money">Importe</option></select></label>' +
-    '<label>Desde<input type="date" name="start" min="2026-11-01" max="2027-01-31"></label>' +
-    '<label>Hasta<input type="date" name="end" min="2026-11-01" max="2027-01-31"></label>',
+    '<label>Desde<input type="date" name="start" min="2026-01-01" max="2027-12-31"></label>' +
+    '<label>Hasta<input type="date" name="end" min="2026-01-01" max="2027-12-31"></label>',
     () => render(),
   );
   form.lastElementChild.remove();
@@ -552,7 +701,7 @@ function statsPanel() {
     const end = form.elements.namedItem('end');
     start.disabled = end.disabled = scope !== 'range';
     if (scope === 'range' && (!start.value || !end.value || start.value > end.value)) {
-      result.replaceChildren(element('p', 'Elige un rango válido.'));
+      result.replaceChildren(element('p', t('Elige un rango válido.')));
       return;
     }
     const rows = new Map();
@@ -567,10 +716,17 @@ function statsPanel() {
           if (!type) continue;
           const row = rows.get(id) ?? { type, minutes:0, credit:0, money:0 };
           const minutes = netMinutes(type);
-          const isHoliday = rules.holiday === date || (rules.sunday && new Date(date).getUTCDay() === 0);
+          const isHoliday = rules.holidays.includes(date) || (rules.sunday && new Date(date).getUTCDay() === 0);
           row.minutes += minutes;
           row.credit += type.night ? Math.round(minutes * rules.credit / 600) : minutes;
-          if (!type.free) row.money += type.price * (type.unit === 'hour' ? minutes / 60 : type.unit === 'module' ? minutes / type.module : 1) + (isHoliday ? rules.bonus : 0);
+          if (!type.free) {
+            const base = type.price * (type.unit === 'hour' ? minutes / 60 : type.unit === 'module' ? minutes / type.module : 1);
+            const bonus = !isHoliday || rules.bonusMode === 'none' ? 0
+              : rules.bonusMode === 'hour' ? rules.bonus * minutes / 60
+              : rules.bonusMode === 'relative' ? rules.bonus * base / 100
+              : rules.bonus;
+            row.money += base + bonus;
+          }
           rows.set(id, row);
         }
       }
@@ -579,8 +735,9 @@ function statsPanel() {
     const total = values.reduce((sum, row) => ({
       minutes:sum.minutes + row.minutes, credit:sum.credit + row.credit, money:sum.money + row.money,
     }), { minutes:0, credit:0, money:0 });
-    const heading = element('p', duration(total.minutes) + ' planificadas · ' + euros.format(total.money) + ' estimados' +
-      (total.credit === total.minutes ? '' : ' · ' + duration(total.credit) + ' computadas'));
+    const heading = element('p', t('{hours} planificadas · {pay} estimados')
+      .replace('{hours}', duration(total.minutes)).replace('{pay}', euros.format(total.money)) +
+      (total.credit === total.minutes ? '' : ' · ' + t('{hours} computadas').replace('{hours}', duration(total.credit))));
     const chart = element('div', undefined, 'demo-chart');
     const max = Math.max(1, ...values.map(row => row[metric]));
     for (const row of values) {
@@ -598,7 +755,7 @@ function statsPanel() {
     result.replaceChildren(heading, chart);
   }
   render();
-  openPanel('Estadísticas', form, result, element('p', 'Importes ficticios. Las citas no se cuentan como horas de trabajo.'));
+  openPanel('Estadísticas', form, result, element('p', t('Importes ficticios. Las citas no se cuentan como horas de trabajo.')));
 }
 
 function icsText(value) {
@@ -652,20 +809,8 @@ function exportCalendar() {
   notify('Archivo .ics generado.');
 }
 
-function showHelp() {
-  const topics = [
-    ['Recorrer el calendario', showYear], ['Calendarios y reglas', listCalendars],
-    ['Editar tipos de turno', listShifts], ['Pintar días', () => { paint = true; renderBrushes(); dialog.close(); }],
-    ['Citas y recordatorios', () => editEvent(selected)], ['Alarmas y tonos', () => editEvent(selected, undefined, true)],
-    ['Fotos del día', photoPanel], ['Estadísticas', statsPanel], ['Exportar .ics', exportPanel],
-  ];
-  const menu = element('div', undefined, 'demo-tools');
-  for (const [label, action] of topics) menu.append(control(label, action));
-  openPanel('Ayuda de la demo', element('p', 'Elige qué quieres probar. Los datos son ficticios y los cambios se descartan al recargar la web.'), menu);
-}
-
 function exportPanel() {
-  openPanel('Exportar calendario', element('p', 'Descarga los turnos y citas del calendario de ejemplo en un archivo .ics. Puedes importarlo en Google Calendar u Outlook.'),
+  openPanel('Exportar calendario', element('p', t('Descarga los turnos y citas del calendario de ejemplo en un archivo .ics. Puedes importarlo en Google Calendar u Outlook.')),
     control('Descargar .ics', exportCalendar));
 }
 
@@ -677,22 +822,25 @@ next.addEventListener('click', () => {
   if (monthIndex < active().months.length - 1) moveMonth(monthIndex + 1);
   if (next.disabled) previous.focus();
 });
-get('demo-agenda').addEventListener('click', () => { paint = false; renderBrushes(); });
-get('demo-paint').addEventListener('click', () => { paint = true; renderBrushes(); });
-get('demo-undo').addEventListener('click', () => {
-  if (!history.length) return;
-  const {month,day,old} = history.pop();
+get('demo-agenda').addEventListener('click', () => { paint = false; renderMonth(); });
+get('demo-paint').addEventListener('click', () => { paint = true; renderMonth(); });
+function undoPaint() {
+  if (!lastPaint) return;
+  const {month,day,old} = lastPaint;
+  lastPaint = null;
   month.assignments[day] = old;
   renderMonth();
-});
-get('demo-help').addEventListener('click', showHelp);
+}
 get('demo-calendars').addEventListener('click', listCalendars);
 get('demo-shifts').addEventListener('click', listShifts);
-get('demo-year').addEventListener('click', showYear);
+get('demo-year').addEventListener('click', () => showYear());
+get('demo-today').addEventListener('click', () => {
+  const now = new Date();
+  const index = active().months.findIndex(month => month.year === now.getFullYear() && month.month === now.getMonth());
+  if (index < 0) return moveMonth(11, 16);
+  monthIndex = index;
+  selected = now.getDate();
+  renderMonth();
+});
 get('demo-stats').addEventListener('click', statsPanel);
-get('demo-export').addEventListener('click', exportPanel);
-get('demo-add-shift').addEventListener('click', () => editAssignment());
-get('demo-appointment').addEventListener('click', () => editEvent(selected));
-get('demo-alarm').addEventListener('click', () => editEvent(selected, undefined, true));
-get('demo-photo').addEventListener('click', photoPanel);
 renderMonth();
