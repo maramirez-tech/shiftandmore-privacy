@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shift &amp; More reúne tus turnos, tus citas y tus horas planificadas en un calendario para Android.">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shift &amp; More · Calendario de turnos y agenda">
+  <meta property="og:description" content="Consulta tus turnos y tus planes de un vistazo.">
+  <title>Shift &amp; More · Calendario de turnos y agenda</title>
+  <link rel="icon" href="assets/shift-more.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="top wrap">
+    <a class="brand" href="#contenido"><img src="assets/shift-more.png" width="38" height="38" alt="">Shift &amp; More</a>
+    <nav aria-label="Principal">
+      <a href="#funciones">Funciones</a>
+      <a href="#privacidad">Privacidad</a>
+      <a class="nav-demo" href="#demo">Ver el calendario</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero wrap" aria-labelledby="titular">
+      <div class="hero-copy">
+        <p class="platform">Calendario de turnos para Android</p>
+        <h1 id="titular">Tus turnos.<br><em>Tu tiempo.</em></h1>
+        <p class="lead">Mira cuándo trabajas y qué planes tienes en el mismo calendario. Organiza el cuadrante, añade tus citas y consulta tus horas de un vistazo.</p>
+        <div class="actions">
+          <a class="button" href="#demo">Probar el calendario <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#funciones">Ver funciones <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="demo-stage" id="demo">
+        <section class="product" aria-label="Demo interactiva del calendario">
+          <div class="demo-brand"><img src="assets/shift-more.png" width="26" height="26" alt=""> Shift &amp; More <span>Calendario de ejemplo</span></div>
+          <div class="month-nav">
+            <h2 id="month-title">Diciembre de 2026</h2>
+            <div class="arrows">
+              <button type="button" id="previous" aria-label="Mes anterior">‹</button>
+              <button type="button" id="next" aria-label="Mes siguiente">›</button>
+            </div>
+          </div>
+          <div class="calendar">
+            <div class="weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+            <div class="days" id="calendar-days" role="group" aria-labelledby="month-title"></div>
+          </div>
+          <noscript><p>Activa JavaScript para explorar el calendario de ejemplo.</p></noscript>
+          <div class="day-detail" id="day-detail" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="features wrap" id="funciones" aria-labelledby="funciones-titulo">
+      <h2 id="funciones-titulo">Organiza lo que cabe en tu mes</h2>
+      <div class="feature-list">
+        <article>
+          <div class="symbol" aria-hidden="true"><span class="symbol-grid"><i></i><i></i><i></i><i></i></span></div>
+          <h3>Pinta tus turnos</h3>
+          <p>Elige un tipo de turno y toca varios días seguidos. Personaliza colores y horarios, incluso para noches, turnos partidos y descansos.</p>
+        </article>
+        <article>
+          <div class="symbol" aria-hidden="true"><span class="symbol-agenda"><i></i><i></i><i></i></span></div>
+          <h3>Tu agenda en el mismo día</h3>
+          <p>Consulta las citas con su hora en el mes. También puedes añadir una foto o programar un aviso con su propio tono.</p>
+        </article>
+        <article>
+          <div class="symbol" aria-hidden="true"><span class="symbol-chart"><i></i><i></i><i></i></span></div>
+          <h3>Horas e importes a mano</h3>
+          <p>Compara horas planificadas e importes estimados por mes, año o fechas. Configura tus propias tarifas por hora, turno o módulo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="privacy wrap" id="privacidad" aria-labelledby="privacidad-titulo">
+      <div class="privacy-panel">
+        <h2 id="privacidad-titulo">Tu agenda va contigo.</h2>
+        <div>
+          <p>Shift &amp; More guarda tus calendarios en el dispositivo y funciona sin cuenta ni conexión. Puedes exportar tus turnos y citas a un archivo <strong>.ics</strong> para abrirlos en otro calendario.</p>
+          <a href="#demo">Volver a la demo <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <a class="brand" href="#contenido"><img src="assets/shift-more.png" width="29" height="29" alt="">Shift &amp; More</a>
+    <span>Calendario de turnos y agenda personal</span>
+  </footer>
+</body>
+</html>
