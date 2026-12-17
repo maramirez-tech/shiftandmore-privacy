@@ -53,6 +53,44 @@ h1 em{color:var(--green);font-style:normal}
 .product{min-width:0;background:var(--paper);border:1px solid #c9d6cb;border-radius:1.2rem;padding:clamp(.65rem,2vw,1.3rem);box-shadow:0 25px 50px -35px #294a3a99}
 .demo-brand{display:flex;align-items:center;gap:.5rem;font-size:.81rem;font-weight:700;letter-spacing:-.03em}
 .demo-brand span{margin-inline-start:auto;color:var(--muted);font-size:.65rem;font-weight:400;text-align:end;letter-spacing:0}
+.demo-brand button{margin-inline-start:auto}
+.demo-tools{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.58rem}
+.demo-tools[hidden]{display:none}
+.demo-tool{border:1px solid var(--line);border-radius:.5rem;background:var(--paper);min-height:32px;padding:.28rem .52rem;font-size:.68rem;font-weight:700;cursor:pointer}
+.demo-tool:hover,.demo-tool[aria-pressed="true"]{background:#e2edde;border-color:#95b19d}
+.demo-tool:disabled{opacity:.5;cursor:default}
+.demo-paint{margin-bottom:.55rem}
+.demo-paint .demo-tool{flex:1}
+.day-tools .demo-tool{flex:1}
+.demo-brush{display:inline-flex;align-items:center;gap:.25rem}
+.detail-list button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
+.detail-list button:focus-visible{outline:2px solid var(--green)}
+.demo-dialog{width:min(520px,calc(100% - 24px));max-height:85dvh;border:1px solid var(--line);border-radius:1rem;background:var(--paper);color:var(--ink);padding:clamp(.85rem,3vw,1.4rem)}
+.demo-dialog::backdrop{background:#20383099}
+.dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem}
+.dialog-heading h2{margin:0;font-size:1.55rem}
+.demo-dialog p,.demo-dialog li{font-size:.85rem;line-height:1.55}
+.demo-dialog .demo-tool{min-height:38px;font-size:.78rem}
+.demo-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.75rem 0}
+.demo-form label{display:grid;gap:.2rem;font-size:.77rem;font-weight:700;min-width:0}
+.demo-form label.wide,.demo-form .demo-tools,.demo-form fieldset,.demo-form .wide{grid-column:1/-1}
+.demo-form fieldset{margin:0;border:1px solid var(--line);border-radius:.55rem}
+.demo-form input,.demo-form select{width:100%;padding:.4rem;border:1px solid #afc0b3;border-radius:.42rem;background:white;color:var(--ink);font:inherit;min-height:36px}
+.demo-form input[type="checkbox"]{width:auto;min-height:auto}
+.demo-form label.check{display:flex;gap:.35rem;align-items:center}
+.demo-form input[type="color"]{padding:.12rem}
+.demo-list{list-style:none;padding:0;display:grid;gap:.5rem}
+.demo-list li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--line);padding-bottom:.35rem}
+.demo-list li>span{display:inline-flex;align-items:center;gap:.3rem}
+.demo-feedback:empty{display:none}
+.demo-feedback{margin:.65rem 0 0;color:var(--green)}
+.demo-chart{display:grid;gap:.45rem}
+.demo-chart-row{font-size:.76rem;display:grid;gap:.16rem}
+.demo-chart-row span:first-child{display:flex;justify-content:space-between;gap:.45rem}
+.demo-chart-track{height:.52rem;border-radius:.4rem;background:#e8ede4;overflow:hidden}
+.demo-chart-track i{height:100%;display:block}
+.demo-photo{min-height:8rem;border-radius:.7rem;display:grid;place-items:center;color:var(--ink);font-weight:700;background:linear-gradient(145deg,#e5af85 0%,#f2df9b 40%,#c9dda9 41%,#aed9eb 87%)}
+.demo-photo[hidden]{display:none}
 .month-nav{display:flex;align-items:center;justify-content:space-between;gap:.25rem;margin:.75rem 0 .45rem}
 .month-nav h2{font-size:clamp(1.15rem,2.25vw,1.9rem);margin:0;line-height:1.1}
 .arrows{display:flex;gap:.25rem}
@@ -77,7 +115,7 @@ h1 em{color:var(--green);font-style:normal}
 
 .features{border-top:1px solid var(--line);padding-block:clamp(2.4rem,6vw,4.8rem)}
 .features h2,.privacy h2{font-size:clamp(2.1rem,4.45vw,3.8rem);line-height:1;max-width:15ch;margin-bottom:1.65rem}
-.feature-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.8rem}
+.feature-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem 1.8rem}
 .feature-list article{border-top:1px solid var(--line);padding-top:1.15rem}
 .feature-list h3{margin:1rem 0 .45rem;font-size:1.12rem;letter-spacing:-.025em}
 .feature-list p,.privacy p{line-height:1.7;font-size:.95rem;color:var(--muted);margin:0}

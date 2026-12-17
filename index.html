@@ -37,7 +37,14 @@
       </div>
       <div class="demo-stage" id="demo">
         <section class="product" aria-label="Demo interactiva del calendario">
-          <div class="demo-brand"><img src="assets/shift-more.png" width="26" height="26" alt=""> Shift &amp; More <span>Calendario de ejemplo</span></div>
+          <div class="demo-brand"><img src="assets/shift-more.png" width="26" height="26" alt=""> Shift &amp; More <button id="demo-help" class="demo-tool" type="button">Ayuda</button></div>
+          <div class="demo-tools" aria-label="Herramientas del calendario">
+            <button type="button" class="demo-tool" id="demo-calendars">Calendarios</button>
+            <button type="button" class="demo-tool" id="demo-shifts">Mis turnos</button>
+            <button type="button" class="demo-tool" id="demo-year">Año</button>
+            <button type="button" class="demo-tool" id="demo-stats">Estadísticas</button>
+            <button type="button" class="demo-tool" id="demo-export">Exportar .ics</button>
+          </div>
           <div class="month-nav">
             <h2 id="month-title">Diciembre de 2026</h2>
             <div class="arrows">
@@ -45,12 +52,24 @@
               <button type="button" id="next" aria-label="Mes siguiente">›</button>
             </div>
           </div>
+          <div class="demo-tools demo-paint" aria-label="Modo del calendario">
+            <button type="button" class="demo-tool" id="demo-agenda" aria-pressed="true">Ver agenda</button>
+            <button type="button" class="demo-tool" id="demo-paint" aria-pressed="false">Pintar turnos</button>
+            <button type="button" class="demo-tool" id="demo-undo" disabled>Deshacer</button>
+          </div>
+          <div class="demo-tools" id="demo-brushes" aria-label="Elige un color para pintar" hidden></div>
           <div class="calendar">
             <div class="weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
             <div class="days" id="calendar-days" role="group" aria-labelledby="month-title"></div>
           </div>
           <noscript><p>Activa JavaScript para explorar el calendario de ejemplo.</p></noscript>
           <div class="day-detail" id="day-detail" aria-live="polite"></div>
+          <div class="demo-tools day-tools" aria-label="Acciones del día">
+            <button type="button" class="demo-tool" id="demo-add-shift">Añadir turno</button>
+            <button type="button" class="demo-tool" id="demo-appointment">Añadir cita</button>
+            <button type="button" class="demo-tool" id="demo-alarm">Añadir alarma</button>
+            <button type="button" class="demo-tool" id="demo-photo">Foto del día</button>
+          </div>
         </section>
       </div>
     </section>
@@ -66,12 +85,37 @@
         <article>
           <div class="symbol" aria-hidden="true"><span class="symbol-agenda"><i></i><i></i><i></i></span></div>
           <h3>Tu agenda en el mismo día</h3>
-          <p>Consulta las citas con su hora en el mes. También puedes añadir una foto o programar un aviso con su propio tono.</p>
+          <p>Consulta las citas con su hora en el mes, edítalas al abrir el día y añade una foto desde la cámara o la galería.</p>
         </article>
         <article>
           <div class="symbol" aria-hidden="true"><span class="symbol-chart"><i></i><i></i><i></i></span></div>
           <h3>Horas e importes a mano</h3>
           <p>Compara horas planificadas e importes estimados por mes, año o fechas. Configura tus propias tarifas por hora, turno o módulo.</p>
+        </article>
+        <article>
+          <div class="symbol" aria-hidden="true">▦</div>
+          <h3>Varios calendarios</h3>
+          <p>Separa tus cuadrantes por nombre y color. Parte de plantillas de ejemplo y define el cómputo de noches y el extra de festivos de cada calendario.</p>
+        </article>
+        <article>
+          <div class="symbol" aria-hidden="true">◷</div>
+          <h3>Alarmas y recordatorios</h3>
+          <p>Programa una alarma o un aviso de cita. Escucha los tonos antes de elegir e importa un sonido propio para cada alarma.</p>
+        </article>
+        <article>
+          <div class="symbol" aria-hidden="true">↓</div>
+          <h3>Exporta tu calendario</h3>
+          <p>Guarda tus turnos y citas en un archivo .ics e impórtalo en Google Calendar u Outlook.</p>
+        </article>
+        <article>
+          <div class="symbol" aria-hidden="true">▤</div>
+          <h3>Vistas mensual y anual</h3>
+          <p>Lee las citas directamente en el mes y distingue los turnos por el fondo de cada día. Si coinciden varios, la casilla se divide por colores.</p>
+        </article>
+        <article>
+          <div class="symbol" aria-hidden="true">?</div>
+          <h3>Ayuda paso a paso</h3>
+          <p>Practica con ejemplos y flechas que señalan los controles. Puedes ensayar sin cambiar tus calendarios ni tus citas.</p>
         </article>
       </div>
     </section>
@@ -86,6 +130,15 @@
       </div>
     </section>
   </main>
+
+  <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading">
+      <h2 id="dialog-title"></h2>
+      <form method="dialog"><button class="demo-tool" type="submit" aria-label="Cerrar">Cerrar</button></form>
+    </div>
+    <div id="dialog-content"></div>
+    <p class="demo-feedback" id="demo-feedback" role="status"></p>
+  </dialog>
 
   <footer class="footer wrap">
     <a class="brand" href="#contenido"><img src="assets/shift-more.png" width="29" height="29" alt="">Shift &amp; More</a>
