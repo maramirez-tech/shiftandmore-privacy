@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="en" href="../en/help/">
   <link rel="icon" href="../assets/shift-more.png">
   <link rel="stylesheet" href="../styles.css?v=2">
-  <link rel="stylesheet" href="../help.css?v=2">
+  <link rel="stylesheet" href="../help.css?v=3">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -29,6 +29,14 @@
       <p class="platform">Centro de ayuda</p>
       <h1>¿Cómo funciona Shift &amp; More?</h1>
       <p class="lead">Cada opción de la app, con un ejemplo y los casos en que te sirve. Si prefieres practicar, en la app toca el botón <strong>?</strong> de arriba: tiene ejercicios guiados que no cambian tus datos.</p>
+      <div class="help-featured">
+        <p><b>¿Te cuesta entender las reglas del calendario, la jornada anual o el simulador de noches?</b> Tienen su guía paso a paso con el caso de Lucía, una enfermera con noches:</p>
+        <ul>
+          <li><a href="#noches">Reglas del calendario: noches y festivos</a></li>
+          <li><a href="#balance">Tu jornada anual y el balance</a></li>
+          <li><a href="#simulador">¿Me compensan las noches?</a></li>
+        </ul>
+      </div>
       <form class="help-search" role="search" onsubmit="return false">
         <label for="help-filter">Buscar en la ayuda</label>
         <input id="help-filter" type="search" placeholder="Por ejemplo: noches, copia, rotación…" autocomplete="off">
@@ -48,8 +56,8 @@
           <li><a href="#agenda">Agenda, alarmas y fotos</a></li>
           <li><a href="#calendarios">Varios calendarios</a></li>
           <li><a href="#horas">Horas y estadísticas</a></li>
-          <li><a href="#balance">Balance de jornada</a></li>
-          <li><a href="#noches">Noches y festivos</a></li>
+          <li><a href="#noches">Reglas: noches y festivos</a></li>
+          <li><a href="#balance">Tu jornada anual y el balance</a></li>
           <li><a href="#simulador">¿Me compensan las noches?</a></li>
           <li><a href="#cambios">Cambios de turno</a></li>
           <li><a href="#copias">Copias y exportar</a></li>
@@ -350,118 +358,175 @@
           <p class="help-warn">Los importes se calculan siempre con el precio actual. Si subes la tarifa, también cambian los meses pasados.</p>
         </section>
 
-        <section id="balance" class="help-section">
-          <h2>Balance de jornada</h2>
+        <section id="noches" class="help-section help-guide">
+          <p class="help-kicker">Guía paso a paso</p>
+          <h2>Reglas del calendario: noches y festivos</h2>
+          <p>Las reglas le dicen a la app <strong>cuánto te cuenta cada noche para tu jornada</strong> y <strong>cuánto cobras de más en festivo</strong>. Se abren con <strong>Mi calendario</strong> → lápiz → <strong>Reglas del calendario</strong>. Cada calendario tiene las suyas.</p>
+
+          <h3>Primero, la idea en sencillo</h3>
+          <p>En muchos trabajos, sobre todo en sanidad, trabajar de noche «vale más» para la jornada. Tú trabajas 10 horas, pero a efectos de las horas que debes al año te apuntan más, por ejemplo 12. Esas 2 horas de más son como un <strong>regalo</strong>: horas que no trabajas pero que cuentan como trabajadas.</p>
+          <p>La app necesita saber cuánto es ese regalo en tu caso para hacer bien las cuentas. Si no te lo regalan, no tienes que tocar nada.</p>
+
+          <h3>Qué es cada campo</h3>
+          <dl class="help-terms">
+            <dt>¿Tus noches cuentan más horas?</dt>
+            <dd>Escribe cuánto te cuenta <strong>una noche de 10 horas</strong>. Siempre se pregunta por 10 h para que sea fácil comparar. Si tus noches duran otra cosa, la app hace la regla de tres sola. Si te cuentan igual que de día, déjalo en 10 h.</dd>
+            <dt>¿Cambia el cómputo a partir de cierta noche? (tramos)</dt>
+            <dd>Solo para quien, a partir de un número de noches al año, deja de recibir el mismo regalo. Un tramo dice: «desde la noche número X, una noche de 10 h cuenta Y». Las noches se cuentan desde el 1 de enero y el contador vuelve a cero cada año.</dd>
+            <dt>¿Cuánto te pagan de más en festivo?</dt>
+            <dd>El plus en euros que se suma al importe del turno: fijo por turno, por hora trabajada o según el precio del turno. Solo afecta al dinero, no a las horas.</dd>
+            <dt>Qué días reciben el plus</dt>
+            <dd>Las fechas festivas que marques (puedes marcar varias de una vez) y, si quieres, todos los domingos.</dd>
+          </dl>
+          <p class="help-warn">Las reglas de noches solo se aplican a los tipos de turno marcados como <strong>Turno nocturno</strong> en Mis turnos. Si no lo marcas, la noche cuenta las horas que dura y nada más.</p>
+
+          <div class="help-story">
+            <p class="help-story-title">Caso práctico: Lucía, enfermera en un hospital</p>
+            <p>Lucía hace un rotatorio de mañanas (7 h), tardes (7 h) y noches de 22:00 a 8:00 (10 h). En el acuerdo de jornada de su hospital pone que <strong>cada noche le cuenta 12 h</strong>, pero <strong>a partir de la noche 41 del año solo le cuenta 11 h</strong>. Su noche se paga a 120 € y en festivo le dan <strong>20 € más por turno</strong>. Las cifras son inventadas para el ejemplo.</p>
+            <ol class="help-steps">
+              <li><b>Marca la noche como nocturna.</b> En Mis turnos edita «Noche» y activa <em>Turno nocturno</em>. Sin esto, nada de lo siguiente se aplica.</li>
+              <li><b>Pon cuánto le cuenta una noche.</b> En Reglas del calendario, en «¿Tus noches cuentan más horas?», escribe <em>12 h 0 min</em>. La app le confirma: «Una noche de 10 h te cuenta como 12 h: te regalan 2 h».</li>
+              <li><b>Añade el tramo.</b> Toca <em>Añadir tramo</em>: «A partir de la noche número» <em>41</em> y <em>11 h 0 min</em>. Desde la noche 41, el regalo baja a 1 h.</li>
+              <li><b>Pon el plus de festivo.</b> En «Cómo se paga el extra» elige <em>Importe fijo por turno</em> y escribe <em>20</em>.</li>
+              <li><b>Marca los festivos.</b> Toca <em>Seleccionar festivos</em> y marca de una vez el 1 y el 6 de enero, el 1 de mayo, el 25 de diciembre… Toca <em>Aplicar selección</em>.</li>
+            </ol>
+            <p><b>Qué hace la app con esto:</b></p>
+            <div class="help-calc">
+              <p>Noche nº 10 del año → cuenta <b>12 h</b> (trabaja 10 h, regalo 2 h)</p>
+              <p>Noche nº 41 del año → cuenta <b>11 h</b> (regalo 1 h)</p>
+              <p>Si un día hace una noche corta de 8 h → 8 × 12 ÷ 10 = <b>9 h 36 min</b></p>
+              <p>45 noches en el año → 40 × 12 h + 5 × 11 h = <b>535 h</b> por 450 h trabajadas: <b>85 h de regalo</b></p>
+              <p>Noche en festivo → 120 € + 20 € = <b>140 €</b></p>
+            </div>
+          </div>
+
+          <h3>Los tres tipos de plus de festivo, con la noche de Lucía (120 €, 10 h)</h3>
+          <div class="help-cases">
+            <article><h3>Importe fijo por turno: 20 €</h3><p class="help-when">120 € + 20 € = <b>140 €</b>, dure lo que dure el turno.</p></article>
+            <article><h3>Importe por hora: 2 € por hora</h3><p class="help-when">120 € + 10 h × 2 € = <b>140 €</b>. Una mañana de 7 h sumaría solo 14 €.</p></article>
+            <article><h3>Según el precio: 20 € por cada 100 €</h3><p class="help-when">Es un 20 %: 120 € + 24 € = <b>144 €</b>.</p></article>
+          </div>
+
+          <h3>Errores típicos</h3>
+          <ul>
+            <li><strong>No marcar «Turno nocturno».</strong> Las noches cuentan solo lo que duran y el balance sale peor de lo real.</li>
+            <li><strong>Poner el regalo en vez del total.</strong> Si te cuentan 12 h, escribe 12 h, no 2 h.</li>
+            <li><strong>La noche del 24 al 25.</strong> El plus va por el día en que <em>empieza</em> el turno. Si solo marcas el 25 como festivo, la noche que empieza el 24 no lo cobra. Marca también el 24 si en tu trabajo se paga.</li>
+            <li><strong>Cambiar las reglas a mitad de año.</strong> Se recalcula todo el año, también lo pasado. Si tus reglas cambiaron de verdad, usa otro calendario para el periodo nuevo.</li>
+          </ul>
+        </section>
+
+        <section id="balance" class="help-section help-guide">
+          <p class="help-kicker">Guía paso a paso</p>
+          <h2>Tu jornada anual y el balance</h2>
           <figure class="help-shot">
             <img src="../assets/ayuda/balance.webp" width="480" height="1067" alt="Tarjeta de balance de jornada: jornada que debes, horas computadas hasta hoy, horas que quedan por hacer, noches del año y días de vacaciones y asuntos propios.">
-            <figcaption>El balance te dice si al cerrar el año te faltarán o te sobrarán horas.</figcaption>
+            <figcaption>La tarjeta de balance, debajo del mes.</figcaption>
           </figure>
-          <p>Es la tarjeta que aparece debajo del mes. Responde a «¿debo horas o me las deben?».</p>
-          <p class="help-when-block"><b>Te sirve si</b> tienes una jornada anual que cumplir (sanidad pública, convenios con cómputo anual) y quieres saber antes de diciembre si vas a tener que devolver horas o si puedes pedir días.</p>
-          <h3>Cómo configurarlo</h3>
-          <p>Toca <strong>Indicar mi jornada</strong> (o <strong>Ajustar jornada</strong> si ya lo hiciste) y rellena:</p>
-          <ul>
-            <li><strong>Horas de jornada al año.</strong> Suele estar en el calendario laboral o el acuerdo de jornada de tu centro.</li>
-            <li><strong>Horas por día de vacaciones.</strong> Lo que dura tu turno normal: ese día no trabajas, así que te quita esas horas de la jornada.</li>
-            <li><strong>Días de vacaciones y de asuntos propios</strong> que tienes al año.</li>
-          </ul>
-          <h3>Qué significa cada número</h3>
+
+          <h3>Primero, la idea en sencillo</h3>
+          <p>Si trabajas a turnos, normalmente no tienes un horario fijo de 8 horas al día. Lo que tienes es un <strong>número de horas que debes trabajar en todo el año</strong>: tu jornada anual. Como cada mes es distinto, es fácil acabar diciembre debiendo horas o habiendo trabajado de más sin darte cuenta.</p>
+          <p>El balance hace esa cuenta por ti: <strong>lo que debes</strong> frente a <strong>lo que tu cuadrante te da</strong>, con las noches ya contadas según tus <a href="#noches">reglas</a>.</p>
+
+          <h3>Qué es cada campo de «Tu jornada anual»</h3>
+          <p>Se abre con <strong>Indicar mi jornada</strong> en la tarjeta de balance (o <strong>Ajustar jornada</strong> si ya lo hiciste).</p>
           <dl class="help-terms">
-            <dt>Jornada que debes</dt><dd>Tu jornada anual menos las horas de los días de ausencia que has marcado.</dd>
-            <dt>Computadas hasta hoy</dt><dd>Las horas trabajadas hasta hoy, con las noches ya contadas según tus reglas.</dd>
-            <dt>Te quedan por hacer</dt><dd>Lo que te falta para llegar a la jornada.</dd>
-            <dt>Planificadas hasta fin de año</dt><dd>Las horas de los turnos que ya tienes puestos de aquí al 31 de diciembre.</dd>
-            <dt>Al cerrar el año</dt><dd>Lo que te faltará o sobrará si haces todo lo planificado.</dd>
+            <dt>Horas de jornada al año</dt>
+            <dd>El total de horas que tienes que trabajar en el año, sin descontar vacaciones. Suele aparecer en tu calendario laboral, en tu convenio o en el acuerdo de jornada de tu centro. Si no lo sabes, pregunta en recursos humanos.</dd>
+            <dt>Horas por día de vacaciones</dt>
+            <dd>Cuántas horas te quita de la jornada cada día de vacaciones o de asunto propio. Normalmente lo que dura tu turno normal. Sirve para los dos: vacaciones y asuntos propios.</dd>
+            <dt>Días de vacaciones al año</dt>
+            <dd>Los que te corresponden. Solo sirve para que la tarjeta te diga cuántos llevas y cuántos te quedan.</dd>
+            <dt>Días de asuntos propios al año</dt>
+            <dd>Igual que el anterior, para asuntos propios o días de libre disposición.</dd>
           </dl>
-          <div class="help-example">
-            <p><b>Ejemplo completo</b></p>
-            <p>Jornada de 1.600 h. Has marcado 22 días de vacaciones y 6 asuntos propios, a 7 h cada uno: 28 × 7 = 196 h. <b>Jornada que debes:</b> 1.600 − 196 = 1.404 h.</p>
-            <p>Llevas 1.200 h computadas y tienes 190 h planificadas hasta fin de año: 1.390 h. <b>Al cerrar el año te faltarán 14 h.</b> Con dos turnos más de 7 h lo cuadras.</p>
-          </div>
-          <p class="help-tip">Si el año está a medias, rellena también los meses pasados. Si no, el balance te dirá que te faltan muchas horas.</p>
-        </section>
+          <p class="help-warn">La jornada solo baja por los días que <strong>has pintado</strong> en el calendario con un turno de Vacaciones o de Asunto propio, no por los que pones en «Días al año». Si tienes 22 días pero aún no has pintado ninguno, la jornada no baja.</p>
 
-        <section id="noches" class="help-section">
-          <h2>Noches y festivos</h2>
-          <p>Cada calendario tiene sus reglas. Ábrelas con <strong>Mi calendario</strong> → lápiz → <strong>Reglas del calendario</strong>.</p>
-          <h3>¿Tus noches cuentan más horas?</h3>
-          <p>En muchos trabajos, las horas de noche cuentan más para la jornada que las de día. Escribe cuánto te cuenta una noche de 10 horas. Solo se aplica a los turnos marcados como <strong>Turno nocturno</strong>.</p>
-          <div class="help-cases">
-            <article>
-              <h3>Te cuentan igual</h3>
-              <p class="help-when">Deja 10 h. Las noches suman lo que trabajas.</p>
-            </article>
-            <article>
-              <h3>Te cuentan más</h3>
-              <p class="help-when">Pon lo que te cuenta tu centro por cada 10 h de noche. La app te dice cuánto te «regalan».</p>
-              <p class="help-eg"><b>Ejemplo:</b> si tu empresa te cuenta 11 h por cada noche de 10 h, pon 11 h y 0 min: te regalan 1 h por noche. Con 40 noches al año, son 40 h menos que trabajar.</p>
-            </article>
+          <h3>Qué significa cada número de la tarjeta</h3>
+          <dl class="help-terms">
+            <dt>Jornada que debes</dt><dd>Horas de jornada al año − (días de ausencia pintados × horas por día).</dd>
+            <dt>Computadas hasta hoy</dt><dd>Lo que llevas trabajado hasta hoy, con las noches contadas según tus reglas.</dd>
+            <dt>Te quedan por hacer</dt><dd>Jornada que debes − computadas hasta hoy.</dd>
+            <dt>Planificadas hasta fin de año</dt><dd>Lo que suman los turnos que ya tienes puestos desde mañana hasta el 31 de diciembre.</dd>
+            <dt>Al cerrar el año</dt><dd>Planificadas − te quedan por hacer. Si sale negativo, te faltarán horas. Si sale positivo, te sobrarán.</dd>
+            <dt>Franja morada de noches</dt><dd>Cuántas noches llevas este año y cuántas horas de regalo te han dado. Desde ahí se abre <a href="#simulador">¿Me compensan las noches?</a></dd>
+          </dl>
+
+          <div class="help-story">
+            <p class="help-story-title">Caso práctico: Lucía, a 30 de noviembre</p>
+            <p>Seguimos con Lucía (noches que cuentan 12 h, y 11 h desde la 41). Su hospital le pide <strong>1.620 h al año</strong>, su turno normal es de <strong>7 h</strong> y tiene <strong>22 días de vacaciones y 6 de asuntos propios</strong>.</p>
+            <ol class="help-steps">
+              <li><b>Rellena Tu jornada anual:</b> <em>1620</em> en Horas de jornada al año, <em>7</em> en Horas por día de vacaciones, <em>22</em> y <em>6</em> en los días.</li>
+              <li><b>Pinta sus ausencias.</b> Ya tiene puestas en el calendario las 22 vacaciones y los 6 asuntos propios del año, con sus tipos de turno marcados como ausencia.</li>
+              <li><b>Mete los meses pasados.</b> Su cuadrante está completo desde el 1 de enero hasta el 31 de diciembre.</li>
+            </ol>
+            <p><b>La app calcula:</b></p>
+            <div class="help-calc">
+              <p>Ausencias: (22 + 6) × 7 h = 196 h</p>
+              <p><b>Jornada que debes</b> = 1.620 − 196 = <b>1.424 h</b></p>
+              <p><b>Computadas hasta hoy</b> = 120 turnos de día × 7 h + 40 noches × 12 h = 840 + 480 = <b>1.320 h</b></p>
+              <p><b>Te quedan por hacer</b> = 1.424 − 1.320 = <b>104 h</b></p>
+              <p><b>Planificadas hasta fin de año</b> = 5 turnos de día × 7 h + 5 noches × 11 h (ya está en el tramo bajo) = 35 + 55 = <b>90 h</b></p>
+              <p><b>Al cerrar el año</b> = 90 − 104 = <b>−14 h</b> → «Al cerrar el año te faltarán 14 h»</p>
+            </div>
+            <p><b>Qué hace Lucía con esto:</b> sabe en noviembre, no en enero, que le faltan 14 h. Puede pedir dos mañanas más (2 × 7 h = 14 h), o mirar en <a href="#simulador">¿Me compensan las noches?</a> si le sale mejor cubrirlas con noches.</p>
           </div>
-          <h3>¿Cambia el cómputo a partir de cierta noche?</h3>
-          <p>En algunos sitios, a partir de cierto número de noches al año cada noche cuenta menos (o más). Añade un <strong>tramo</strong>: desde qué noche cambia y cuánto te cuenta entonces una noche de 10 h. El recuento vuelve a empezar cada 1 de enero.</p>
-          <div class="help-cases">
-            <article>
-              <h3>Sin tramos</h3>
-              <p class="help-when">Si todas tus noches cuentan igual hagas las que hagas.</p>
-            </article>
-            <article>
-              <h3>Con un tramo</h3>
-              <p class="help-when">Si a partir de una noche concreta te cuentan distinto.</p>
-              <p class="help-eg"><b>Ejemplo:</b> las primeras 42 noches te cuentan 12 h 41 min y desde la 43, 10 h 40 min. Con 50 noches de 10 h: 42 × 12 h 41 min + 8 × 10 h 40 min = <b>618 h 2 min</b> computadas por 500 h trabajadas.</p>
-            </article>
-          </div>
-          <p class="help-example">Son cifras de ejemplo. Pon las de tu centro: suelen estar en el acuerdo de jornada o te las dice tu supervisión o recursos humanos.</p>
-          <h3>¿Cuánto te pagan de más en festivo?</h3>
-          <div class="help-cases">
-            <article>
-              <h3>Sin extra</h3>
-              <p class="help-when">Si en festivo cobras lo mismo.</p>
-            </article>
-            <article>
-              <h3>Importe fijo por turno</h3>
-              <p class="help-when">Si te pagan una cantidad fija por trabajar un festivo, dure lo que dure.</p>
-              <p class="help-eg"><b>Ejemplo:</b> 20 € extra por turno. Un turno de 100 € en festivo pasa a 120 €.</p>
-            </article>
-            <article>
-              <h3>Importe por hora trabajada</h3>
-              <p class="help-when">Si el plus va por horas, así una noche larga cobra más que una mañana.</p>
-              <p class="help-eg"><b>Ejemplo:</b> 2,50 € extra por hora. Una noche de 10 h en festivo suma 25 €.</p>
-            </article>
-            <article>
-              <h3>Según el precio del turno</h3>
-              <p class="help-when">Si el plus es un porcentaje de lo que vale el turno.</p>
-              <p class="help-eg"><b>Ejemplo:</b> 25 € por cada 100 € (un 25 %). Un turno de 80 € en festivo pasa a 100 €.</p>
-            </article>
-          </div>
-          <h3>Qué días reciben el plus</h3>
+
+          <h3>Errores típicos</h3>
           <ul>
-            <li>Toca <strong>Seleccionar festivos</strong> y marca todas las fechas de una vez en el calendario. Toca otra vez para desmarcar.</li>
-            <li>Activa <strong>Aplicar el mismo plus todos los domingos</strong> si en tu trabajo el domingo se paga como festivo. Si solo algunos domingos, déjalo desactivado y márcalos a mano.</li>
-            <li>El extra se aplica si el turno <strong>empieza</strong> en esa fecha. Una noche del 24 al 25 de diciembre cuenta como del 24.</li>
+            <li><strong>Empezar a usar la app en octubre sin meter los meses de antes.</strong> El balance dirá que te faltan cientos de horas. Mete los meses pasados con una <a href="#rotaciones">rotación</a> y corrige los días sueltos.</li>
+            <li><strong>No marcar las vacaciones como ausencia.</strong> Si tu tipo «Vacaciones» no tiene «Cuenta como ausencia», esos días no bajan la jornada.</li>
+            <li><strong>Poner en «Horas por día de vacaciones» las horas de una noche.</strong> Pon lo que dura tu turno normal o lo que diga tu convenio.</li>
           </ul>
-          <p>Al cambiar las reglas se recalculan también las estadísticas y el balance de fechas pasadas.</p>
         </section>
 
-        <section id="simulador" class="help-section">
+        <section id="simulador" class="help-section help-guide">
+          <p class="help-kicker">Guía paso a paso</p>
           <h2>¿Me compensan las noches?</h2>
           <figure class="help-shot">
             <img src="../assets/ayuda/simulador.webp" width="480" height="1067" alt="Simulador de noches con un deslizador, las horas regaladas por noches y cómo quedaría el año.">
             <figcaption>Mueve la barra para ver qué pasaría con más o menos noches. Tu calendario no cambia.</figcaption>
           </figure>
-          <p>Lo abres desde la franja morada de noches del balance.</p>
-          <p class="help-when-block"><b>Te sirve si</b> te ofrecen coger más noches (o dejar de hacerlas) y quieres saber cómo queda tu jornada antes de decir que sí.</p>
-          <ul>
-            <li><strong>Horas regaladas por noches:</strong> lo que te suman las noches por encima de lo que trabajas.</li>
-            <li><strong>Al cerrar el año:</strong> cómo quedaría tu balance con ese número de noches.</li>
-            <li>Si tienes tramos, te avisa de en qué noche empieza a compensarte menos.</li>
-          </ul>
-          <div class="help-example">
-            <p><b>Ejemplo</b></p>
-            <p>Tienes 67 noches y al cerrar el año te faltan 12 h 38 min. Mueves la barra hacia la derecha para ver cuántas noches más necesitas para cuadrar. La app te avisa: «la noche 68 ya solo te contaría como 10 h 40 min, cuando las primeras te cuentan 12 h 41 min». A partir de ahí cada noche te compensa menos, y quizá prefieras cuadrar con turnos de día.</p>
+
+          <h3>Primero, la idea en sencillo</h3>
+          <p>Si cada noche te regala horas, hacer más noches te acerca antes a tu jornada. Pero si a partir de cierta noche el regalo baja, llega un momento en que <strong>otra noche más ya no te compensa tanto</strong>. Este simulador te responde a una pregunta: <strong>«si hiciera X noches este año en vez de las que tengo, ¿cómo acabaría el año?»</strong>.</p>
+          <p>Es solo una prueba: mueves la barra y miras. Tu calendario no cambia.</p>
+
+          <h3>Qué ves en la pantalla</h3>
+          <dl class="help-terms">
+            <dt>El número grande y la barra</dt><dd>Cuántas noches estás probando. Debajo, cuántas tienes ahora de verdad en el calendario.</dd>
+            <dt>Horas regaladas por noches</dt><dd>Todo el regalo que te darían esas noches en el año.</dd>
+            <dt>Al cerrar el año</dt><dd>Cómo quedaría tu balance con ese número de noches. En rojo si te faltarían horas.</dd>
+            <dt>El aviso amarillo</dt><dd>Te dice cuánto te contaría la siguiente noche. Si ya has pasado al tramo bajo, te avisa de que cada noche te compensa menos.</dd>
+          </dl>
+          <p class="help-tip"><strong>Qué supone la cuenta:</strong> que cambias turnos de día por noches que duran lo mismo que tus noches. Por eso solo suma o resta el <em>regalo</em>: las horas que trabajas de verdad no cambian.</p>
+
+          <div class="help-story">
+            <p class="help-story-title">Caso práctico: Lucía decide si coge más noches</p>
+            <p>Lucía tiene <strong>45 noches</strong> en el año y el balance le dice que le faltarán <strong>14 h</strong>. Sus reglas: regalo de 2 h por noche hasta la 40 y de 1 h desde la 41. Una compañera le ofrece cambiarle turnos de día por noches.</p>
+            <ol class="help-steps">
+              <li><b>Abre el simulador</b> desde la franja morada del balance. Ve «45 noches», «Horas regaladas por noches: 85 h» y «Al cerrar el año: −14 h».</li>
+              <li><b>Mueve la barra a 50 noches.</b> 5 noches más en el tramo bajo, 1 h de regalo cada una → <b>−9 h</b>. Mejor, pero aún le faltan.</li>
+              <li><b>Sigue hasta 59 noches.</b> 14 noches más × 1 h = 14 h → <b>0 h</b>. Cuadra justo.</li>
+              <li><b>Prueba hacia atrás, 40 noches.</b> Pierde 5 h de regalo → <b>−19 h</b>.</li>
+            </ol>
+            <div class="help-calc">
+              <p>Regalo con 45 noches = 40 × 2 h + 5 × 1 h = <b>85 h</b></p>
+              <p>Regalo con 59 noches = 40 × 2 h + 19 × 1 h = <b>99 h</b> → 14 h más → balance <b>0 h</b></p>
+              <p>Regalo con 40 noches = 40 × 2 h = <b>80 h</b> → 5 h menos → balance <b>−19 h</b></p>
+            </div>
+            <p><b>La conclusión de Lucía:</b> para cubrir 14 h con noches tendría que cambiar <b>14 turnos de día por noches</b>, porque ya está en el tramo en que cada noche solo le regala 1 h. Le compensa más pedir <b>dos mañanas extra</b> (14 h). Si hubiera tenido solo 30 noches, cada noche nueva le regalaría 2 h y le bastaría con cambiar 7.</p>
           </div>
-          <p>Calcula con noches de la misma duración que las tuyas y suponiendo que cambias turnos de día por noches de la misma duración. Es una simulación: no toca tu cuadrante.</p>
-          <p class="help-tip">¿No te sale? Solo aparece si has puesto tu <a href="#balance">jornada anual</a> y tienes algún tipo de turno marcado como <strong>Turno nocturno</strong>.</p>
+
+          <h3>Si no te aparece</h3>
+          <ul>
+            <li>Tienes que haber puesto tu <a href="#balance">jornada anual</a>.</li>
+            <li>Tienes que tener algún tipo de turno marcado como <strong>Turno nocturno</strong>.</li>
+            <li>Si tus noches no tienen regalo (10 h cuentan 10 h), el simulador no cambiará nada al mover la barra: para ti hacer noches o días da igual en horas.</li>
+          </ul>
         </section>
+
+
 
         <section id="cambios" class="help-section">
           <h2>Cambios de turno</h2>

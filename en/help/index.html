@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="en" href="./">
   <link rel="icon" href="../../assets/shift-more.png">
   <link rel="stylesheet" href="../../styles.css?v=2">
-  <link rel="stylesheet" href="../../help.css?v=2">
+  <link rel="stylesheet" href="../../help.css?v=3">
 </head>
 <body>
   <a class="skip" href="#contenido">Skip to content</a>
@@ -30,6 +30,14 @@
       <h1>How does Shift &amp; More work?</h1>
       <p class="lead">Every option in the app, with an example and when it's useful. If you would rather practise, tap the <strong>?</strong> button at the top of the app: it has guided exercises that don't change your data.</p>
       <p class="help-tip">The app is in Spanish for now. Button names are shown in Spanish, with the English meaning next to them.</p>
+      <div class="help-featured">
+        <p><b>Finding the calendar rules, yearly hours or the night simulator hard to follow?</b> Each has a step-by-step guide following Lucía, a nurse who works nights:</p>
+        <ul>
+          <li><a href="#noches">Calendar rules: nights and holidays</a></li>
+          <li><a href="#balance">Your yearly hours and the balance</a></li>
+          <li><a href="#simulador">Are nights worth it?</a></li>
+        </ul>
+      </div>
       <form class="help-search" role="search" onsubmit="return false">
         <label for="help-filter">Search the help</label>
         <input id="help-filter" type="search" placeholder="For example: nights, backup, rotation…" autocomplete="off">
@@ -49,8 +57,8 @@
           <li><a href="#agenda">Planner, alarms and photos</a></li>
           <li><a href="#calendarios">Several calendars</a></li>
           <li><a href="#horas">Hours and statistics</a></li>
-          <li><a href="#balance">Yearly hours balance</a></li>
-          <li><a href="#noches">Nights and holidays</a></li>
+          <li><a href="#noches">Rules: nights and holidays</a></li>
+          <li><a href="#balance">Yearly hours and balance</a></li>
           <li><a href="#simulador">Are nights worth it?</a></li>
           <li><a href="#cambios">Shift swaps</a></li>
           <li><a href="#copias">Backups and export</a></li>
@@ -351,118 +359,175 @@
           <p class="help-warn">Pay is always calculated with the current price. If you raise a rate, past months change too.</p>
         </section>
 
-        <section id="balance" class="help-section">
-          <h2>Yearly hours balance</h2>
+        <section id="noches" class="help-section help-guide">
+          <p class="help-kicker">Step-by-step guide</p>
+          <h2>Calendar rules: nights and holidays</h2>
+          <p>The rules tell the app <strong>how much each night counts towards your yearly hours</strong> and <strong>how much extra you earn on holidays</strong>. Open them from <strong>Mi calendario</strong> → pencil → <strong>Reglas del calendario</strong> (Calendar rules). Each calendar has its own.</p>
+
+          <h3>First, the idea in plain words</h3>
+          <p>At many jobs, especially in healthcare, working at night "is worth more" towards your hours. You work 10 hours, but for the hours you owe per year they record more, for example 12. Those 2 extra hours are like a <strong>gift</strong>: hours you don't work but that count as worked.</p>
+          <p>The app needs to know how big that gift is in your case to get the sums right. If you don't get one, you don't need to change anything.</p>
+
+          <h3>What each field means</h3>
+          <dl class="help-terms">
+            <dt>Do your nights count for more hours?</dt>
+            <dd>Enter how much <strong>a 10-hour night</strong> counts for. It always asks about 10 h so it's easy to compare. If your nights are a different length, the app scales it for you. If they count the same as day hours, leave 10 h.</dd>
+            <dt>Does it change after a certain night? (tiers)</dt>
+            <dd>Only if, after a certain number of nights per year, you stop getting the same gift. A tier says: "from night number X, a 10 h night counts as Y". Nights are counted from 1 January and the counter resets every year.</dd>
+            <dt>How much extra do you get on holidays?</dt>
+            <dd>The extra in euros added to the shift's pay: fixed per shift, per hour worked or relative to the shift's price. It only affects money, not hours.</dd>
+            <dt>Which days get the extra</dt>
+            <dd>The holiday dates you tick (you can tick several at once) and, if you like, every Sunday.</dd>
+          </dl>
+          <p class="help-warn">Night rules only apply to shift types marked as <strong>Turno nocturno</strong> (Night shift) in My shifts. If it isn't ticked, the night counts the hours it lasts and nothing more.</p>
+
+          <div class="help-story">
+            <p class="help-story-title">Worked example: Lucía, a hospital nurse</p>
+            <p>Lucía works rotating mornings (7 h), afternoons (7 h) and nights from 22:00 to 8:00 (10 h). Her hospital's working-hours agreement says <strong>each night counts as 12 h</strong>, but <strong>from the 41st night of the year only 11 h</strong>. A night pays 120 € and on holidays she gets <strong>20 € extra per shift</strong>. The figures are made up for the example.</p>
+            <ol class="help-steps">
+              <li><b>Mark the night as a night shift.</b> In My shifts, edit "Night" and turn on <em>Turno nocturno</em>. Without this, nothing below applies.</li>
+              <li><b>Enter what a night counts for.</b> In Calendar rules, under "Do your nights count for more hours?", enter <em>12 h 0 min</em>. The app confirms: "A 10 h night counts as 12 h: you're given 2 h".</li>
+              <li><b>Add the tier.</b> Tap <em>Añadir tramo</em> (Add tier): "From night number" <em>41</em> and <em>11 h 0 min</em>. From night 41, the gift drops to 1 h.</li>
+              <li><b>Set the holiday extra.</b> Under "How the extra is paid" choose <em>Fixed amount per shift</em> and enter <em>20</em>.</li>
+              <li><b>Tick the holidays.</b> Tap <em>Seleccionar festivos</em> (Select holidays) and tick 1 and 6 January, 1 May, 25 December… all at once. Tap <em>Aplicar selección</em> (Apply).</li>
+            </ol>
+            <p><b>What the app does with this:</b></p>
+            <div class="help-calc">
+              <p>Night no. 10 of the year → counts <b>12 h</b> (works 10 h, gift 2 h)</p>
+              <p>Night no. 41 of the year → counts <b>11 h</b> (gift 1 h)</p>
+              <p>A short 8 h night one day → 8 × 12 ÷ 10 = <b>9 h 36 min</b></p>
+              <p>45 nights in the year → 40 × 12 h + 5 × 11 h = <b>535 h</b> for 450 h worked: <b>85 h gift</b></p>
+              <p>Night on a holiday → 120 € + 20 € = <b>140 €</b></p>
+            </div>
+          </div>
+
+          <h3>The three kinds of holiday extra, with Lucía's night (120 €, 10 h)</h3>
+          <div class="help-cases">
+            <article><h3>Fixed amount per shift: 20 €</h3><p class="help-when">120 € + 20 € = <b>140 €</b>, however long the shift.</p></article>
+            <article><h3>Per hour: 2 € an hour</h3><p class="help-when">120 € + 10 h × 2 € = <b>140 €</b>. A 7 h morning would only add 14 €.</p></article>
+            <article><h3>Relative: 20 € per 100 €</h3><p class="help-when">That's 20%: 120 € + 24 € = <b>144 €</b>.</p></article>
+          </div>
+
+          <h3>Common mistakes</h3>
+          <ul>
+            <li><strong>Not ticking "Turno nocturno".</strong> Nights only count their length and the balance looks worse than it is.</li>
+            <li><strong>Entering the gift instead of the total.</strong> If you're credited 12 h, enter 12 h, not 2 h.</li>
+            <li><strong>The night of 24 to 25 December.</strong> The extra goes by the day the shift <em>starts</em>. If only the 25th is ticked, the night starting on the 24th doesn't get it. Tick the 24th too if your job pays it.</li>
+            <li><strong>Changing the rules mid-year.</strong> The whole year is recalculated, past months included. If your rules really changed, use another calendar for the new period.</li>
+          </ul>
+        </section>
+
+        <section id="balance" class="help-section help-guide">
+          <p class="help-kicker">Step-by-step guide</p>
+          <h2>Your yearly hours and the balance</h2>
           <figure class="help-shot">
             <img src="../../assets/ayuda/balance.webp" width="480" height="1067" alt="Hours balance card: hours owed, hours credited to date, hours left, nights this year and vacation and personal days.">
-            <figcaption>The balance tells you whether you will be short or over at the end of the year.</figcaption>
+            <figcaption>The balance card, below the month.</figcaption>
           </figure>
-          <p>It's the card below the month. It answers "do I owe hours or am I owed them?".</p>
-          <p class="help-when-block"><b>It's for you if</b> you have yearly hours to meet (public healthcare, agreements with annual hours) and want to know before December whether you'll owe hours or can ask for days off.</p>
-          <h3>Setting it up</h3>
-          <p>Tap <strong>Indicar mi jornada</strong> (Set my working hours), or <strong>Ajustar jornada</strong> if you already did, and fill in:</p>
-          <ul>
-            <li><strong>Working hours per year.</strong> Usually in your workplace's work calendar or agreement.</li>
-            <li><strong>Hours per vacation day.</strong> The length of your normal shift: you don't work that day, so it takes those hours off your total.</li>
-            <li><strong>Vacation and personal days</strong> you get per year.</li>
-          </ul>
-          <h3>What each number means</h3>
+
+          <h3>First, the idea in plain words</h3>
+          <p>If you work shifts, you usually don't have a fixed 8-hour day. What you have is a <strong>number of hours you must work over the whole year</strong>: your yearly hours. Since every month is different, it's easy to reach December owing hours, or having worked too many, without noticing.</p>
+          <p>The balance does that sum for you: <strong>what you owe</strong> against <strong>what your roster gives</strong>, with nights already counted by your <a href="#noches">rules</a>.</p>
+
+          <h3>What each field of "Tu jornada anual" (Your yearly hours) means</h3>
+          <p>Open it with <strong>Indicar mi jornada</strong> on the balance card (or <strong>Ajustar jornada</strong> if you already did).</p>
           <dl class="help-terms">
-            <dt>Jornada que debes (Hours owed)</dt><dd>Your yearly hours minus the hours of the leave days you have marked.</dd>
-            <dt>Computadas hasta hoy (Credited to date)</dt><dd>Hours worked up to today, with nights already counted by your rules.</dd>
-            <dt>Te quedan por hacer (Left to do)</dt><dd>What you still need to reach your yearly hours.</dd>
-            <dt>Planificadas hasta fin de año (Planned to year end)</dt><dd>Hours of the shifts already in your calendar from now to 31 December.</dd>
-            <dt>Al cerrar el año (At year end)</dt><dd>How many hours you will be short or over if you work everything planned.</dd>
+            <dt>Working hours per year</dt>
+            <dd>The total hours you must work in the year, before taking off holidays. Usually in your work calendar, collective agreement or working-hours agreement. If you don't know it, ask HR.</dd>
+            <dt>Hours per vacation day</dt>
+            <dd>How many hours each vacation or personal day takes off your total. Usually the length of your normal shift. It's used for both vacation and personal days.</dd>
+            <dt>Vacation days per year</dt>
+            <dd>The days you're entitled to. Only used so the card can tell you how many you've used and how many are left.</dd>
+            <dt>Personal days per year</dt>
+            <dd>Same as above, for personal days.</dd>
           </dl>
-          <div class="help-example">
-            <p><b>Full example</b></p>
-            <p>Yearly hours: 1,600 h. You've marked 22 vacation days and 6 personal days at 7 h each: 28 × 7 = 196 h. <b>Hours owed:</b> 1,600 − 196 = 1,404 h.</p>
-            <p>You have 1,200 h credited and 190 h planned to year end: 1,390 h. <b>At year end you'll be 14 h short.</b> Two more 7 h shifts and you're even.</p>
-          </div>
-          <p class="help-tip">If you start mid-year, fill in the past months too. Otherwise the balance will say you are many hours short.</p>
-        </section>
+          <p class="help-warn">Your hours only go down for days you have <strong>painted</strong> in the calendar with a Vacation or Personal day shift, not for the number in "days per year". If you have 22 days but haven't painted any yet, your hours don't go down.</p>
 
-        <section id="noches" class="help-section">
-          <h2>Nights and holidays</h2>
-          <p>Each calendar has its own rules. Open them from <strong>Mi calendario</strong> → pencil → <strong>Reglas del calendario</strong> (Calendar rules).</p>
-          <h3>Do your nights count for more hours?</h3>
-          <p>At many jobs, night hours count for more towards your yearly total than day hours. Enter how much a 10-hour night counts for. It only applies to shift types marked as <strong>Turno nocturno</strong> (Night shift).</p>
-          <div class="help-cases">
-            <article>
-              <h3>They count the same</h3>
-              <p class="help-when">Leave 10 h. Nights add the hours you work.</p>
-            </article>
-            <article>
-              <h3>They count for more</h3>
-              <p class="help-when">Enter what your workplace credits per 10 h night. The app tells you how much you're "given".</p>
-              <p class="help-eg"><b>Example:</b> if your employer counts each 10 h night as 11 h, enter 11 h 0 min: you're given 1 h per night. With 40 nights a year, that's 40 h less to work.</p>
-            </article>
+          <h3>What each number on the card means</h3>
+          <dl class="help-terms">
+            <dt>Jornada que debes (Hours owed)</dt><dd>Working hours per year − (leave days painted × hours per day).</dd>
+            <dt>Computadas hasta hoy (Credited to date)</dt><dd>What you've worked up to today, with nights counted by your rules.</dd>
+            <dt>Te quedan por hacer (Left to do)</dt><dd>Hours owed − credited to date.</dd>
+            <dt>Planificadas hasta fin de año (Planned to year end)</dt><dd>What the shifts already in your calendar add up to from tomorrow to 31 December.</dd>
+            <dt>Al cerrar el año (At year end)</dt><dd>Planned − left to do. Negative means you'll be short. Positive means you'll be over.</dd>
+            <dt>Purple nights strip</dt><dd>How many nights you have this year and how many gift hours they've given you. It opens <a href="#simulador">Are nights worth it?</a></dd>
+          </dl>
+
+          <div class="help-story">
+            <p class="help-story-title">Worked example: Lucía, on 30 November</p>
+            <p>Back to Lucía (nights count 12 h, and 11 h from night 41). Her hospital asks for <strong>1,620 h a year</strong>, her normal shift is <strong>7 h</strong> and she has <strong>22 vacation days and 6 personal days</strong>.</p>
+            <ol class="help-steps">
+              <li><b>Fill in Your yearly hours:</b> <em>1620</em> in Working hours per year, <em>7</em> in Hours per vacation day, <em>22</em> and <em>6</em> for the days.</li>
+              <li><b>Paint her leave.</b> All 22 vacation days and 6 personal days of the year are already in the calendar, with their shift types marked as leave.</li>
+              <li><b>Enter past months.</b> Her roster is complete from 1 January to 31 December.</li>
+            </ol>
+            <p><b>The app works out:</b></p>
+            <div class="help-calc">
+              <p>Leave: (22 + 6) × 7 h = 196 h</p>
+              <p><b>Hours owed</b> = 1,620 − 196 = <b>1,424 h</b></p>
+              <p><b>Credited to date</b> = 120 day shifts × 7 h + 40 nights × 12 h = 840 + 480 = <b>1,320 h</b></p>
+              <p><b>Left to do</b> = 1,424 − 1,320 = <b>104 h</b></p>
+              <p><b>Planned to year end</b> = 5 day shifts × 7 h + 5 nights × 11 h (already in the lower tier) = 35 + 55 = <b>90 h</b></p>
+              <p><b>At year end</b> = 90 − 104 = <b>−14 h</b> → "At year end you'll be 14 h short"</p>
+            </div>
+            <p><b>What Lucía does with this:</b> she knows in November, not January, that she's 14 h short. She can ask for two extra mornings (2 × 7 h = 14 h), or check <a href="#simulador">Are nights worth it?</a> to see whether covering them with nights is better.</p>
           </div>
-          <h3>Does it change after a certain night?</h3>
-          <p>At some workplaces, after a certain number of nights per year each night counts for less (or more). Add a <strong>tier</strong>: from which night it changes and how much a 10 h night counts from then on. The count restarts every 1 January.</p>
-          <div class="help-cases">
-            <article>
-              <h3>No tiers</h3>
-              <p class="help-when">If all your nights count the same however many you work.</p>
-            </article>
-            <article>
-              <h3>One tier</h3>
-              <p class="help-when">If from a certain night onwards they count differently.</p>
-              <p class="help-eg"><b>Example:</b> your first 42 nights count as 12 h 41 min and from night 43, 10 h 40 min. With 50 nights of 10 h: 42 × 12 h 41 min + 8 × 10 h 40 min = <b>618 h 2 min</b> credited for 500 h worked.</p>
-            </article>
-          </div>
-          <p class="help-example">These are sample figures. Use your workplace's: they're usually in the working-hours agreement, or your manager or HR can tell you.</p>
-          <h3>How much extra do you get on holidays?</h3>
-          <div class="help-cases">
-            <article>
-              <h3>No extra</h3>
-              <p class="help-when">If you're paid the same on holidays.</p>
-            </article>
-            <article>
-              <h3>Fixed amount per shift</h3>
-              <p class="help-when">If you get a fixed amount for working a holiday, however long the shift.</p>
-              <p class="help-eg"><b>Example:</b> 20 € extra per shift. A 100 € shift on a holiday becomes 120 €.</p>
-            </article>
-            <article>
-              <h3>Amount per hour worked</h3>
-              <p class="help-when">If the extra is per hour, so a long night earns more than a morning.</p>
-              <p class="help-eg"><b>Example:</b> 2.50 € extra per hour. A 10 h night on a holiday adds 25 €.</p>
-            </article>
-            <article>
-              <h3>Relative to the shift's price</h3>
-              <p class="help-when">If the extra is a percentage of what the shift is worth.</p>
-              <p class="help-eg"><b>Example:</b> 25 € per 100 € (25%). An 80 € shift on a holiday becomes 100 €.</p>
-            </article>
-          </div>
-          <h3>Which days get the extra</h3>
+
+          <h3>Common mistakes</h3>
           <ul>
-            <li>Tap <strong>Seleccionar festivos</strong> (Select holidays) and tick all the dates at once on the calendar. Tap again to untick.</li>
-            <li>Turn on <strong>Aplicar el mismo plus todos los domingos</strong> (Same extra every Sunday) if Sundays are paid as holidays at your job. If only some Sundays are, leave it off and tick them by hand.</li>
-            <li>The extra applies when the shift <strong>starts</strong> on that date. A night from 24 to 25 December counts as the 24th.</li>
+            <li><strong>Starting in October without entering earlier months.</strong> The balance will say you're hundreds of hours short. Enter the past months with a <a href="#rotaciones">rotation</a> and fix single days.</li>
+            <li><strong>Not marking vacations as leave.</strong> If your "Vacation" type doesn't have "Counts as leave", those days don't reduce your hours.</li>
+            <li><strong>Entering a night's hours in "Hours per vacation day".</strong> Use your normal shift length or what your agreement says.</li>
           </ul>
-          <p>Changing the rules also recalculates past statistics and the balance.</p>
         </section>
 
-        <section id="simulador" class="help-section">
+        <section id="simulador" class="help-section help-guide">
+          <p class="help-kicker">Step-by-step guide</p>
           <h2>Are nights worth it?</h2>
           <figure class="help-shot">
             <img src="../../assets/ayuda/simulador.webp" width="480" height="1067" alt="Night simulator with a slider, the extra hours from nights and how the year would end.">
             <figcaption>Move the slider to see what would happen with more or fewer nights. Your calendar doesn't change.</figcaption>
           </figure>
-          <p>Open it from the purple nights strip in the balance (<strong>¿Me compensan las noches?</strong>).</p>
-          <p class="help-when-block"><b>It's for you if</b> you're offered more nights (or want to stop doing them) and want to see how your hours end up before saying yes.</p>
-          <ul>
-            <li><strong>Horas regaladas por noches</strong> (Extra hours from nights): what nights add on top of the hours you work.</li>
-            <li><strong>Al cerrar el año</strong> (At year end): how your balance would end with that number of nights.</li>
-            <li>If you have tiers, it tells you from which night they start paying off less.</li>
-          </ul>
-          <div class="help-example">
-            <p><b>Example</b></p>
-            <p>You have 67 nights and will be 12 h 38 min short at year end. Move the slider right to see how many more nights you need to break even. The app warns you: "night 68 would only count as 10 h 40 min, while your first ones count as 12 h 41 min". From there each night pays off less, and you might prefer to make up the hours with day shifts.</p>
+
+          <h3>First, the idea in plain words</h3>
+          <p>If each night gives you gift hours, doing more nights gets you to your yearly hours sooner. But if the gift drops after a certain night, there comes a point where <strong>one more night isn't worth as much</strong>. This simulator answers one question: <strong>"if I did X nights this year instead of the ones I have, how would my year end?"</strong>.</p>
+          <p>It's only a test: move the slider and look. Your calendar doesn't change.</p>
+
+          <h3>What you see on screen</h3>
+          <dl class="help-terms">
+            <dt>The big number and the slider</dt><dd>How many nights you're trying. Below, how many you actually have in the calendar.</dd>
+            <dt>Horas regaladas por noches (Gift hours from nights)</dt><dd>The total gift those nights would give you over the year.</dd>
+            <dt>Al cerrar el año (At year end)</dt><dd>How your balance would end with that number of nights. Red if you'd be short.</dd>
+            <dt>The yellow note</dt><dd>How much the next night would count. If you're already in the lower tier, it warns you that each night pays off less.</dd>
+          </dl>
+          <p class="help-tip"><strong>What the sum assumes:</strong> that you swap day shifts for nights as long as yours. That's why it only adds or removes the <em>gift</em>: the hours you actually work don't change.</p>
+
+          <div class="help-story">
+            <p class="help-story-title">Worked example: Lucía decides whether to take more nights</p>
+            <p>Lucía has <strong>45 nights</strong> this year and the balance says she'll be <strong>14 h</strong> short. Her rules: a 2 h gift per night up to night 40, and 1 h from night 41. A colleague offers to swap day shifts for nights.</p>
+            <ol class="help-steps">
+              <li><b>Open the simulator</b> from the purple strip in the balance. She sees "45 nights", "Gift hours from nights: 85 h" and "At year end: −14 h".</li>
+              <li><b>Move the slider to 50 nights.</b> 5 more nights in the lower tier, 1 h gift each → <b>−9 h</b>. Better, but still short.</li>
+              <li><b>Keep going to 59 nights.</b> 14 more nights × 1 h = 14 h → <b>0 h</b>. Exactly even.</li>
+              <li><b>Try going back to 40 nights.</b> She loses 5 h of gift → <b>−19 h</b>.</li>
+            </ol>
+            <div class="help-calc">
+              <p>Gift with 45 nights = 40 × 2 h + 5 × 1 h = <b>85 h</b></p>
+              <p>Gift with 59 nights = 40 × 2 h + 19 × 1 h = <b>99 h</b> → 14 h more → balance <b>0 h</b></p>
+              <p>Gift with 40 nights = 40 × 2 h = <b>80 h</b> → 5 h less → balance <b>−19 h</b></p>
+            </div>
+            <p><b>Lucía's conclusion:</b> to cover 14 h with nights she'd have to swap <b>14 day shifts for nights</b>, because she's already in the tier where each night only gives 1 h. Asking for <b>two extra mornings</b> (14 h) is better. If she'd had only 30 nights, each new night would give 2 h and swapping 7 would be enough.</p>
           </div>
-          <p>It assumes nights as long as yours and that you swap day shifts for nights of the same length. It's a simulation: your roster stays as it is.</p>
-          <p class="help-tip">Can't see it? It only appears once you have set your <a href="#balance">yearly hours</a> and have at least one shift type marked as <strong>Turno nocturno</strong>.</p>
+
+          <h3>If you can't see it</h3>
+          <ul>
+            <li>You need to have set your <a href="#balance">yearly hours</a>.</li>
+            <li>You need at least one shift type marked as <strong>Turno nocturno</strong>.</li>
+            <li>If your nights have no gift (10 h count as 10 h), moving the slider won't change anything: for you, nights and days are the same in hours.</li>
+          </ul>
         </section>
+
+
 
         <section id="cambios" class="help-section">
           <h2>Shift swaps</h2>
