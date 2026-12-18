@@ -152,6 +152,11 @@
               <p class="help-when">Tick it on night shifts if nights count for more at your workplace. If you don't, the <a href="#noches">night rules</a> won't apply to that shift.</p>
               <p class="help-eg"><b>Example:</b> tick "Night" and "Night on-call", but not "Afternoon", even if the afternoon ends at 22:00.</p>
             </article>
+            <article>
+              <h3>Cuenta para tu jornada anual (Counts towards your yearly hours), off</h3>
+              <p class="help-when">For work that is paid separately and doesn't count towards your regular hours, such as doctors' on-call duty or overtime. It still adds to hours worked and pay, but not to the balance.</p>
+              <p class="help-eg"><b>Example:</b> in the Medicine template, "Day on-call" and "Night on-call" already come with this option off.</p>
+            </article>
           </div>
           <h3>Pay: per shift, per hour or per module?</h3>
           <div class="help-cases">
@@ -256,7 +261,8 @@
               <p class="help-eg"><b>Example:</b> in March you move from rotating shifts to fixed mornings. Generate "Weekday mornings" from 1 March with this option on.</p>
             </article>
           </div>
-          <p>If you don't like it, tap <strong>Deshacer rotación</strong> (Undo rotation). Then fix single days by painting over them.</p>
+          <p>If you're already part-way through the cycle on the start date, pick which step you're on (for example, the second night).</p>
+          <p>When you apply it, the app warns you if any day is left with less than 12 h of rest. If you don't like it, tap <strong>Deshacer rotación</strong> (Undo rotation). Then fix single days by painting over them.</p>
         </section>
 
         <section id="agenda" class="help-section">
@@ -334,7 +340,7 @@
             </article>
             <article>
               <h3>Credited hours</h3>
-              <p class="help-when">The hours that count towards your yearly total, after your <a href="#noches">night rules</a>.</p>
+              <p class="help-when">The hours that count towards your yearly total, after your <a href="#noches">night rules</a> and without types that don't count towards your yearly hours. When they differ from planned hours, you also see them below the month.</p>
               <p class="help-eg"><b>Example:</b> 10 nights of 10 h are 100 h planned. If each night counts as 12 h 41 min, that's 126 h 50 min credited.</p>
             </article>
           </div>
@@ -441,12 +447,13 @@
             <dt>Personal days per year</dt>
             <dd>Same as above, for personal days.</dd>
           </dl>
-          <p class="help-warn">Your hours only go down for days you have <strong>painted</strong> in the calendar with a Vacation or Personal day shift, not for the number in "days per year". If you have 22 days but haven't painted any yet, your hours don't go down.</p>
+          <p class="help-warn">Your hours only go down for days you have <strong>painted</strong> in the calendar with a Vacation or Personal day shift, not for the number in "days per year". If you have 22 days but haven't painted any yet, your hours don't go down. That's why, if you have days left to place, the card tells you how you'd end the year if you take them on days that are free now.</p>
+          <p class="help-warn">If a day has both a leave day and a work shift, it counts as worked: it doesn't lower your hours or use up allowance. The app warns you when you paint it.</p>
 
           <h3>What each number on the card means</h3>
           <dl class="help-terms">
             <dt>Jornada que debes (Hours owed)</dt><dd>Working hours per year − (leave days painted × hours per day).</dd>
-            <dt>Computadas hasta hoy (Credited to date)</dt><dd>What you've worked up to today, with nights counted by your rules.</dd>
+            <dt>Computadas hasta hoy (incluido) (Credited to date, today included)</dt><dd>What you've worked up to today, with nights counted by your rules. Today's shift counts even if it hasn't started yet.</dd>
             <dt>Te quedan por hacer (Left to do)</dt><dd>Hours owed − credited to date.</dd>
             <dt>Planificadas hasta fin de año (Planned to year end)</dt><dd>What the shifts already in your calendar add up to from tomorrow to 31 December.</dd>
             <dt>Al cerrar el año (At year end)</dt><dd>Planned − left to do. Negative means you'll be short. Positive means you'll be over.</dd>
@@ -478,6 +485,7 @@
             <li><strong>Starting in October without entering earlier months.</strong> The balance will say you're hundreds of hours short. Enter the past months with a <a href="#rotaciones">rotation</a> and fix single days.</li>
             <li><strong>Not marking vacations as leave.</strong> If your "Vacation" type doesn't have "Counts as leave", those days don't reduce your hours.</li>
             <li><strong>Entering a night's hours in "Hours per vacation day".</strong> Use your normal shift length or what your agreement says.</li>
+            <li><strong>Leaving on-call duty or overtime counting towards your hours.</strong> Turn off "Counts towards your yearly hours" on that type.</li>
           </ul>
         </section>
 
@@ -562,7 +570,7 @@
           <div class="help-cases">
             <article>
               <h3>Backup</h3>
-              <p class="help-when">So you don't lose anything, and to move your data to a new phone. It includes calendars, shifts, appointments, photos and rules (not custom alarm sounds).</p>
+              <p class="help-when">So you don't lose anything, and to move your data to a new phone. It includes calendars, shifts, appointments, photos and rules (not custom alarm sounds or the Pro purchase, which you get back with Restore purchase).</p>
               <p class="help-eg"><b>Example:</b> once a month, <strong>Mi calendario</strong> → <strong>Guardar copia de seguridad</strong> (Save backup) and store it in Google Drive. On a new phone, install the app, tap <strong>Restaurar copia</strong> (Restore backup) and pick that file.</p>
             </article>
             <article>
@@ -579,14 +587,14 @@
           <p>Shift &amp; More is free for organising your roster. Pro is a <strong>one-off payment, no subscription</strong>, that unlocks forever:</p>
           <ul>
             <li>The yearly hours balance.</li>
-            <li>Credited hours with your night and holiday rules.</li>
-            <li>Statistics by month, year or range, with estimated pay.</li>
+            <li>Tracking of vacation and personal days.</li>
+            <li>The <a href="#simulador">Do nights pay off?</a> simulator.</li>
           </ul>
-          <p>The calendar, painting shifts, rotations, the planner, shift swaps and backups are always free.</p>
+          <p>The calendar, painting shifts, rotations, the planner, statistics with pay, night and holiday rules, shift swaps and backups are always free.</p>
           <div class="help-cases">
             <article>
               <h3>Do you need Pro?</h3>
-              <p class="help-when"><b>Yes</b>, if you have yearly hours, nights that count for more or want to check your payslip. <b>No</b>, if you only want your shifts and appointments in one calendar.</p>
+              <p class="help-when"><b>Yes</b>, if you have yearly hours and want to know whether you'll end the year owing hours or with extra. <b>No</b>, if you only want your shifts, appointments and what you earn.</p>
             </article>
           </div>
           <ul>
@@ -612,7 +620,7 @@
           </details>
           <details>
             <summary>A night shows on the wrong day</summary>
-            <p>A shift's hours count on the day it starts. A Monday-to-Tuesday night is painted and counted on Monday.</p>
+            <p>A shift's hours count on the day it starts. A Monday-to-Tuesday night is painted and counted on Monday. That's why the night of 31 December counts entirely in the year that ends.</p>
           </details>
           <details>
             <summary>Reminders don't arrive, or arrive late</summary>
@@ -624,7 +632,7 @@
           </details>
           <details>
             <summary>How do I move my data to a new phone?</summary>
-            <p>On the old phone, <a href="#copias">save a backup</a> to Drive or send it to yourself. On the new one, install the app, tap Restore backup and pick that file. For Pro, tap Restore purchase.</p>
+            <p>On the old phone, <a href="#copias">save a backup</a> to Drive or send it to yourself. On the new one, install the app, tap Restore backup and pick that file. The Pro purchase isn't in the backup: on the new phone, tap Restore purchase with the same Google account.</p>
           </details>
           <details>
             <summary>Can two phones stay in sync?</summary>
