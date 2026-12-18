@@ -151,6 +151,11 @@
               <p class="help-when">Márcalo en los turnos de noche si en tu centro las noches cuentan más horas. Si no lo marcas, las <a href="#noches">reglas de noches</a> no se aplican a ese turno.</p>
               <p class="help-eg"><b>Ejemplo:</b> marcas «Noche» y «Guardia de noche», pero no «Tarde», aunque la tarde acabe a las 22:00.</p>
             </article>
+            <article>
+              <h3>Cuenta para tu jornada anual (desactivado)</h3>
+              <p class="help-when">Para trabajo que se paga aparte y no cuenta para tu jornada ordinaria, como las guardias médicas o las horas extra. Suma en horas trabajadas y en importes, pero no en el balance.</p>
+              <p class="help-eg"><b>Ejemplo:</b> en la plantilla de Medicina, «Guardia de día» y «Guardia de noche» ya vienen con esta opción desactivada.</p>
+            </article>
           </div>
           <h3>Forma de pago: ¿por turno, por hora o por módulo?</h3>
           <div class="help-cases">
@@ -255,7 +260,8 @@
               <p class="help-eg"><b>Ejemplo:</b> en marzo te pasan de rotatorio a mañanas fijas. Generas «Mañanas de lunes a viernes» desde el 1 de marzo con esta opción activada.</p>
             </article>
           </div>
-          <p>Si no te convence, pulsa <strong>Deshacer rotación</strong>. Después corrige los días sueltos pintando encima.</p>
+          <p>Si el día de inicio ya estás a mitad de ciclo, elige en qué paso estás (por ejemplo, la segunda noche) en «El día … me toca el paso».</p>
+          <p>Al aplicarla, la app te avisa si algún día queda con menos de 12 h de descanso. Si no te convence, pulsa <strong>Deshacer rotación</strong>. Después corrige los días sueltos pintando encima.</p>
         </section>
 
         <section id="agenda" class="help-section">
@@ -333,7 +339,7 @@
             </article>
             <article>
               <h3>Horas computadas</h3>
-              <p class="help-when">Las que te cuentan para la jornada, después de aplicar tus <a href="#noches">reglas de noches</a>.</p>
+              <p class="help-when">Las que te cuentan para la jornada, después de aplicar tus <a href="#noches">reglas de noches</a> y sin los tipos que no cuentan para la jornada anual. Si son distintas de las planificadas, las ves también debajo del mes.</p>
               <p class="help-eg"><b>Ejemplo:</b> 10 noches de 10 h son 100 h planificadas. Si cada noche te cuenta 12 h 41 min, son 126 h 50 min computadas.</p>
             </article>
           </div>
@@ -440,12 +446,13 @@
             <dt>Días de asuntos propios al año</dt>
             <dd>Igual que el anterior, para asuntos propios o días de libre disposición.</dd>
           </dl>
-          <p class="help-warn">La jornada solo baja por los días que <strong>has pintado</strong> en el calendario con un turno de Vacaciones o de Asunto propio, no por los que pones en «Días al año». Si tienes 22 días pero aún no has pintado ninguno, la jornada no baja.</p>
+          <p class="help-warn">La jornada solo baja por los días que <strong>has pintado</strong> en el calendario con un turno de Vacaciones o de Asunto propio, no por los que pones en «Días al año». Si tienes 22 días pero aún no has pintado ninguno, la jornada no baja. Por eso, si te quedan días sin pintar, la tarjeta te dice con cuánto acabarías el año si los coges en días que ahora tienes libres.</p>
+          <p class="help-warn">Si un día tiene a la vez una ausencia y un turno de trabajo, cuenta como trabajado: no baja la jornada ni gasta cupo. La app te avisa al pintarlo.</p>
 
           <h3>Qué significa cada número de la tarjeta</h3>
           <dl class="help-terms">
             <dt>Jornada que debes</dt><dd>Horas de jornada al año − (días de ausencia pintados × horas por día).</dd>
-            <dt>Computadas hasta hoy</dt><dd>Lo que llevas trabajado hasta hoy, con las noches contadas según tus reglas.</dd>
+            <dt>Computadas hasta hoy (incluido)</dt><dd>Lo que llevas trabajado hasta hoy, con las noches contadas según tus reglas. El turno de hoy cuenta aunque aún no haya empezado.</dd>
             <dt>Te quedan por hacer</dt><dd>Jornada que debes − computadas hasta hoy.</dd>
             <dt>Planificadas hasta fin de año</dt><dd>Lo que suman los turnos que ya tienes puestos desde mañana hasta el 31 de diciembre.</dd>
             <dt>Al cerrar el año</dt><dd>Planificadas − te quedan por hacer. Si sale negativo, te faltarán horas. Si sale positivo, te sobrarán.</dd>
@@ -477,6 +484,7 @@
             <li><strong>Empezar a usar la app en octubre sin meter los meses de antes.</strong> El balance dirá que te faltan cientos de horas. Mete los meses pasados con una <a href="#rotaciones">rotación</a> y corrige los días sueltos.</li>
             <li><strong>No marcar las vacaciones como ausencia.</strong> Si tu tipo «Vacaciones» no tiene «Cuenta como ausencia», esos días no bajan la jornada.</li>
             <li><strong>Poner en «Horas por día de vacaciones» las horas de una noche.</strong> Pon lo que dura tu turno normal o lo que diga tu convenio.</li>
+            <li><strong>Dejar las guardias o las horas extra sumando a la jornada.</strong> Desactiva «Cuenta para tu jornada anual» en ese tipo.</li>
           </ul>
         </section>
 
@@ -561,7 +569,7 @@
           <div class="help-cases">
             <article>
               <h3>Copia de seguridad</h3>
-              <p class="help-when">Para no perder nada y para pasar tus datos a un móvil nuevo. Incluye calendarios, turnos, citas, fotos y reglas (no los sonidos de alarma propios).</p>
+              <p class="help-when">Para no perder nada y para pasar tus datos a un móvil nuevo. Incluye calendarios, turnos, citas, fotos y reglas (no los sonidos de alarma propios ni la compra Pro, que se recupera con Restaurar compra).</p>
               <p class="help-eg"><b>Ejemplo:</b> una vez al mes, <strong>Mi calendario</strong> → <strong>Guardar copia de seguridad</strong> y la guardas en Google Drive. Si cambias de móvil, instalas la app, tocas <strong>Restaurar copia</strong> y eliges ese archivo.</p>
             </article>
             <article>
@@ -578,14 +586,14 @@
           <p>Shift &amp; More es gratis para organizar tu cuadrante. Pro es un <strong>pago único, sin suscripción</strong>, que desbloquea para siempre:</p>
           <ul>
             <li>El balance de jornada anual.</li>
-            <li>Las horas computadas con tus reglas de noches y festivos.</li>
-            <li>Las estadísticas por mes, año o rango, con importes estimados.</li>
+            <li>El control de vacaciones y asuntos propios.</li>
+            <li>El simulador <a href="#simulador">¿Me compensan las noches?</a></li>
           </ul>
-          <p>El calendario, pintar turnos, las rotaciones, la agenda, los cambios de turno y las copias de seguridad son gratis siempre.</p>
+          <p>El calendario, pintar turnos, las rotaciones, la agenda, las estadísticas con importes, las reglas de noches y festivos, los cambios de turno y las copias de seguridad son gratis siempre.</p>
           <div class="help-cases">
             <article>
               <h3>¿Te hace falta Pro?</h3>
-              <p class="help-when"><b>Sí</b>, si tienes jornada anual, noches que cuentan más o quieres revisar la nómina. <b>No</b>, si solo quieres ver tus turnos y tus citas en el mismo calendario.</p>
+              <p class="help-when"><b>Sí</b>, si tienes jornada anual y quieres saber si acabarás el año debiendo horas o con horas de más. <b>No</b>, si solo quieres ver tus turnos, tus citas y lo que cobras.</p>
             </article>
           </div>
           <ul>
@@ -611,7 +619,7 @@
           </details>
           <details>
             <summary>Una noche me aparece en el día que no es</summary>
-            <p>Las horas de un turno se apuntan al día en que empieza. Una noche del lunes al martes se pinta y se cuenta el lunes.</p>
+            <p>Las horas de un turno se apuntan al día en que empieza. Una noche del lunes al martes se pinta y se cuenta el lunes. Por eso la noche del 31 de diciembre cuenta entera en el año que acaba.</p>
           </details>
           <details>
             <summary>No me llegan los avisos o llegan tarde</summary>
@@ -623,7 +631,7 @@
           </details>
           <details>
             <summary>¿Cómo paso mis datos a un móvil nuevo?</summary>
-            <p>En el móvil viejo, <a href="#copias">guarda una copia de seguridad</a> en Drive o envíatela. En el nuevo, instala la app, toca Restaurar copia y elige ese archivo. Para Pro, toca Restaurar compra.</p>
+            <p>En el móvil viejo, <a href="#copias">guarda una copia de seguridad</a> en Drive o envíatela. En el nuevo, instala la app, toca Restaurar copia y elige ese archivo. La compra Pro no viaja en la copia: en el móvil nuevo toca Restaurar compra con la misma cuenta de Google.</p>
           </details>
           <details>
             <summary>¿Se pueden sincronizar dos móviles?</summary>
