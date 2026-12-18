@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ayuda de Shift &amp; More: cómo meter tu cuadrante, llevar tu agenda, calcular tu balance de jornada, configurar las noches y guardar copias de seguridad.">
+  <meta name="description" content="Ayuda de Shift &amp; More: cada opción de la app explicada con un ejemplo y los casos en que te sirve. Cuadrante, rotaciones, agenda, balance de jornada, noches, cambios de turno y copias.">
   <meta name="theme-color" content="#f5f2e9">
   <title>Ayuda · Shift &amp; More</title>
   <link rel="alternate" hreflang="es" href="./">
   <link rel="alternate" hreflang="en" href="../en/help/">
   <link rel="icon" href="../assets/shift-more.png">
   <link rel="stylesheet" href="../styles.css?v=2">
-  <link rel="stylesheet" href="../help.css?v=1">
+  <link rel="stylesheet" href="../help.css?v=2">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -28,7 +28,7 @@
     <div class="help-intro">
       <p class="platform">Centro de ayuda</p>
       <h1>¿Cómo funciona Shift &amp; More?</h1>
-      <p class="lead">Todo lo que hace la app, explicado paso a paso. Si prefieres practicar, en la app toca el botón <strong>?</strong> de arriba: tiene ejercicios guiados que no cambian tus datos.</p>
+      <p class="lead">Cada opción de la app, con un ejemplo y los casos en que te sirve. Si prefieres practicar, en la app toca el botón <strong>?</strong> de arriba: tiene ejercicios guiados que no cambian tus datos.</p>
       <form class="help-search" role="search" onsubmit="return false">
         <label for="help-filter">Buscar en la ayuda</label>
         <input id="help-filter" type="search" placeholder="Por ejemplo: noches, copia, rotación…" autocomplete="off">
@@ -61,13 +61,29 @@
       <div class="help-content">
         <section id="primeros-pasos" class="help-section">
           <h2>Primeros pasos</h2>
-          <p>La primera vez que abres la app te hace cuatro preguntas para dejarlo todo preparado. Puedes saltarlas y cambiar cualquier respuesta después.</p>
-          <ol>
-            <li><strong>Para qué la vas a usar.</strong> Enfermería o TCAE, medicina con guardias, hostelería, logística u otro trabajo a turnos. Según lo que elijas se cargan los turnos típicos de ese trabajo.</li>
-            <li><strong>Cómo te computan las noches.</strong> Si en tu centro las horas de noche cuentan más para la jornada, indícalo. Si no lo sabes, déjalo igual y lo cambias luego en las <a href="#noches">reglas del calendario</a>.</li>
-            <li><strong>Cuántas horas debes trabajar al año.</strong> Es tu jornada anual. Sirve para el <a href="#balance">balance de jornada</a>. Puedes dejarlo para luego.</li>
-            <li><strong>Cómo quieres meter tu cuadrante.</strong> Con una <a href="#rotaciones">rotación</a> que se repite o <a href="#pintar">pintando</a> día a día.</li>
-          </ol>
+          <p>La primera vez que abres la app te hace cuatro preguntas. Puedes saltarlas y cambiar cualquier respuesta después.</p>
+          <div class="help-cases">
+            <article>
+              <h3>¿Para qué la vas a usar?</h3>
+              <p class="help-when">Elige tu trabajo y se cargan sus turnos típicos, para no empezar de cero.</p>
+              <p class="help-eg"><b>Ejemplo:</b> eliges «Enfermería o TCAE» y ya tienes Mañana, Tarde, Noche, Libre, Vacaciones y Asunto propio. Si tu mañana es de 7:00 a 14:00 y no de 8:00 a 15:00, solo cambias la hora.</p>
+            </article>
+            <article>
+              <h3>¿Cómo te computan las noches?</h3>
+              <p class="help-when"><b>Igual que el resto</b> si una hora de noche te cuenta como una de día. <b>Me computan más</b> si tu centro te suma horas extra por cada noche. <b>No lo sé todavía</b> si tienes dudas: se queda igual y lo cambias cuando lo sepas.</p>
+              <p class="help-eg"><b>Ejemplo:</b> en tu hospital una noche de 10 h te cuenta como 12 h para la jornada. Eliges «Me computan más» y luego lo ajustas en <a href="#noches">Noches y festivos</a>.</p>
+            </article>
+            <article>
+              <h3>¿Cuántas horas debes trabajar al año?</h3>
+              <p class="help-when">Ponlo si quieres saber si te van a sobrar o faltar horas a final de año. Si no lo tienes a mano, toca «Lo miro luego».</p>
+              <p class="help-eg"><b>Ejemplo:</b> tu calendario laboral dice 1.600 h al año. Escribes 1600 y el <a href="#balance">balance</a> empieza a calcular.</p>
+            </article>
+            <article>
+              <h3>¿Cómo quieres meter tu cuadrante?</h3>
+              <p class="help-when"><b>Tengo una rotación que se repite</b> si tu cuadrante sigue siempre el mismo patrón. <b>Lo pinto día a día</b> si cada mes es distinto.</p>
+              <p class="help-eg"><b>Ejemplo:</b> haces mañana, tarde, noche, saliente y dos libres sin parar: elige rotación y tienes el año hecho en segundos.</p>
+            </article>
+          </div>
           <p class="help-tip">Para que el balance sea real, mete también los meses que ya han pasado de este año.</p>
           <p>Todo se guarda solo en tu móvil. No hace falta cuenta ni conexión.</p>
         </section>
@@ -80,9 +96,9 @@
           </figure>
           <ul>
             <li>Cambia de mes con las flechas o deslizando el calendario.</li>
-            <li>El icono de calendario de arriba abre la <strong>vista anual</strong>. Toca un mes para abrirlo.</li>
+            <li>El icono de calendario de arriba abre la <strong>vista anual</strong>. Te sirve para ver de un vistazo cuándo tienes vacaciones o una racha de noches. Toca un mes para abrirlo.</li>
             <li><strong>Hoy</strong> te devuelve al mes actual.</li>
-            <li>Si un día tiene dos turnos, la casilla se divide en colores.</li>
+            <li>Si un día tiene dos turnos (por ejemplo, Tarde y Noche), la casilla se divide en sus dos colores.</li>
             <li>Si ves un <strong>+</strong>, ese día tiene más citas de las que caben. Tócalo para verlas todas.</li>
             <li>Arriba ves las horas planificadas del mes. El icono de gráfica abre las <a href="#horas">estadísticas</a>.</li>
           </ul>
@@ -90,17 +106,62 @@
 
         <section id="turnos" class="help-section">
           <h2>Tipos de turno</h2>
-          <p>Los tipos de turno son tus «pinceles»: Mañana, Tarde, Noche, Libre… Se gestionan en <strong>Mis turnos</strong>, con el icono de controles de arriba a la derecha.</p>
-          <ul>
-            <li><strong>Crear o editar:</strong> nombre, abreviatura (hasta 3 letras, es lo que se ve en el mes), color, hora de inicio y fin.</li>
-            <li><strong>Turno partido:</strong> actívalo para poner dos tramos, por ejemplo de 8:00 a 12:00 y de 14:00 a 18:00. El hueco entre tramos no cuenta.</li>
-            <li><strong>Descanso:</strong> los minutos de pausa dentro del turno se restan de las horas trabajadas.</li>
-            <li><strong>Termina al día siguiente:</strong> para noches. Las horas se apuntan al día en que empieza el turno.</li>
-            <li><strong>Turno nocturno:</strong> márcalo si a ese turno se le aplican tus <a href="#noches">reglas de noches</a>.</li>
-            <li><strong>Suma horas de trabajo:</strong> desactívalo para libres, salientes o vacaciones.</li>
-            <li><strong>Cuenta como ausencia:</strong> marca un tipo como Vacaciones o Asunto propio para que descuente horas de tu jornada y gaste días de tu cupo.</li>
-            <li><strong>Importe:</strong> por turno, por hora o por módulo (se prorratea según los minutos trabajados).</li>
-          </ul>
+          <p>Los tipos de turno son tus «pinceles»: Mañana, Tarde, Noche, Libre… Se gestionan en <strong>Mis turnos</strong>, con el icono de controles de arriba a la derecha. Cada opción del formulario sirve para un caso distinto:</p>
+          <div class="help-cases">
+            <article>
+              <h3>Abreviatura</h3>
+              <p class="help-when">Hasta 3 letras que se ven en cada día del mes. Útil si tienes turnos que empiezan por la misma letra.</p>
+              <p class="help-eg"><b>Ejemplo:</b> Guardia de día y Guardia de noche saldrían las dos como «G». Ponles «GD» y «GN» y las distingues sin abrir el día.</p>
+            </article>
+            <article>
+              <h3>Termina al día siguiente</h3>
+              <p class="help-when">Para cualquier turno que cruza la medianoche. Las horas se apuntan al día en que empieza.</p>
+              <p class="help-eg"><b>Ejemplo:</b> Noche de 22:00 a 8:00. La pintas el lunes y sus 10 h cuentan el lunes, aunque salgas el martes.</p>
+            </article>
+            <article>
+              <h3>Turno partido</h3>
+              <p class="help-when">Cuando trabajas en dos tramos con un hueco largo en medio, como en hostelería o comercio. El hueco no cuenta como trabajo.</p>
+              <p class="help-eg"><b>Ejemplo:</b> servicio de 12:00 a 16:00 y de 19:00 a 23:00. Son 8 h de trabajo, no 11 h.</p>
+            </article>
+            <article>
+              <h3>Descanso</h3>
+              <p class="help-when">Para la pausa que tienes dentro del turno y que no te pagan o no te cuenta.</p>
+              <p class="help-eg"><b>Ejemplo:</b> turno de 8:00 a 16:00 con 30 min para comer: te cuenta 7 h 30 min.</p>
+            </article>
+            <article>
+              <h3>Suma horas de trabajo (desactivado)</h3>
+              <p class="help-when">Para días que quieres ver en el calendario pero que no son trabajo: libres, salientes, cursos sin cómputo…</p>
+              <p class="help-eg"><b>Ejemplo:</b> creas «Saliente» con esta opción desactivada. Se ve en el mes, pero no suma horas.</p>
+            </article>
+            <article>
+              <h3>Cuenta como ausencia</h3>
+              <p class="help-when"><b>Vacaciones</b> o <b>Asunto propio</b> para los días que te quitan horas de la jornada anual y gastan días de tu cupo. <b>No descuenta jornada</b> para todo lo demás.</p>
+              <p class="help-eg"><b>Ejemplo:</b> pintas 5 días de «Vacaciones» con 7 h por día: tu jornada baja 35 h y en el balance ves «Vacaciones: 5 de 22».</p>
+            </article>
+            <article>
+              <h3>Turno nocturno</h3>
+              <p class="help-when">Márcalo en los turnos de noche si en tu centro las noches cuentan más horas. Si no lo marcas, las <a href="#noches">reglas de noches</a> no se aplican a ese turno.</p>
+              <p class="help-eg"><b>Ejemplo:</b> marcas «Noche» y «Guardia de noche», pero no «Tarde», aunque la tarde acabe a las 22:00.</p>
+            </article>
+          </div>
+          <h3>Forma de pago: ¿por turno, por hora o por módulo?</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Por turno</h3>
+              <p class="help-when">Cuando cobras lo mismo por el turno dure lo que dure.</p>
+              <p class="help-eg"><b>Ejemplo:</b> cada guardia te la pagan a 140 €. 4 guardias en el mes = 560 €.</p>
+            </article>
+            <article>
+              <h3>Por hora</h3>
+              <p class="help-when">Cuando cobras por cada hora trabajada. Se calcula con las horas reales, ya sin descansos.</p>
+              <p class="help-eg"><b>Ejemplo:</b> 15 € la hora en un turno de 7 h 30 min = 112,50 €.</p>
+            </article>
+            <article>
+              <h3>Por módulo</h3>
+              <p class="help-when">Cuando te pagan por bloques de tiempo (por ejemplo, módulos de guardia de 60 o 120 min). El importe se reparte según los minutos trabajados.</p>
+              <p class="help-eg"><b>Ejemplo:</b> módulo de 60 min a 20 €. Un turno de 7 h 30 min = 7,5 módulos = 150 €.</p>
+            </article>
+          </div>
           <p class="help-warn">Si cambias un tipo de turno, el cambio se aplica a todos los días que ya lo tienen, también los pasados. Lo mismo pasa con el precio. Si lo borras, se borran también los días que tenían ese turno.</p>
         </section>
 
@@ -111,12 +172,27 @@
             <li>Elige un turno en la fila de tipos (desliza la fila si no lo ves).</li>
             <li>Toca los días. Cada día toma el color de ese turno.</li>
           </ol>
-          <ul>
-            <li>Tocar otra vez un día con ese turno lo quita.</li>
-            <li>El <strong>Borrador</strong> quita todos los turnos de un día. Las citas se conservan.</li>
-            <li><strong>Deshacer último toque</strong> revierte el último cambio.</li>
-            <li>Si entre dos turnos quedan menos de 12 h de descanso, la app te avisa.</li>
-          </ul>
+          <div class="help-cases">
+            <article>
+              <h3>Pintar</h3>
+              <p class="help-when">Para meter muchos días del mismo turno seguidos o corregir días sueltos después de una rotación.</p>
+              <p class="help-eg"><b>Ejemplo:</b> te dan el cuadrante de enero en papel. Eliges Mañana y tocas todas las mañanas, luego Tarde y todas las tardes. En un minuto lo tienes.</p>
+            </article>
+            <article>
+              <h3>Tocar otra vez</h3>
+              <p class="help-when">Quita ese turno del día. Útil si te has equivocado de día.</p>
+            </article>
+            <article>
+              <h3>Borrador</h3>
+              <p class="help-when">Quita todos los turnos de un día de golpe. Las citas se conservan.</p>
+              <p class="help-eg"><b>Ejemplo:</b> un día tenías Tarde y Noche y al final te lo dan libre: un toque con el Borrador y queda vacío.</p>
+            </article>
+            <article>
+              <h3>Deshacer último toque</h3>
+              <p class="help-when">Revierte lo último que pintaste o borraste.</p>
+            </article>
+          </div>
+          <p>Si entre dos turnos quedan menos de 12 h de descanso, la app te avisa. Por ejemplo, una Tarde que acaba a las 22:00 seguida de una Mañana a las 8:00 deja solo 10 h.</p>
           <p>Para cambiar un turno concreto sin pintar, vuelve a <strong>Ver agenda</strong>, toca el día y usa el lápiz del turno.</p>
         </section>
 
@@ -125,53 +201,152 @@
           <p>Si tu cuadrante sigue un patrón, no hace falta pintarlo día a día.</p>
           <ol>
             <li>En <strong>Pintar turnos</strong>, toca <strong>Generar rotación</strong>.</li>
-            <li>Elige un patrón habitual (por ejemplo, mañana, tarde, noche, saliente y dos libres) o crea el tuyo tocando los turnos en orden. <em>Sin turno</em> deja un día vacío.</li>
+            <li>Elige un patrón habitual o crea el tuyo tocando los turnos en orden. <em>Sin turno</em> deja un día vacío.</li>
             <li>Elige el día de inicio y hasta cuándo: un mes, tres, seis, doce o hasta final de año.</li>
-            <li>Decide si quieres <strong>sustituir los turnos que ya hay</strong>. Si lo dejas desactivado, los días que ya tienen algo, como vacaciones, se respetan.</li>
+            <li>Decide si quieres sustituir los turnos que ya hay.</li>
             <li>Toca <strong>Aplicar rotación</strong>.</li>
           </ol>
+          <h3>Patrones habituales: ¿cuál es el tuyo?</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Mañana, tarde, noche, saliente y dos libres</h3>
+              <p class="help-when">El rotatorio clásico de 6 días de hospitales y residencias.</p>
+              <p class="help-eg"><b>Ejemplo:</b> empiezas el lunes 4 con Mañana; el domingo 10 vuelve a tocarte Mañana.</p>
+            </article>
+            <article>
+              <h3>Dos mañanas, dos tardes, dos noches, saliente y tres libres</h3>
+              <p class="help-when">Rotatorio de 10 días, frecuente en enfermería y en fábricas a tres turnos.</p>
+              <p class="help-eg"><b>Ejemplo:</b> si empiezas el día 1 con Mañana, el día 11 vuelves a empezar con dos mañanas.</p>
+            </article>
+            <article>
+              <h3>Mañanas de lunes a viernes</h3>
+              <p class="help-when">Para horario fijo de oficina, consulta o centro de salud. Los fines de semana quedan vacíos.</p>
+              <p class="help-eg"><b>Ejemplo:</b> trabajas de 8:00 a 15:00 de lunes a viernes. Generas hasta final de año y luego pintas encima las vacaciones.</p>
+            </article>
+            <article>
+              <h3>Dos noches, saliente y tres libres</h3>
+              <p class="help-when">Para quien hace solo noches (noches fijas).</p>
+              <p class="help-eg"><b>Ejemplo:</b> noche el lunes y el martes, saliente el miércoles y libre jueves, viernes y sábado. El domingo empieza otra vez.</p>
+            </article>
+            <article>
+              <h3>Tu propio patrón</h3>
+              <p class="help-when">Si el tuyo no está en la lista. Toca los turnos en el orden en que se repiten.</p>
+              <p class="help-eg"><b>Ejemplo:</b> 12 h de día, 12 h de noche y dos libres: toca Guardia de día, Guardia de noche, Sin turno, Sin turno.</p>
+            </article>
+          </div>
+          <h3>¿Sustituir lo que ya hay?</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Desactivado (recomendado)</h3>
+              <p class="help-when">Si ya has pintado vacaciones, días libres pedidos o cambios. La rotación rellena solo los días vacíos.</p>
+              <p class="help-eg"><b>Ejemplo:</b> tienes pintadas vacaciones del 1 al 15 de agosto. Generas la rotación hasta final de año y esos días siguen siendo vacaciones.</p>
+            </article>
+            <article>
+              <h3>Activado</h3>
+              <p class="help-when">Si te han cambiado el cuadrante entero y quieres pisar lo anterior.</p>
+              <p class="help-eg"><b>Ejemplo:</b> en marzo te pasan de rotatorio a mañanas fijas. Generas «Mañanas de lunes a viernes» desde el 1 de marzo con esta opción activada.</p>
+            </article>
+          </div>
           <p>Si no te convence, pulsa <strong>Deshacer rotación</strong>. Después corrige los días sueltos pintando encima.</p>
         </section>
 
         <section id="agenda" class="help-section">
           <h2>Agenda, alarmas y fotos</h2>
-          <p>En <strong>Ver agenda</strong>, toca un día para ver sus turnos y citas, y sus acciones.</p>
-          <h3>Citas</h3>
-          <ul>
-            <li><strong>Añadir cita:</strong> título, fecha, hora y, si quieres, un recordatorio (a la hora, unos minutos antes o un día antes).</li>
-            <li>Las citas se ven en el mes con su hora y <strong>no suman horas</strong> de trabajo.</li>
-            <li>Toca una cita para editarla o eliminarla.</li>
-          </ul>
-          <h3>Alarmas</h3>
-          <ul>
-            <li><strong>Añadir alarma</strong> programa un aviso para ese día. Puedes escuchar los tonos antes de elegir.</li>
-            <li><strong>Añadir sonido propio:</strong> MP3, M4A o WAV de menos de 30 segundos y 5 MB.</li>
-          </ul>
+          <p>En <strong>Ver agenda</strong>, toca un día para ver sus turnos, citas y acciones.</p>
+          <div class="help-cases">
+            <article>
+              <h3>Añadir cita</h3>
+              <p class="help-when">Para tus planes personales: médico, cumpleaños, gimnasio… Se ven en el mes con su hora y <strong>no suman horas</strong> de trabajo.</p>
+              <p class="help-eg"><b>Ejemplo:</b> «Dentista» el día 10 a las 17:00. Al ver el mes sabes que ese día tienes Libre y dentista por la tarde.</p>
+            </article>
+            <article>
+              <h3>Recordatorio de la cita</h3>
+              <p class="help-when"><b>A la hora de la cita</b> para cosas que tienes delante. <b>Unos minutos antes</b> si tienes que desplazarte. <b>Un día antes</b> si tienes que preparar algo o cambiar un turno.</p>
+              <p class="help-eg"><b>Ejemplo:</b> análisis en ayunas a las 8:00: aviso un día antes para acordarte de no cenar tarde.</p>
+            </article>
+            <article>
+              <h3>Añadir alarma</h3>
+              <p class="help-when">Para un aviso ese día que no es una cita: preparar la mochila, coger el uniforme, tomar una medicación.</p>
+              <p class="help-eg"><b>Ejemplo:</b> antes de cada noche, «Preparar la cena» a las 19:30.</p>
+            </article>
+            <article>
+              <h3>Sonido propio</h3>
+              <p class="help-when">Si quieres distinguir el aviso del resto del móvil. MP3, M4A o WAV de menos de 30 segundos y 5 MB.</p>
+            </article>
+            <article>
+              <h3>Añadir foto</h3>
+              <p class="help-when">Guarda una imagen en ese día, de la cámara o la galería.</p>
+              <p class="help-eg"><b>Ejemplo:</b> haces una foto al cuadrante que cuelgan en el control de enfermería y la guardas en el día 1 del mes, o guardas la foto de la cita médica con la dirección.</p>
+            </article>
+          </div>
           <p class="help-tip">Para que los avisos lleguen a su hora, permite las notificaciones de Shift &amp; More y activa «Alarmas y recordatorios» en los ajustes de Android. Sin ese permiso, el aviso puede llegar más tarde.</p>
-          <h3>Foto del día</h3>
-          <p><strong>Añadir foto</strong> guarda una imagen de la cámara o la galería en ese día, por ejemplo el cuadrante en papel. Vuelve a abrir el día para verla, cambiarla o quitarla.</p>
         </section>
 
         <section id="calendarios" class="help-section">
           <h2>Varios calendarios</h2>
-          <p>Toca <strong>Mi calendario</strong> encima del mes para cambiar de calendario, crear otro o editarlo con el lápiz. Cada calendario tiene sus propios tipos de turno, turnos, citas y <a href="#noches">reglas</a>. Te sirve para separar dos trabajos o llevar el cuadrante de otra persona.</p>
-          <ul>
-            <li>Al crear uno puedes partir de una <strong>plantilla</strong> (General, Enfermería, Medicina, Hostelería, Logística o Personalizado), que trae turnos de ejemplo.</li>
-            <li>En un calendario ya creado puedes añadir los turnos de una plantilla. No se borra ni cambia ninguno de los tuyos.</li>
-          </ul>
+          <p>Toca <strong>Mi calendario</strong> encima del mes para cambiar de calendario, crear otro o editarlo con el lápiz. Cada calendario tiene sus propios tipos de turno, turnos, citas y <a href="#noches">reglas</a>.</p>
+          <h3>¿Cuándo te sirve tener más de uno?</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Dos trabajos</h3>
+              <p class="help-when">Cada trabajo con sus turnos, sus tarifas y sus reglas de noches, sin mezclar horas.</p>
+              <p class="help-eg"><b>Ejemplo:</b> «Hospital» con noches que cuentan más y «Clínica» con turnos por hora a 18 €.</p>
+            </article>
+            <article>
+              <h3>El cuadrante de otra persona</h3>
+              <p class="help-when">Para ver los turnos de tu pareja o de un familiar y cuadrar planes.</p>
+            </article>
+            <article>
+              <h3>Ensayar un cambio</h3>
+              <p class="help-when">Para probar un cuadrante alternativo sin tocar el real.</p>
+            </article>
+          </div>
+          <h3>Plantillas</h3>
+          <p>Al crear un calendario puedes partir de una plantilla que trae turnos de ejemplo. Debajo de cada plantilla ves qué turnos añade.</p>
+          <div class="help-cases">
+            <article><h3>Sanidad · Enfermería</h3><p class="help-when">Mañana, Tarde, Noche, Libre, Vacaciones y Asunto propio.</p></article>
+            <article><h3>Sanidad · Medicina</h3><p class="help-when">Con guardias de día y de noche.</p></article>
+            <article><h3>Hostelería</h3><p class="help-when">Incluye un servicio partido.</p></article>
+            <article><h3>Logística</h3><p class="help-when">Incluye apertura de almacén temprano.</p></article>
+            <article><h3>General y Personalizado</h3><p class="help-when">General trae los turnos básicos. Personalizado empieza vacío para que crees los tuyos.</p></article>
+          </div>
+          <p>En un calendario ya creado puedes marcar <strong>Añadir a mis turnos los de esta plantilla</strong>. No se borra ni cambia ninguno de los tuyos.</p>
           <p class="help-warn">Eliminar un calendario borra para siempre sus tipos de turno, turnos y citas. Haz antes una <a href="#copias">copia de seguridad</a>.</p>
         </section>
 
         <section id="horas" class="help-section">
           <h2>Horas y estadísticas</h2>
           <p>Debajo del mes tienes las <strong>horas planificadas</strong>, el número de turnos y citas y el desglose por tipo. Las horas ya descuentan los descansos y se apuntan al día en que empieza cada turno.</p>
-          <p>En <strong>Estadísticas</strong> puedes ver:</p>
-          <ul>
-            <li>Un mes, un año entero o un rango de fechas que elijas.</li>
-            <li>Una gráfica por tipo de turno, en horas o en importe.</li>
-            <li>Horas <strong>computadas</strong>: las que te cuentan para la jornada después de aplicar tus <a href="#noches">reglas de noches</a>.</li>
-            <li>Importes estimados con el precio de cada tipo de turno y el extra de festivos.</li>
-          </ul>
+          <h3>Planificadas y computadas: no son lo mismo</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Horas planificadas</h3>
+              <p class="help-when">Las que trabajas de verdad, reloj en mano.</p>
+            </article>
+            <article>
+              <h3>Horas computadas</h3>
+              <p class="help-when">Las que te cuentan para la jornada, después de aplicar tus <a href="#noches">reglas de noches</a>.</p>
+              <p class="help-eg"><b>Ejemplo:</b> 10 noches de 10 h son 100 h planificadas. Si cada noche te cuenta 12 h 41 min, son 126 h 50 min computadas.</p>
+            </article>
+          </div>
+          <h3>Estadísticas: mes, año o rango</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Mes</h3>
+              <p class="help-when">Para comprobar la nómina del mes.</p>
+              <p class="help-eg"><b>Ejemplo:</b> ves que en marzo hiciste 3 festivos y te tienen que pagar el plus de los 3.</p>
+            </article>
+            <article>
+              <h3>Año</h3>
+              <p class="help-when">Para ver el total del año y por tipo de turno: cuántas noches, cuántas guardias.</p>
+            </article>
+            <article>
+              <h3>Rango de fechas</h3>
+              <p class="help-when">Para periodos que no son un mes natural.</p>
+              <p class="help-eg"><b>Ejemplo:</b> tu empresa paga del 21 al 20. Eliges del 21 de enero al 20 de febrero y te sale lo que debería venir en esa nómina.</p>
+            </article>
+          </div>
+          <p>Cambia entre <strong>Horas</strong> e <strong>Importe</strong> en la gráfica según lo que quieras mirar.</p>
           <p class="help-warn">Los importes se calculan siempre con el precio actual. Si subes la tarifa, también cambian los meses pasados.</p>
         </section>
 
@@ -181,12 +356,13 @@
             <img src="../assets/ayuda/balance.webp" width="480" height="1067" alt="Tarjeta de balance de jornada: jornada que debes, horas computadas hasta hoy, horas que quedan por hacer, noches del año y días de vacaciones y asuntos propios.">
             <figcaption>El balance te dice si al cerrar el año te faltarán o te sobrarán horas.</figcaption>
           </figure>
-          <p>Es la tarjeta que aparece debajo del mes. Responde a la pregunta «¿debo horas o me las deben?».</p>
+          <p>Es la tarjeta que aparece debajo del mes. Responde a «¿debo horas o me las deben?».</p>
+          <p class="help-when-block"><b>Te sirve si</b> tienes una jornada anual que cumplir (sanidad pública, convenios con cómputo anual) y quieres saber antes de diciembre si vas a tener que devolver horas o si puedes pedir días.</p>
           <h3>Cómo configurarlo</h3>
           <p>Toca <strong>Indicar mi jornada</strong> (o <strong>Ajustar jornada</strong> si ya lo hiciste) y rellena:</p>
           <ul>
             <li><strong>Horas de jornada al año.</strong> Suele estar en el calendario laboral o el acuerdo de jornada de tu centro.</li>
-            <li><strong>Horas que descuenta cada día</strong> de vacaciones o asunto propio.</li>
+            <li><strong>Horas por día de vacaciones.</strong> Lo que dura tu turno normal: ese día no trabajas, así que te quita esas horas de la jornada.</li>
             <li><strong>Días de vacaciones y de asuntos propios</strong> que tienes al año.</li>
           </ul>
           <h3>Qué significa cada número</h3>
@@ -197,24 +373,71 @@
             <dt>Planificadas hasta fin de año</dt><dd>Las horas de los turnos que ya tienes puestos de aquí al 31 de diciembre.</dd>
             <dt>Al cerrar el año</dt><dd>Lo que te faltará o sobrará si haces todo lo planificado.</dd>
           </dl>
-          <p>Las vacaciones y asuntos propios se cuentan con los turnos marcados como <a href="#turnos">ausencia</a>. La barra te dice cuántos llevas y cuántos te quedan.</p>
+          <div class="help-example">
+            <p><b>Ejemplo completo</b></p>
+            <p>Jornada de 1.600 h. Has marcado 22 días de vacaciones y 6 asuntos propios, a 7 h cada uno: 28 × 7 = 196 h. <b>Jornada que debes:</b> 1.600 − 196 = 1.404 h.</p>
+            <p>Llevas 1.200 h computadas y tienes 190 h planificadas hasta fin de año: 1.390 h. <b>Al cerrar el año te faltarán 14 h.</b> Con dos turnos más de 7 h lo cuadras.</p>
+          </div>
           <p class="help-tip">Si el año está a medias, rellena también los meses pasados. Si no, el balance te dirá que te faltan muchas horas.</p>
         </section>
 
         <section id="noches" class="help-section">
           <h2>Noches y festivos</h2>
           <p>Cada calendario tiene sus reglas. Ábrelas con <strong>Mi calendario</strong> → lápiz → <strong>Reglas del calendario</strong>.</p>
-          <h3>Cuánto te cuentan las noches</h3>
-          <p>En muchos centros, una noche cuenta más horas para la jornada de las que trabajas. Indica cuántas horas te cuentan <strong>por cada 10 horas de noche</strong>. Si te cuentan las mismas, deja 10 h.</p>
-          <p>Solo se aplica a los turnos marcados como <strong>Turno nocturno</strong> en <a href="#turnos">Mis turnos</a>.</p>
-          <h3>Tramos: cuando las noches valen distinto</h3>
-          <p>En algunos sitios, a partir de cierta noche del año cada noche cuenta menos (o más). Añade un tramo: desde qué noche cambia y cuánto te cuentan entonces 10 h de noche. El recuento vuelve a empezar cada 1 de enero.</p>
-          <p class="help-example">Ejemplo: las primeras noches te cuentan 12 h 41 min y, desde la noche 43, 10 h 40 min. Son cifras de ejemplo: pon las de tu centro.</p>
-          <h3>Festivos</h3>
+          <h3>¿Tus noches cuentan más horas?</h3>
+          <p>En muchos trabajos, las horas de noche cuentan más para la jornada que las de día. Escribe cuánto te cuenta una noche de 10 horas. Solo se aplica a los turnos marcados como <strong>Turno nocturno</strong>.</p>
+          <div class="help-cases">
+            <article>
+              <h3>Te cuentan igual</h3>
+              <p class="help-when">Deja 10 h. Las noches suman lo que trabajas.</p>
+            </article>
+            <article>
+              <h3>Te cuentan más</h3>
+              <p class="help-when">Pon lo que te cuenta tu centro por cada 10 h de noche. La app te dice cuánto te «regalan».</p>
+              <p class="help-eg"><b>Ejemplo:</b> si tu empresa te cuenta 11 h por cada noche de 10 h, pon 11 h y 0 min: te regalan 1 h por noche. Con 40 noches al año, son 40 h menos que trabajar.</p>
+            </article>
+          </div>
+          <h3>¿Cambia el cómputo a partir de cierta noche?</h3>
+          <p>En algunos sitios, a partir de cierto número de noches al año cada noche cuenta menos (o más). Añade un <strong>tramo</strong>: desde qué noche cambia y cuánto te cuenta entonces una noche de 10 h. El recuento vuelve a empezar cada 1 de enero.</p>
+          <div class="help-cases">
+            <article>
+              <h3>Sin tramos</h3>
+              <p class="help-when">Si todas tus noches cuentan igual hagas las que hagas.</p>
+            </article>
+            <article>
+              <h3>Con un tramo</h3>
+              <p class="help-when">Si a partir de una noche concreta te cuentan distinto.</p>
+              <p class="help-eg"><b>Ejemplo:</b> las primeras 42 noches te cuentan 12 h 41 min y desde la 43, 10 h 40 min. Con 50 noches de 10 h: 42 × 12 h 41 min + 8 × 10 h 40 min = <b>618 h 2 min</b> computadas por 500 h trabajadas.</p>
+            </article>
+          </div>
+          <p class="help-example">Son cifras de ejemplo. Pon las de tu centro: suelen estar en el acuerdo de jornada o te las dice tu supervisión o recursos humanos.</p>
+          <h3>¿Cuánto te pagan de más en festivo?</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Sin extra</h3>
+              <p class="help-when">Si en festivo cobras lo mismo.</p>
+            </article>
+            <article>
+              <h3>Importe fijo por turno</h3>
+              <p class="help-when">Si te pagan una cantidad fija por trabajar un festivo, dure lo que dure.</p>
+              <p class="help-eg"><b>Ejemplo:</b> 20 € extra por turno. Un turno de 100 € en festivo pasa a 120 €.</p>
+            </article>
+            <article>
+              <h3>Importe por hora trabajada</h3>
+              <p class="help-when">Si el plus va por horas, así una noche larga cobra más que una mañana.</p>
+              <p class="help-eg"><b>Ejemplo:</b> 2,50 € extra por hora. Una noche de 10 h en festivo suma 25 €.</p>
+            </article>
+            <article>
+              <h3>Según el precio del turno</h3>
+              <p class="help-when">Si el plus es un porcentaje de lo que vale el turno.</p>
+              <p class="help-eg"><b>Ejemplo:</b> 25 € por cada 100 € (un 25 %). Un turno de 80 € en festivo pasa a 100 €.</p>
+            </article>
+          </div>
+          <h3>Qué días reciben el plus</h3>
           <ul>
-            <li>Elige cómo te pagan el extra: importe fijo por turno, por hora trabajada o según el precio del turno.</li>
-            <li>Añade las fechas festivas y, si quieres, aplica el extra también a los domingos.</li>
-            <li>El extra se aplica si el turno <strong>empieza</strong> en un festivo.</li>
+            <li>Toca <strong>Seleccionar festivos</strong> y marca todas las fechas de una vez en el calendario. Toca otra vez para desmarcar.</li>
+            <li>Activa <strong>Aplicar el mismo plus todos los domingos</strong> si en tu trabajo el domingo se paga como festivo. Si solo algunos domingos, déjalo desactivado y márcalos a mano.</li>
+            <li>El extra se aplica si el turno <strong>empieza</strong> en esa fecha. Una noche del 24 al 25 de diciembre cuenta como del 24.</li>
           </ul>
           <p>Al cambiar las reglas se recalculan también las estadísticas y el balance de fechas pasadas.</p>
         </section>
@@ -225,39 +448,64 @@
             <img src="../assets/ayuda/simulador.webp" width="480" height="1067" alt="Simulador de noches con un deslizador, las horas regaladas por noches y cómo quedaría el año.">
             <figcaption>Mueve la barra para ver qué pasaría con más o menos noches. Tu calendario no cambia.</figcaption>
           </figure>
-          <p>Lo abres desde la franja morada de noches del balance. Te ayuda a decidir si te interesa coger más noches o menos.</p>
-          <p class="help-tip">¿No te sale? Solo aparece si has puesto tu <a href="#balance">jornada anual</a> y tienes algún tipo de turno marcado como <strong>Turno nocturno</strong>.</p>
+          <p>Lo abres desde la franja morada de noches del balance.</p>
+          <p class="help-when-block"><b>Te sirve si</b> te ofrecen coger más noches (o dejar de hacerlas) y quieres saber cómo queda tu jornada antes de decir que sí.</p>
           <ul>
             <li><strong>Horas regaladas por noches:</strong> lo que te suman las noches por encima de lo que trabajas.</li>
             <li><strong>Al cerrar el año:</strong> cómo quedaría tu balance con ese número de noches.</li>
             <li>Si tienes tramos, te avisa de en qué noche empieza a compensarte menos.</li>
           </ul>
+          <div class="help-example">
+            <p><b>Ejemplo</b></p>
+            <p>Tienes 67 noches y al cerrar el año te faltan 12 h 38 min. Mueves la barra hacia la derecha para ver cuántas noches más necesitas para cuadrar. La app te avisa: «la noche 68 ya solo te contaría como 10 h 40 min, cuando las primeras te cuentan 12 h 41 min». A partir de ahí cada noche te compensa menos, y quizá prefieras cuadrar con turnos de día.</p>
+          </div>
           <p>Calcula con noches de la misma duración que las tuyas y suponiendo que cambias turnos de día por noches de la misma duración. Es una simulación: no toca tu cuadrante.</p>
+          <p class="help-tip">¿No te sale? Solo aparece si has puesto tu <a href="#balance">jornada anual</a> y tienes algún tipo de turno marcado como <strong>Turno nocturno</strong>.</p>
         </section>
 
         <section id="cambios" class="help-section">
           <h2>Cambios de turno</h2>
-          <p>Para no perder la cuenta de quién debe turnos a quién.</p>
+          <p class="help-when-block"><b>Te sirve si</b> cambias turnos con compañeras y compañeros y quieres saber quién debe a quién sin apuntarlo en el móvil o en un papel.</p>
           <ul>
             <li>Registra un cambio desde el día (botón <strong>Registrar cambio</strong> o el icono de flechas del turno) o desde <strong>Cambios de turno</strong>, debajo del resumen del mes.</li>
-            <li>Indica la compañera o compañero, si hiciste tú su turno o lo hizo esa persona, y una nota si quieres.</li>
-            <li>En <strong>Pendientes</strong> ves quién te debe y a quién debes. Marca <strong>Devuelto</strong> cuando quede saldado. El historial guarda todos los cambios.</li>
+            <li>Indica la compañera o compañero y una nota si quieres.</li>
+            <li>En <strong>Pendientes</strong> ves quién te debe y a quién debes. El historial guarda todos los cambios.</li>
           </ul>
-          <p>Registrar un cambio no mueve turnos en el calendario. Si cambias un turno, píntalo también.</p>
+          <div class="help-cases">
+            <article>
+              <h3>Yo hice su turno</h3>
+              <p class="help-when">Cuando cubres a alguien. Esa persona te queda debiendo un turno.</p>
+              <p class="help-eg"><b>Ejemplo:</b> haces la noche del sábado de Ana. En Pendientes: «Ana te debe 1 turno».</p>
+            </article>
+            <article>
+              <h3>Hizo el mío</h3>
+              <p class="help-when">Cuando alguien te cubre a ti. Le quedas debiendo un turno.</p>
+              <p class="help-eg"><b>Ejemplo:</b> Luis te hace la mañana del día 15 para que vayas a una boda. En Pendientes: «Le debes 1 turno a Luis».</p>
+            </article>
+            <article>
+              <h3>Devuelto</h3>
+              <p class="help-when">Márcalo cuando el turno ya se ha devuelto. Desaparece de Pendientes y queda en el historial.</p>
+            </article>
+          </div>
+          <p class="help-warn">Registrar un cambio no mueve turnos en el calendario. Si tu turno cambia, píntalo también.</p>
         </section>
 
         <section id="copias" class="help-section">
           <h2>Copias de seguridad y exportar</h2>
-          <p>Como todo se guarda solo en tu móvil, si lo pierdes o lo cambias, pierdes los datos. Haz copias de vez en cuando.</p>
-          <h3>Copia de seguridad</h3>
-          <ul>
-            <li>Toca <strong>Mi calendario</strong> → <strong>Guardar copia de seguridad</strong> y elige dónde guardar el archivo. Mejor fuera del móvil: Google Drive, correo o el ordenador.</li>
-            <li>Incluye todos tus calendarios, turnos, citas, fotos y reglas. Los sonidos de alarma propios no se incluyen.</li>
-            <li>Para recuperarla, <strong>Restaurar copia</strong> y elige el archivo.</li>
-          </ul>
-          <p class="help-warn">Restaurar sustituye todos los datos actuales por los de la copia y no se puede deshacer.</p>
-          <h3>Exportar a otro calendario (.ics)</h3>
-          <p><strong>Mi calendario</strong> → <strong>Guardar calendario (.ics)</strong> crea un archivo con tus turnos y citas para importarlo en Google Calendar u Outlook. No es una copia de seguridad: no sirve para volver a cargarlo en Shift &amp; More, y si luego cambias la agenda, el archivo no se actualiza.</p>
+          <p>Como todo se guarda solo en tu móvil, si lo pierdes o lo cambias, pierdes los datos. Hay dos archivos distintos y cada uno sirve para una cosa:</p>
+          <div class="help-cases">
+            <article>
+              <h3>Copia de seguridad</h3>
+              <p class="help-when">Para no perder nada y para pasar tus datos a un móvil nuevo. Incluye calendarios, turnos, citas, fotos y reglas (no los sonidos de alarma propios).</p>
+              <p class="help-eg"><b>Ejemplo:</b> una vez al mes, <strong>Mi calendario</strong> → <strong>Guardar copia de seguridad</strong> y la guardas en Google Drive. Si cambias de móvil, instalas la app, tocas <strong>Restaurar copia</strong> y eliges ese archivo.</p>
+            </article>
+            <article>
+              <h3>Exportar (.ics)</h3>
+              <p class="help-when">Para ver tus turnos y citas en otro calendario, como Google Calendar u Outlook, o compartirlos con alguien.</p>
+              <p class="help-eg"><b>Ejemplo:</b> <strong>Mi calendario</strong> → <strong>Guardar calendario (.ics)</strong> y lo importas en el Google Calendar que compartes con tu pareja.</p>
+            </article>
+          </div>
+          <p class="help-warn">Restaurar una copia sustituye todos los datos actuales por los de la copia y no se puede deshacer. El archivo .ics no es una copia de seguridad: no se puede volver a cargar en Shift &amp; More y no se actualiza si cambias la agenda.</p>
         </section>
 
         <section id="pro" class="help-section">
@@ -269,8 +517,14 @@
             <li>Las estadísticas por mes, año o rango, con importes estimados.</li>
           </ul>
           <p>El calendario, pintar turnos, las rotaciones, la agenda, los cambios de turno y las copias de seguridad son gratis siempre.</p>
+          <div class="help-cases">
+            <article>
+              <h3>¿Te hace falta Pro?</h3>
+              <p class="help-when"><b>Sí</b>, si tienes jornada anual, noches que cuentan más o quieres revisar la nómina. <b>No</b>, si solo quieres ver tus turnos y tus citas en el mismo calendario.</p>
+            </article>
+          </div>
           <ul>
-            <li>Al abrir la app por primera vez tienes <strong>14 días de prueba de Pro</strong>.</li>
+            <li>Al abrir la app por primera vez tienes <strong>14 días de prueba de Pro</strong>, para que lo pruebes con tu cuadrante real.</li>
             <li>La compra se hace con Google Play. Si cambias de móvil o reinstalas la app, toca <strong>Restaurar compra</strong> con la misma cuenta de Google.</li>
             <li>Si la compra queda pendiente, se activa cuando Google Play la confirme.</li>
           </ul>
@@ -280,7 +534,7 @@
           <h2>Preguntas frecuentes</h2>
           <details>
             <summary>¿Por qué una noche me cuenta más horas de las que trabajo?</summary>
-            <p>Porque así lo has configurado en las <a href="#noches">reglas del calendario</a>. Muchos centros computan más las horas nocturnas. Si en el tuyo no es así, pon 10 h por cada 10 h de noche.</p>
+            <p>Porque así lo has configurado en las <a href="#noches">reglas del calendario</a>. Muchos centros computan más las horas nocturnas. Si en el tuyo no es así, deja 10 h por cada noche de 10 h.</p>
           </details>
           <details>
             <summary>El balance dice que me faltan muchísimas horas</summary>
@@ -288,7 +542,7 @@
           </details>
           <details>
             <summary>Las vacaciones no me descuentan horas</summary>
-            <p>Abre <a href="#turnos">Mis turnos</a>, edita el tipo que usas para vacaciones y en «Cuenta como ausencia» elige Vacaciones o Asunto propio. Revisa también en el balance cuántas horas descuenta cada día.</p>
+            <p>Abre <a href="#turnos">Mis turnos</a>, edita el tipo que usas para vacaciones y en «Cuenta como ausencia» elige Vacaciones o Asunto propio. Revisa también en el balance las horas por día de vacaciones.</p>
           </details>
           <details>
             <summary>Una noche me aparece en el día que no es</summary>
@@ -300,7 +554,7 @@
           </details>
           <details>
             <summary>Cambié el precio de un turno y han cambiado los meses pasados</summary>
-            <p>Es así por ahora: los importes se calculan con el precio actual de cada tipo. Si tu tarifa cambia a mitad de año, una opción es crear un tipo nuevo con el precio nuevo y usarlo desde esa fecha.</p>
+            <p>Es así por ahora: los importes se calculan con el precio actual de cada tipo. Si tu tarifa cambia a mitad de año, crea un tipo nuevo con el precio nuevo y úsalo desde esa fecha.</p>
           </details>
           <details>
             <summary>¿Cómo paso mis datos a un móvil nuevo?</summary>
