@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shift &amp; More help: every option in the app explained with an example and when to use it. Roster, rotations, planner, yearly hours balance, nights, shift swaps and backups.">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Help · Shift &amp; More</title>
+  <link rel="alternate" hreflang="es" href="../../ayuda/">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="icon" href="../../assets/shift-more.png">
+  <link rel="stylesheet" href="../../styles.css?v=2">
+  <link rel="stylesheet" href="../../help.css?v=3">
+</head>
+<body>
+  <a class="skip" href="#contenido">Skip to content</a>
+  <header class="top wrap">
+    <a class="brand" href="../"><img src="../../assets/shift-more.png" width="38" height="38" alt="">Shift &amp; More</a>
+    <nav aria-label="Main navigation">
+      <a href="../#funciones">Features</a>
+      <a href="../#privacidad">Privacy</a>
+      <a class="nav-demo" href="../#demo">See the calendar</a>
+      <a class="language-link" href="../../ayuda/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </header>
+
+  <main id="contenido" class="help wrap">
+    <div class="help-intro">
+      <p class="platform">Help centre</p>
+      <h1>How does Shift &amp; More work?</h1>
+      <p class="lead">Every option in the app, with an example and when it's useful. If you would rather practise, tap the <strong>?</strong> button at the top of the app: it has guided exercises that don't change your data.</p>
+      <p class="help-tip">The app is in Spanish for now. Button names are shown in Spanish, with the English meaning next to them.</p>
+      <div class="help-featured">
+        <p><b>Finding the calendar rules, yearly hours or the night simulator hard to follow?</b> Each has a step-by-step guide following Lucía, a nurse who works nights:</p>
+        <ul>
+          <li><a href="#noches">Calendar rules: nights and holidays</a></li>
+          <li><a href="#balance">Your yearly hours and the balance</a></li>
+          <li><a href="#simulador">Are nights worth it?</a></li>
+        </ul>
+      </div>
+      <form class="help-search" role="search" onsubmit="return false">
+        <label for="help-filter">Search the help</label>
+        <input id="help-filter" type="search" placeholder="For example: nights, backup, rotation…" autocomplete="off">
+        <p id="help-filter-empty" class="help-empty" hidden>No section contains that word. Try another one or use the contents list.</p>
+      </form>
+    </div>
+
+    <div class="help-layout">
+      <nav class="help-toc" aria-label="Help contents">
+        <p>Contents</p>
+        <ol>
+          <li><a href="#primeros-pasos">Getting started</a></li>
+          <li><a href="#calendario">Getting around</a></li>
+          <li><a href="#turnos">Shift types</a></li>
+          <li><a href="#pintar">Painting your roster</a></li>
+          <li><a href="#rotaciones">Rotations</a></li>
+          <li><a href="#agenda">Planner, alarms and photos</a></li>
+          <li><a href="#calendarios">Several calendars</a></li>
+          <li><a href="#horas">Hours and statistics</a></li>
+          <li><a href="#noches">Rules: nights and holidays</a></li>
+          <li><a href="#balance">Yearly hours and balance</a></li>
+          <li><a href="#simulador">Are nights worth it?</a></li>
+          <li><a href="#cambios">Shift swaps</a></li>
+          <li><a href="#copias">Backups and export</a></li>
+          <li><a href="#pro">Pro and purchase</a></li>
+          <li><a href="#preguntas">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <div class="help-content">
+        <section id="primeros-pasos" class="help-section">
+          <h2>Getting started</h2>
+          <p>The first time you open the app it asks four questions. You can skip them and change any answer later.</p>
+          <div class="help-cases">
+            <article>
+              <h3>What will you use it for?</h3>
+              <p class="help-when">Pick your job and its typical shifts are loaded, so you don't start from scratch.</p>
+              <p class="help-eg"><b>Example:</b> you pick "Nursing" and get Morning, Afternoon, Night, Day off, Vacation and Personal day. If your morning is 7:00–14:00 instead of 8:00–15:00, you only change the time.</p>
+            </article>
+            <article>
+              <h3>How are your nights counted?</h3>
+              <p class="help-when"><b>Same as other hours</b> if a night hour counts like a day hour. <b>They count for more</b> if your workplace credits extra hours per night. <b>I don't know yet</b> if you're unsure: it stays the same and you change it later.</p>
+              <p class="help-eg"><b>Example:</b> at your hospital a 10 h night counts as 12 h towards your yearly hours. Pick "count for more" and fine-tune it in <a href="#noches">Nights and holidays</a>.</p>
+            </article>
+            <article>
+              <h3>How many hours must you work per year?</h3>
+              <p class="help-when">Fill it in if you want to know whether you'll be short or over at the end of the year. If you don't have it to hand, tap "Lo miro luego" (Later).</p>
+              <p class="help-eg"><b>Example:</b> your work calendar says 1,600 h per year. Enter 1600 and the <a href="#balance">balance</a> starts calculating.</p>
+            </article>
+            <article>
+              <h3>How do you want to enter your roster?</h3>
+              <p class="help-when"><b>I have a repeating rotation</b> if your roster always follows the same pattern. <b>I'll paint it day by day</b> if every month is different.</p>
+              <p class="help-eg"><b>Example:</b> you work morning, afternoon, night, post-night and two days off on repeat: choose rotation and your whole year is done in seconds.</p>
+            </article>
+          </div>
+          <p class="help-tip">For an accurate balance, also enter the months of this year that have already passed.</p>
+          <p>Everything is stored only on your phone. No account or connection needed.</p>
+        </section>
+
+        <section id="calendario" class="help-section">
+          <h2>Getting around</h2>
+          <figure class="help-shot">
+            <img src="../../assets/ayuda/mes.webp" width="480" height="1039" alt="Month view with coloured shifts, the shift letter in the bottom-right corner of each day and appointments with their time.">
+            <figcaption>Each day takes the colour of its shift. The abbreviation is in the bottom-right corner and appointments, with their time, at the top.</figcaption>
+          </figure>
+          <ul>
+            <li>Change month with the arrows or by swiping the calendar.</li>
+            <li>The calendar icon at the top opens the <strong>year view</strong>. Handy to spot your holidays or a run of nights at a glance. Tap a month to open it.</li>
+            <li><strong>Hoy</strong> (Today) takes you back to the current month.</li>
+            <li>If a day has two shifts (say Afternoon and Night), the cell is split into both colours.</li>
+            <li>A <strong>+</strong> means that day has more appointments than fit. Tap it to see them all.</li>
+            <li>At the top you see the month's planned hours. The chart icon opens the <a href="#horas">statistics</a>.</li>
+          </ul>
+        </section>
+
+        <section id="turnos" class="help-section">
+          <h2>Shift types</h2>
+          <p>Shift types are your "brushes": Morning, Afternoon, Night, Day off… They live in <strong>Mis turnos</strong> (My shifts), behind the sliders icon at the top right. Each option in the form is for a different case:</p>
+          <div class="help-cases">
+            <article>
+              <h3>Abbreviation</h3>
+              <p class="help-when">Up to 3 letters shown on each day of the month. Useful when shifts start with the same letter.</p>
+              <p class="help-eg"><b>Example:</b> Day on-call and Night on-call would both show as "G". Call them "GD" and "GN" and you can tell them apart without opening the day.</p>
+            </article>
+            <article>
+              <h3>Termina al día siguiente (Ends the next day)</h3>
+              <p class="help-when">For any shift that crosses midnight. Hours count on the day it starts.</p>
+              <p class="help-eg"><b>Example:</b> Night from 22:00 to 8:00. You paint it on Monday and its 10 h count on Monday, even though you finish on Tuesday.</p>
+            </article>
+            <article>
+              <h3>Turno partido (Split shift)</h3>
+              <p class="help-when">When you work two blocks with a long gap between them, as in hospitality or retail. The gap doesn't count as work.</p>
+              <p class="help-eg"><b>Example:</b> service from 12:00 to 16:00 and 19:00 to 23:00. That's 8 h of work, not 11 h.</p>
+            </article>
+            <article>
+              <h3>Descanso (Break)</h3>
+              <p class="help-when">For the break inside your shift that isn't paid or credited.</p>
+              <p class="help-eg"><b>Example:</b> 8:00 to 16:00 with 30 min for lunch counts as 7 h 30 min.</p>
+            </article>
+            <article>
+              <h3>Suma horas de trabajo (Counts as work) off</h3>
+              <p class="help-when">For days you want to see in the calendar that aren't work: days off, post-night rest, unpaid courses…</p>
+              <p class="help-eg"><b>Example:</b> create "Post-night" with this option off. It shows in the month but adds no hours.</p>
+            </article>
+            <article>
+              <h3>Cuenta como ausencia (Counts as leave)</h3>
+              <p class="help-when"><b>Vacation</b> or <b>Personal day</b> for days that reduce your yearly hours and use up your allowance. <b>Doesn't reduce hours</b> for everything else.</p>
+              <p class="help-eg"><b>Example:</b> you paint 5 Vacation days at 7 h each: your yearly hours drop by 35 h and the balance shows "Vacation: 5 of 22".</p>
+            </article>
+            <article>
+              <h3>Turno nocturno (Night shift)</h3>
+              <p class="help-when">Tick it on night shifts if nights count for more at your workplace. If you don't, the <a href="#noches">night rules</a> won't apply to that shift.</p>
+              <p class="help-eg"><b>Example:</b> tick "Night" and "Night on-call", but not "Afternoon", even if the afternoon ends at 22:00.</p>
+            </article>
+          </div>
+          <h3>Pay: per shift, per hour or per module?</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Per shift</h3>
+              <p class="help-when">When you get the same for the shift however long it lasts.</p>
+              <p class="help-eg"><b>Example:</b> each on-call shift pays 140 €. 4 in a month = 560 €.</p>
+            </article>
+            <article>
+              <h3>Per hour</h3>
+              <p class="help-when">When you're paid for each hour worked. It uses actual hours, breaks already taken off.</p>
+              <p class="help-eg"><b>Example:</b> 15 € an hour for a 7 h 30 min shift = 112.50 €.</p>
+            </article>
+            <article>
+              <h3>Per module</h3>
+              <p class="help-when">When you're paid in blocks of time (for example 60 or 120 min on-call modules). The amount is prorated by the minutes worked.</p>
+              <p class="help-eg"><b>Example:</b> 60 min module at 20 €. A 7 h 30 min shift = 7.5 modules = 150 €.</p>
+            </article>
+          </div>
+          <p class="help-warn">Changing a shift type changes every day that already has it, past days included. The same goes for its price. Deleting it also removes it from those days.</p>
+        </section>
+
+        <section id="pintar" class="help-section">
+          <h2>Painting your roster</h2>
+          <ol>
+            <li>Tap <strong>Pintar turnos</strong> (Paint shifts) above the month.</li>
+            <li>Pick a shift in the row of types (swipe the row if you can't see it).</li>
+            <li>Tap the days. Each one takes that shift's colour.</li>
+          </ol>
+          <div class="help-cases">
+            <article>
+              <h3>Paint</h3>
+              <p class="help-when">To enter many days of the same shift, or to fix single days after a rotation.</p>
+              <p class="help-eg"><b>Example:</b> you get January's roster on paper. Pick Morning and tap all the mornings, then Afternoon and all the afternoons. Done in a minute.</p>
+            </article>
+            <article>
+              <h3>Tap again</h3>
+              <p class="help-when">Removes that shift from the day. Useful if you tapped the wrong day.</p>
+            </article>
+            <article>
+              <h3>Borrador (Eraser)</h3>
+              <p class="help-when">Removes every shift from a day at once. Appointments are kept.</p>
+              <p class="help-eg"><b>Example:</b> a day had Afternoon and Night and you end up getting it off: one tap with the eraser and it's empty.</p>
+            </article>
+            <article>
+              <h3>Deshacer último toque (Undo last tap)</h3>
+              <p class="help-when">Reverts the last thing you painted or erased.</p>
+            </article>
+          </div>
+          <p>If there are fewer than 12 hours of rest between two shifts, the app warns you. For example, an Afternoon ending at 22:00 followed by a Morning at 8:00 leaves only 10 h.</p>
+          <p>To change a single shift without painting, go back to <strong>Ver agenda</strong> (View planner), tap the day and use the shift's pencil.</p>
+        </section>
+
+        <section id="rotaciones" class="help-section">
+          <h2>Rotations</h2>
+          <p>If your roster follows a pattern, you don't have to paint it day by day.</p>
+          <ol>
+            <li>In paint mode, tap <strong>Generar rotación</strong> (Generate rotation).</li>
+            <li>Pick a common pattern or build your own by tapping the shifts in order. <em>Sin turno</em> leaves a day empty.</li>
+            <li>Choose the start date and how far: one, three, six or twelve months, or to the end of the year.</li>
+            <li>Decide whether to replace the shifts already there.</li>
+            <li>Tap <strong>Aplicar rotación</strong> (Apply rotation).</li>
+          </ol>
+          <h3>Common patterns: which one is yours?</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Morning, afternoon, night, post-night and two off</h3>
+              <p class="help-when">The classic 6-day rotation in hospitals and care homes.</p>
+              <p class="help-eg"><b>Example:</b> you start on Monday 4 with Morning; on Sunday 10 you're back on Morning.</p>
+            </article>
+            <article>
+              <h3>Two mornings, two afternoons, two nights, post-night and three off</h3>
+              <p class="help-when">10-day rotation, common in nursing and three-shift factories.</p>
+              <p class="help-eg"><b>Example:</b> if you start on the 1st with Morning, on the 11th you start again with two mornings.</p>
+            </article>
+            <article>
+              <h3>Weekday mornings</h3>
+              <p class="help-when">For fixed office, clinic or health-centre hours. Weekends stay empty.</p>
+              <p class="help-eg"><b>Example:</b> you work 8:00 to 15:00 Monday to Friday. Generate to the end of the year, then paint your holidays over it.</p>
+            </article>
+            <article>
+              <h3>Two nights, post-night and three off</h3>
+              <p class="help-when">For people who only work nights.</p>
+              <p class="help-eg"><b>Example:</b> nights on Monday and Tuesday, post-night on Wednesday and off Thursday to Saturday. Sunday starts again.</p>
+            </article>
+            <article>
+              <h3>Your own pattern</h3>
+              <p class="help-when">If yours isn't listed. Tap the shifts in the order they repeat.</p>
+              <p class="help-eg"><b>Example:</b> 12 h day, 12 h night and two off: tap Day on-call, Night on-call, Sin turno, Sin turno.</p>
+            </article>
+          </div>
+          <h3>Replace what's already there?</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Off (recommended)</h3>
+              <p class="help-when">If you have already painted holidays, requested days off or swaps. The rotation only fills empty days.</p>
+              <p class="help-eg"><b>Example:</b> you have holidays painted from 1 to 15 August. You generate the rotation to the end of the year and those days stay as holidays.</p>
+            </article>
+            <article>
+              <h3>On</h3>
+              <p class="help-when">If your whole roster has changed and you want to overwrite the old one.</p>
+              <p class="help-eg"><b>Example:</b> in March you move from rotating shifts to fixed mornings. Generate "Weekday mornings" from 1 March with this option on.</p>
+            </article>
+          </div>
+          <p>If you don't like it, tap <strong>Deshacer rotación</strong> (Undo rotation). Then fix single days by painting over them.</p>
+        </section>
+
+        <section id="agenda" class="help-section">
+          <h2>Planner, alarms and photos</h2>
+          <p>In <strong>Ver agenda</strong> (View planner), tap a day to see its shifts, appointments and actions.</p>
+          <div class="help-cases">
+            <article>
+              <h3>Añadir cita (Add appointment)</h3>
+              <p class="help-when">For personal plans: doctor, birthdays, gym… They show in the month with their time and <strong>don't add work hours</strong>.</p>
+              <p class="help-eg"><b>Example:</b> "Dentist" on the 10th at 17:00. Looking at the month you see you're off that day with the dentist in the afternoon.</p>
+            </article>
+            <article>
+              <h3>Appointment reminder</h3>
+              <p class="help-when"><b>On time</b> for things right in front of you. <b>Some minutes before</b> if you need to travel. <b>A day before</b> if you need to prepare something or swap a shift.</p>
+              <p class="help-eg"><b>Example:</b> fasting blood test at 8:00: a reminder the day before so you don't eat late.</p>
+            </article>
+            <article>
+              <h3>Añadir alarma (Add alarm)</h3>
+              <p class="help-when">For a reminder that day that isn't an appointment: pack your bag, take your uniform, take medication.</p>
+              <p class="help-eg"><b>Example:</b> before every night shift, "Make dinner" at 19:30.</p>
+            </article>
+            <article>
+              <h3>Your own sound</h3>
+              <p class="help-when">If you want the reminder to sound different from the rest of your phone. MP3, M4A or WAV under 30 seconds and 5 MB.</p>
+            </article>
+            <article>
+              <h3>Añadir foto (Add photo)</h3>
+              <p class="help-when">Stores a picture on that day, from the camera or gallery.</p>
+              <p class="help-eg"><b>Example:</b> photograph the roster pinned up at work and store it on the 1st of the month, or keep a photo of the appointment letter with the address.</p>
+            </article>
+          </div>
+          <p class="help-tip">For reminders to arrive on time, allow Shift &amp; More notifications and turn on "Alarms &amp; reminders" in Android settings. Without it, a reminder may arrive late.</p>
+        </section>
+
+        <section id="calendarios" class="help-section">
+          <h2>Several calendars</h2>
+          <p>Tap <strong>Mi calendario</strong> (My calendar) above the month to switch calendars, create another or edit one with the pencil. Each calendar has its own shift types, shifts, appointments and <a href="#noches">rules</a>.</p>
+          <h3>When is more than one useful?</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Two jobs</h3>
+              <p class="help-when">Each job with its own shifts, rates and night rules, without mixing hours.</p>
+              <p class="help-eg"><b>Example:</b> "Hospital" where nights count for more, and "Clinic" paid at 18 € an hour.</p>
+            </article>
+            <article>
+              <h3>Someone else's roster</h3>
+              <p class="help-when">To see your partner's or a relative's shifts and plan together.</p>
+            </article>
+            <article>
+              <h3>Trying out a change</h3>
+              <p class="help-when">To test an alternative roster without touching the real one.</p>
+            </article>
+          </div>
+          <h3>Templates</h3>
+          <p>When you create a calendar you can start from a template with sample shifts. Below each template you can see which shifts it adds.</p>
+          <div class="help-cases">
+            <article><h3>Healthcare · Nursing</h3><p class="help-when">Morning, Afternoon, Night, Day off, Vacation and Personal day.</p></article>
+            <article><h3>Healthcare · Medicine</h3><p class="help-when">With day and night on-call shifts.</p></article>
+            <article><h3>Hospitality</h3><p class="help-when">Includes a split service.</p></article>
+            <article><h3>Logistics</h3><p class="help-when">Includes an early warehouse opening.</p></article>
+            <article><h3>General and Custom</h3><p class="help-when">General has the basic shifts. Custom starts empty so you create your own.</p></article>
+          </div>
+          <p>In an existing calendar you can tick <strong>Añadir a mis turnos los de esta plantilla</strong> (Add this template's shifts). None of yours are deleted or changed.</p>
+          <p class="help-warn">Deleting a calendar permanently removes its shift types, shifts and appointments. Make a <a href="#copias">backup</a> first.</p>
+        </section>
+
+        <section id="horas" class="help-section">
+          <h2>Hours and statistics</h2>
+          <p>Below the month you see the <strong>planned hours</strong>, the number of shifts and appointments and a breakdown by type. Breaks are already subtracted and hours count on the day each shift starts.</p>
+          <h3>Planned and credited aren't the same</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Planned hours</h3>
+              <p class="help-when">The hours you actually work, by the clock.</p>
+            </article>
+            <article>
+              <h3>Credited hours</h3>
+              <p class="help-when">The hours that count towards your yearly total, after your <a href="#noches">night rules</a>.</p>
+              <p class="help-eg"><b>Example:</b> 10 nights of 10 h are 100 h planned. If each night counts as 12 h 41 min, that's 126 h 50 min credited.</p>
+            </article>
+          </div>
+          <h3>Statistics: month, year or range</h3>
+          <div class="help-cases">
+            <article>
+              <h3>Month</h3>
+              <p class="help-when">To check that month's payslip.</p>
+              <p class="help-eg"><b>Example:</b> you see you worked 3 holidays in March and should be paid the extra for all 3.</p>
+            </article>
+            <article>
+              <h3>Year</h3>
+              <p class="help-when">To see the year's total and by shift type: how many nights, how many on-calls.</p>
+            </article>
+            <article>
+              <h3>Date range</h3>
+              <p class="help-when">For periods that aren't a calendar month.</p>
+              <p class="help-eg"><b>Example:</b> your employer pays from the 21st to the 20th. Pick 21 January to 20 February and you see what should be on that payslip.</p>
+            </article>
+          </div>
+          <p>Switch the chart between <strong>Horas</strong> (Hours) and <strong>Importe</strong> (Pay) depending on what you want to check.</p>
+          <p class="help-warn">Pay is always calculated with the current price. If you raise a rate, past months change too.</p>
+        </section>
+
+        <section id="noches" class="help-section help-guide">
+          <p class="help-kicker">Step-by-step guide</p>
+          <h2>Calendar rules: nights and holidays</h2>
+          <p>The rules tell the app <strong>how much each night counts towards your yearly hours</strong> and <strong>how much extra you earn on holidays</strong>. Open them from <strong>Mi calendario</strong> → pencil → <strong>Reglas del calendario</strong> (Calendar rules). Each calendar has its own.</p>
+
+          <h3>First, the idea in plain words</h3>
+          <p>At many jobs, especially in healthcare, working at night "is worth more" towards your hours. You work 10 hours, but for the hours you owe per year they record more, for example 12. Those 2 extra hours are like a <strong>gift</strong>: hours you don't work but that count as worked.</p>
+          <p>The app needs to know how big that gift is in your case to get the sums right. If you don't get one, you don't need to change anything.</p>
+
+          <h3>What each field means</h3>
+          <dl class="help-terms">
+            <dt>Do your nights count for more hours?</dt>
+            <dd>Enter how much <strong>a 10-hour night</strong> counts for. It always asks about 10 h so it's easy to compare. If your nights are a different length, the app scales it for you. If they count the same as day hours, leave 10 h.</dd>
+            <dt>Does it change after a certain night? (tiers)</dt>
+            <dd>Only if, after a certain number of nights per year, you stop getting the same gift. A tier says: "from night number X, a 10 h night counts as Y". Nights are counted from 1 January and the counter resets every year.</dd>
+            <dt>How much extra do you get on holidays?</dt>
+            <dd>The extra in euros added to the shift's pay: fixed per shift, per hour worked or relative to the shift's price. It only affects money, not hours.</dd>
+            <dt>Which days get the extra</dt>
+            <dd>The holiday dates you tick (you can tick several at once) and, if you like, every Sunday.</dd>
+          </dl>
+          <p class="help-warn">Night rules only apply to shift types marked as <strong>Turno nocturno</strong> (Night shift) in My shifts. If it isn't ticked, the night counts the hours it lasts and nothing more.</p>
+
+          <div class="help-story">
+            <p class="help-story-title">Worked example: Lucía, a hospital nurse</p>
+            <p>Lucía works rotating mornings (7 h), afternoons (7 h) and nights from 22:00 to 8:00 (10 h). Her hospital's working-hours agreement says <strong>each night counts as 12 h</strong>, but <strong>from the 41st night of the year only 11 h</strong>. A night pays 120 € and on holidays she gets <strong>20 € extra per shift</strong>. The figures are made up for the example.</p>
+            <ol class="help-steps">
+              <li><b>Mark the night as a night shift.</b> In My shifts, edit "Night" and turn on <em>Turno nocturno</em>. Without this, nothing below applies.</li>
+              <li><b>Enter what a night counts for.</b> In Calendar rules, under "Do your nights count for more hours?", enter <em>12 h 0 min</em>. The app confirms: "A 10 h night counts as 12 h: you're given 2 h".</li>
+              <li><b>Add the tier.</b> Tap <em>Añadir tramo</em> (Add tier): "From night number" <em>41</em> and <em>11 h 0 min</em>. From night 41, the gift drops to 1 h.</li>
+              <li><b>Set the holiday extra.</b> Under "How the extra is paid" choose <em>Fixed amount per shift</em> and enter <em>20</em>.</li>
+              <li><b>Tick the holidays.</b> Tap <em>Seleccionar festivos</em> (Select holidays) and tick 1 and 6 January, 1 May, 25 December… all at once. Tap <em>Aplicar selección</em> (Apply).</li>
+            </ol>
+            <p><b>What the app does with this:</b></p>
+            <div class="help-calc">
+              <p>Night no. 10 of the year → counts <b>12 h</b> (works 10 h, gift 2 h)</p>
+              <p>Night no. 41 of the year → counts <b>11 h</b> (gift 1 h)</p>
+              <p>A short 8 h night one day → 8 × 12 ÷ 10 = <b>9 h 36 min</b></p>
+              <p>45 nights in the year → 40 × 12 h + 5 × 11 h = <b>535 h</b> for 450 h worked: <b>85 h gift</b></p>
+              <p>Night on a holiday → 120 € + 20 € = <b>140 €</b></p>
+            </div>
+          </div>
+
+          <h3>The three kinds of holiday extra, with Lucía's night (120 €, 10 h)</h3>
+          <div class="help-cases">
+            <article><h3>Fixed amount per shift: 20 €</h3><p class="help-when">120 € + 20 € = <b>140 €</b>, however long the shift.</p></article>
+            <article><h3>Per hour: 2 € an hour</h3><p class="help-when">120 € + 10 h × 2 € = <b>140 €</b>. A 7 h morning would only add 14 €.</p></article>
+            <article><h3>Relative: 20 € per 100 €</h3><p class="help-when">That's 20%: 120 € + 24 € = <b>144 €</b>.</p></article>
+          </div>
+
+          <h3>Common mistakes</h3>
+          <ul>
+            <li><strong>Not ticking "Turno nocturno".</strong> Nights only count their length and the balance looks worse than it is.</li>
+            <li><strong>Entering the gift instead of the total.</strong> If you're credited 12 h, enter 12 h, not 2 h.</li>
+            <li><strong>The night of 24 to 25 December.</strong> The extra goes by the day the shift <em>starts</em>. If only the 25th is ticked, the night starting on the 24th doesn't get it. Tick the 24th too if your job pays it.</li>
+            <li><strong>Changing the rules mid-year.</strong> The whole year is recalculated, past months included. If your rules really changed, use another calendar for the new period.</li>
+          </ul>
+        </section>
+
+        <section id="balance" class="help-section help-guide">
+          <p class="help-kicker">Step-by-step guide</p>
+          <h2>Your yearly hours and the balance</h2>
+          <figure class="help-shot">
+            <img src="../../assets/ayuda/balance.webp" width="480" height="1067" alt="Hours balance card: hours owed, hours credited to date, hours left, nights this year and vacation and personal days.">
+            <figcaption>The balance card, below the month.</figcaption>
+          </figure>
+
+          <h3>First, the idea in plain words</h3>
+          <p>If you work shifts, you usually don't have a fixed 8-hour day. What you have is a <strong>number of hours you must work over the whole year</strong>: your yearly hours. Since every month is different, it's easy to reach December owing hours, or having worked too many, without noticing.</p>
+          <p>The balance does that sum for you: <strong>what you owe</strong> against <strong>what your roster gives</strong>, with nights already counted by your <a href="#noches">rules</a>.</p>
+
+          <h3>What each field of "Tu jornada anual" (Your yearly hours) means</h3>
+          <p>Open it with <strong>Indicar mi jornada</strong> on the balance card (or <strong>Ajustar jornada</strong> if you already did).</p>
+          <dl class="help-terms">
+            <dt>Working hours per year</dt>
+            <dd>The total hours you must work in the year, before taking off holidays. Usually in your work calendar, collective agreement or working-hours agreement. If you don't know it, ask HR.</dd>
+            <dt>Hours per vacation day</dt>
+            <dd>How many hours each vacation or personal day takes off your total. Usually the length of your normal shift. It's used for both vacation and personal days.</dd>
+            <dt>Vacation days per year</dt>
+            <dd>The days you're entitled to. Only used so the card can tell you how many you've used and how many are left.</dd>
+            <dt>Personal days per year</dt>
+            <dd>Same as above, for personal days.</dd>
+          </dl>
+          <p class="help-warn">Your hours only go down for days you have <strong>painted</strong> in the calendar with a Vacation or Personal day shift, not for the number in "days per year". If you have 22 days but haven't painted any yet, your hours don't go down.</p>
+
+          <h3>What each number on the card means</h3>
+          <dl class="help-terms">
+            <dt>Jornada que debes (Hours owed)</dt><dd>Working hours per year − (leave days painted × hours per day).</dd>
+            <dt>Computadas hasta hoy (Credited to date)</dt><dd>What you've worked up to today, with nights counted by your rules.</dd>
+            <dt>Te quedan por hacer (Left to do)</dt><dd>Hours owed − credited to date.</dd>
+            <dt>Planificadas hasta fin de año (Planned to year end)</dt><dd>What the shifts already in your calendar add up to from tomorrow to 31 December.</dd>
+            <dt>Al cerrar el año (At year end)</dt><dd>Planned − left to do. Negative means you'll be short. Positive means you'll be over.</dd>
+            <dt>Purple nights strip</dt><dd>How many nights you have this year and how many gift hours they've given you. It opens <a href="#simulador">Are nights worth it?</a></dd>
+          </dl>
+
+          <div class="help-story">
+            <p class="help-story-title">Worked example: Lucía, on 30 November</p>
+            <p>Back to Lucía (nights count 12 h, and 11 h from night 41). Her hospital asks for <strong>1,620 h a year</strong>, her normal shift is <strong>7 h</strong> and she has <strong>22 vacation days and 6 personal days</strong>.</p>
+            <ol class="help-steps">
+              <li><b>Fill in Your yearly hours:</b> <em>1620</em> in Working hours per year, <em>7</em> in Hours per vacation day, <em>22</em> and <em>6</em> for the days.</li>
+              <li><b>Paint her leave.</b> All 22 vacation days and 6 personal days of the year are already in the calendar, with their shift types marked as leave.</li>
+              <li><b>Enter past months.</b> Her roster is complete from 1 January to 31 December.</li>
+            </ol>
+            <p><b>The app works out:</b></p>
+            <div class="help-calc">
+              <p>Leave: (22 + 6) × 7 h = 196 h</p>
+              <p><b>Hours owed</b> = 1,620 − 196 = <b>1,424 h</b></p>
+              <p><b>Credited to date</b> = 120 day shifts × 7 h + 40 nights × 12 h = 840 + 480 = <b>1,320 h</b></p>
+              <p><b>Left to do</b> = 1,424 − 1,320 = <b>104 h</b></p>
+              <p><b>Planned to year end</b> = 5 day shifts × 7 h + 5 nights × 11 h (already in the lower tier) = 35 + 55 = <b>90 h</b></p>
+              <p><b>At year end</b> = 90 − 104 = <b>−14 h</b> → "At year end you'll be 14 h short"</p>
+            </div>
+            <p><b>What Lucía does with this:</b> she knows in November, not January, that she's 14 h short. She can ask for two extra mornings (2 × 7 h = 14 h), or check <a href="#simulador">Are nights worth it?</a> to see whether covering them with nights is better.</p>
+          </div>
+
+          <h3>Common mistakes</h3>
+          <ul>
+            <li><strong>Starting in October without entering earlier months.</strong> The balance will say you're hundreds of hours short. Enter the past months with a <a href="#rotaciones">rotation</a> and fix single days.</li>
+            <li><strong>Not marking vacations as leave.</strong> If your "Vacation" type doesn't have "Counts as leave", those days don't reduce your hours.</li>
+            <li><strong>Entering a night's hours in "Hours per vacation day".</strong> Use your normal shift length or what your agreement says.</li>
+          </ul>
+        </section>
+
+        <section id="simulador" class="help-section help-guide">
+          <p class="help-kicker">Step-by-step guide</p>
+          <h2>Are nights worth it?</h2>
+          <figure class="help-shot">
+            <img src="../../assets/ayuda/simulador.webp" width="480" height="1067" alt="Night simulator with a slider, the extra hours from nights and how the year would end.">
+            <figcaption>Move the slider to see what would happen with more or fewer nights. Your calendar doesn't change.</figcaption>
+          </figure>
+
+          <h3>First, the idea in plain words</h3>
+          <p>If each night gives you gift hours, doing more nights gets you to your yearly hours sooner. But if the gift drops after a certain night, there comes a point where <strong>one more night isn't worth as much</strong>. This simulator answers one question: <strong>"if I did X nights this year instead of the ones I have, how would my year end?"</strong>.</p>
+          <p>It's only a test: move the slider and look. Your calendar doesn't change.</p>
+
+          <h3>What you see on screen</h3>
+          <dl class="help-terms">
+            <dt>The big number and the slider</dt><dd>How many nights you're trying. Below, how many you actually have in the calendar.</dd>
+            <dt>Horas regaladas por noches (Gift hours from nights)</dt><dd>The total gift those nights would give you over the year.</dd>
+            <dt>Al cerrar el año (At year end)</dt><dd>How your balance would end with that number of nights. Red if you'd be short.</dd>
+            <dt>The yellow note</dt><dd>How much the next night would count. If you're already in the lower tier, it warns you that each night pays off less.</dd>
+          </dl>
+          <p class="help-tip"><strong>What the sum assumes:</strong> that you swap day shifts for nights as long as yours. That's why it only adds or removes the <em>gift</em>: the hours you actually work don't change.</p>
+
+          <div class="help-story">
+            <p class="help-story-title">Worked example: Lucía decides whether to take more nights</p>
+            <p>Lucía has <strong>45 nights</strong> this year and the balance says she'll be <strong>14 h</strong> short. Her rules: a 2 h gift per night up to night 40, and 1 h from night 41. A colleague offers to swap day shifts for nights.</p>
+            <ol class="help-steps">
+              <li><b>Open the simulator</b> from the purple strip in the balance. She sees "45 nights", "Gift hours from nights: 85 h" and "At year end: −14 h".</li>
+              <li><b>Move the slider to 50 nights.</b> 5 more nights in the lower tier, 1 h gift each → <b>−9 h</b>. Better, but still short.</li>
+              <li><b>Keep going to 59 nights.</b> 14 more nights × 1 h = 14 h → <b>0 h</b>. Exactly even.</li>
+              <li><b>Try going back to 40 nights.</b> She loses 5 h of gift → <b>−19 h</b>.</li>
+            </ol>
+            <div class="help-calc">
+              <p>Gift with 45 nights = 40 × 2 h + 5 × 1 h = <b>85 h</b></p>
+              <p>Gift with 59 nights = 40 × 2 h + 19 × 1 h = <b>99 h</b> → 14 h more → balance <b>0 h</b></p>
+              <p>Gift with 40 nights = 40 × 2 h = <b>80 h</b> → 5 h less → balance <b>−19 h</b></p>
+            </div>
+            <p><b>Lucía's conclusion:</b> to cover 14 h with nights she'd have to swap <b>14 day shifts for nights</b>, because she's already in the tier where each night only gives 1 h. Asking for <b>two extra mornings</b> (14 h) is better. If she'd had only 30 nights, each new night would give 2 h and swapping 7 would be enough.</p>
+          </div>
+
+          <h3>If you can't see it</h3>
+          <ul>
+            <li>You need to have set your <a href="#balance">yearly hours</a>.</li>
+            <li>You need at least one shift type marked as <strong>Turno nocturno</strong>.</li>
+            <li>If your nights have no gift (10 h count as 10 h), moving the slider won't change anything: for you, nights and days are the same in hours.</li>
+          </ul>
+        </section>
+
+
+
+        <section id="cambios" class="help-section">
+          <h2>Shift swaps</h2>
+          <p class="help-when-block"><b>It's for you if</b> you swap shifts with colleagues and want to know who owes whom without keeping notes on paper.</p>
+          <ul>
+            <li>Record a swap from a day (<strong>Registrar cambio</strong> button or the shift's arrows icon) or from <strong>Cambios de turno</strong> (Shift swaps), below the month summary.</li>
+            <li>Enter the colleague and an optional note.</li>
+            <li><strong>Pendientes</strong> (Pending) shows who owes you and whom you owe. The history keeps every swap.</li>
+          </ul>
+          <div class="help-cases">
+            <article>
+              <h3>Yo hice su turno (I covered theirs)</h3>
+              <p class="help-when">When you cover someone. They owe you a shift.</p>
+              <p class="help-eg"><b>Example:</b> you do Ana's Saturday night. Pending shows "Ana owes you 1 shift".</p>
+            </article>
+            <article>
+              <h3>Hizo el mío (They covered mine)</h3>
+              <p class="help-when">When someone covers you. You owe them a shift.</p>
+              <p class="help-eg"><b>Example:</b> Luis does your morning on the 15th so you can go to a wedding. Pending shows "You owe Luis 1 shift".</p>
+            </article>
+            <article>
+              <h3>Devuelto (Returned)</h3>
+              <p class="help-when">Tick it once the shift has been paid back. It leaves Pending and stays in the history.</p>
+            </article>
+          </div>
+          <p class="help-warn">Recording a swap doesn't move shifts in the calendar. If your shift changes, paint it too.</p>
+        </section>
+
+        <section id="copias" class="help-section">
+          <h2>Backups and export</h2>
+          <p>Since everything is stored only on your phone, losing or replacing it means losing your data. There are two different files, each for a different job:</p>
+          <div class="help-cases">
+            <article>
+              <h3>Backup</h3>
+              <p class="help-when">So you don't lose anything, and to move your data to a new phone. It includes calendars, shifts, appointments, photos and rules (not custom alarm sounds).</p>
+              <p class="help-eg"><b>Example:</b> once a month, <strong>Mi calendario</strong> → <strong>Guardar copia de seguridad</strong> (Save backup) and store it in Google Drive. On a new phone, install the app, tap <strong>Restaurar copia</strong> (Restore backup) and pick that file.</p>
+            </article>
+            <article>
+              <h3>Export (.ics)</h3>
+              <p class="help-when">To see your shifts and appointments in another calendar, such as Google Calendar or Outlook, or share them with someone.</p>
+              <p class="help-eg"><b>Example:</b> <strong>Mi calendario</strong> → <strong>Guardar calendario (.ics)</strong> and import it into the Google Calendar you share with your partner.</p>
+            </article>
+          </div>
+          <p class="help-warn">Restoring a backup replaces all current data and can't be undone. The .ics file isn't a backup: it can't be loaded back into Shift &amp; More and doesn't update when you change your planner.</p>
+        </section>
+
+        <section id="pro" class="help-section">
+          <h2>Pro and purchase</h2>
+          <p>Shift &amp; More is free for organising your roster. Pro is a <strong>one-off payment, no subscription</strong>, that unlocks forever:</p>
+          <ul>
+            <li>The yearly hours balance.</li>
+            <li>Credited hours with your night and holiday rules.</li>
+            <li>Statistics by month, year or range, with estimated pay.</li>
+          </ul>
+          <p>The calendar, painting shifts, rotations, the planner, shift swaps and backups are always free.</p>
+          <div class="help-cases">
+            <article>
+              <h3>Do you need Pro?</h3>
+              <p class="help-when"><b>Yes</b>, if you have yearly hours, nights that count for more or want to check your payslip. <b>No</b>, if you only want your shifts and appointments in one calendar.</p>
+            </article>
+          </div>
+          <ul>
+            <li>When you first open the app you get a <strong>14-day Pro trial</strong>, so you can try it with your real roster.</li>
+            <li>Purchases go through Google Play. If you change phone or reinstall, tap <strong>Restaurar compra</strong> (Restore purchase) with the same Google account.</li>
+            <li>If a purchase is pending, it activates once Google Play confirms it.</li>
+          </ul>
+        </section>
+
+        <section id="preguntas" class="help-section">
+          <h2>Frequently asked questions</h2>
+          <details>
+            <summary>Why does a night count for more hours than I work?</summary>
+            <p>Because that's how you set it in the <a href="#noches">calendar rules</a>. Many workplaces credit night hours at a higher rate. If yours doesn't, leave 10 h for a 10 h night.</p>
+          </details>
+          <details>
+            <summary>The balance says I'm a huge number of hours short</summary>
+            <p>Most likely the past months of the year are missing. The balance counts everything in the calendar from 1 January. Fill them in with a <a href="#rotaciones">rotation</a> or by painting.</p>
+          </details>
+          <details>
+            <summary>Holidays don't reduce my hours</summary>
+            <p>Open <a href="#turnos">My shifts</a>, edit the type you use for holidays and under "Cuenta como ausencia" choose Vacation or Personal day. Also check the hours per vacation day in the balance.</p>
+          </details>
+          <details>
+            <summary>A night shows on the wrong day</summary>
+            <p>A shift's hours count on the day it starts. A Monday-to-Tuesday night is painted and counted on Monday.</p>
+          </details>
+          <details>
+            <summary>Reminders don't arrive, or arrive late</summary>
+            <p>In Android settings, allow Shift &amp; More notifications and turn on "Alarms &amp; reminders". Some phones (Xiaomi, Huawei, Samsung…) also close background apps to save battery: lift that restriction for Shift &amp; More.</p>
+          </details>
+          <details>
+            <summary>I changed a shift's price and past months changed</summary>
+            <p>That's how it works for now: pay uses each type's current price. If your rate changes mid-year, create a new type with the new price and use it from that date.</p>
+          </details>
+          <details>
+            <summary>How do I move my data to a new phone?</summary>
+            <p>On the old phone, <a href="#copias">save a backup</a> to Drive or send it to yourself. On the new one, install the app, tap Restore backup and pick that file. For Pro, tap Restore purchase.</p>
+          </details>
+          <details>
+            <summary>Can two phones stay in sync?</summary>
+            <p>No. Shift &amp; More works without an account or server, so each phone has its own data. You can move data between them with a backup.</p>
+          </details>
+          <details>
+            <summary>Can I practise without messing up my calendar?</summary>
+            <p>Yes. In the app, tap the <strong>?</strong> button at the top and pick a topic. Whatever you do in the examples is discarded when you leave.</p>
+          </details>
+          <details>
+            <summary>Who can see my data?</summary>
+            <p>Only you. Everything is stored on your phone. Read the <a href="../#privacidad">privacy policy</a>.</p>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer wrap">
+    <a class="brand" href="../"><img src="../../assets/shift-more.png" width="29" height="29" alt="">Shift &amp; More</a>
+    <span>Shift calendar and personal planner</span>
+  </footer>
+  <script src="../../help.js" defer></script>
+</body>
+</html>
