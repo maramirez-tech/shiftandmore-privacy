@@ -52,7 +52,7 @@
           <li><a href="#primeros-pasos">Getting started</a></li>
           <li><a href="#calendario">Getting around</a></li>
           <li><a href="#turnos">Shift types</a></li>
-          <li><a href="#pluses">Bonuses, overtime and on-call</a></li>
+          <li><a href="#pluses">Bonuses, overtime, unsocial hours and on-call</a></li>
           <li><a href="#pintar">Painting your roster</a></li>
           <li><a href="#rotaciones">Rotations</a></li>
           <li><a href="#agenda">Planner, alarms and photos</a></li>
@@ -191,7 +191,7 @@
         </section>
 
         <section id="pluses" class="help-section">
-          <h2>Bonuses, overtime and on-call</h2>
+          <h2>Bonuses, overtime, unsocial hours and on-call</h2>
           <p>Some things are paid on top of your shift: a day as shift lead, travel to another site, on-call duty or a few hours of overtime. Two options in <strong>Mis turnos</strong> (My shifts) cover them when you create or edit a type.</p>
           <h3>Es un plus o complemento (It's a bonus)</h3>
           <p>A bonus is extra money that goes with your shift. It isn't a shift itself: you paint it on top of the day's shift, it adds no hours and doesn't count towards your yearly hours. It only adds to pay.</p>
@@ -226,6 +226,22 @@
               <p class="help-eg"><b>Example:</b> on-call from 20:00 to 8:00 one day and from 15:00 to 22:00 another.</p>
             </article>
           </div>
+          <h3>Tramos con plus por hora (Hourly bands: unsocial hours, night premium)</h3>
+          <p>If you're paid extra for every hour worked inside a time window, you don't need to paint anything: create it once in <strong>Reglas del calendario</strong> (Calendar rules) → <strong>Tramos con plus por hora</strong>. The app checks your shifts and works out how many hours fall inside. It applies to every work shift (not bonuses or days off) and the total shows in Statistics.</p>
+          <div class="help-cases">
+            <article>
+              <h3>Only the hours inside</h3>
+              <p class="help-when">The usual case. Enter a name, from when to when, and the hourly rate.</p>
+              <p class="help-eg"><b>Example:</b> unsocial hours from 22:00 to 6:00 at €3/h. An afternoon from 15:00 to 23:00 has 1 h inside: €3.</p>
+            </article>
+            <article>
+              <h3>Whole shift if it covers at least a %</h3>
+              <p class="help-when">If your agreement pays all of a shift's hours once part of it falls in the window. Enter the percentage.</p>
+              <p class="help-eg"><b>Example:</b> with 50 %, a night from 20:00 to 4:00 has 6 of 8 h inside (75 %): all 8 h are paid, €24.</p>
+            </article>
+          </div>
+          <h3>Changing one day's hours</h3>
+          <p>If one day your shift starts earlier or ends later, don't create a new shift: open the day and tap the clock next to the shift (<strong>Cambiar horas de este día</strong>). That day counts with the new hours: hours, pay, bands and rest. <strong>Horario de siempre</strong> (Usual hours) goes back to the type's hours.</p>
           <p class="help-warn">A bonus doesn't trigger the short-rest warning and doesn't count as a night. Overtime does count as work.</p>
         </section>
 
