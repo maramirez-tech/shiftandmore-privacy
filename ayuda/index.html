@@ -51,6 +51,7 @@
           <li><a href="#primeros-pasos">Primeros pasos</a></li>
           <li><a href="#calendario">Moverte por el calendario</a></li>
           <li><a href="#turnos">Tipos de turno</a></li>
+          <li><a href="#pluses">Pluses, horas extra, penosas y guardias</a></li>
           <li><a href="#pintar">Pintar el cuadrante</a></li>
           <li><a href="#rotaciones">Rotaciones</a></li>
           <li><a href="#agenda">Agenda, alarmas y fotos</a></li>
@@ -156,6 +157,16 @@
               <p class="help-when">Para trabajo que se paga aparte y no cuenta para tu jornada ordinaria, como las guardias médicas o las horas extra. Suma en horas trabajadas y en importes, pero no en el balance.</p>
               <p class="help-eg"><b>Ejemplo:</b> en la plantilla de Medicina, «Guardia de día» y «Guardia de noche» ya vienen con esta opción desactivada.</p>
             </article>
+            <article>
+              <h3>Es un plus o complemento</h3>
+              <p class="help-when">Dinero aparte que va junto a tu turno: encargado, desplazamiento, guardia localizada. No suma horas.</p>
+              <p class="help-eg"><b>Ejemplo:</b> lo tienes explicado en <a href="#pluses">Pluses, horas extra y guardias</a>.</p>
+            </article>
+            <article>
+              <h3>Horario variable</h3>
+              <p class="help-when">Las horas se eligen cada vez que lo pones en un día.</p>
+              <p class="help-eg"><b>Ejemplo:</b> horas extra de 15:00 a 18:00 un día y de 16:00 a 17:00 otro.</p>
+            </article>
           </div>
           <h3>Forma de pago: ¿por turno, por hora o por módulo?</h3>
           <div class="help-cases">
@@ -176,6 +187,61 @@
             </article>
           </div>
           <p class="help-warn">Si cambias un tipo de turno, el cambio se aplica a todos los días que ya lo tienen, también los pasados. Lo mismo pasa con el precio. Si lo borras, se borran también los días que tenían ese turno.</p>
+        </section>
+
+        <section id="pluses" class="help-section">
+          <h2>Pluses, horas extra, penosas y guardias</h2>
+          <p>Hay cosas que cobras aparte de tu turno: un día de encargado, un desplazamiento, una guardia localizada o unas horas extra. Para eso hay dos opciones en <strong>Mis turnos</strong>, al crear o editar un tipo.</p>
+          <h3>Plus o complemento</h3>
+          <p>Un plus es dinero extra que va junto a tu turno. No es un turno en sí: se pinta además del turno del día, no suma horas y no cuenta para tu jornada anual. Solo suma en importes.</p>
+          <div class="help-cases">
+            <article>
+              <h3>Por día</h3>
+              <p class="help-when">Cobras una cantidad fija cada día que lo tienes.</p>
+              <p class="help-eg"><b>Ejemplo:</b> creas «Encargado» como plus, pago por turno, a 15 €. Pintas tu Mañana y encima Encargado: ese día cobras la mañana y 15 € más.</p>
+            </article>
+            <article>
+              <h3>Por hora</h3>
+              <p class="help-when">Cobras cada hora del plus.</p>
+              <p class="help-eg"><b>Ejemplo:</b> «Guardia localizada» como plus, pago por hora, a 4 €, de 15:00 a 22:00: son 7 h, 28 €.</p>
+            </article>
+            <article>
+              <h3>Desplazamiento</h3>
+              <p class="help-when">Un plus por día con lo que te pagan por ir a otro centro.</p>
+              <p class="help-eg"><b>Ejemplo:</b> «Desplazamiento» a 12 €. Lo pintas los días que vas fuera y al final de mes ves cuánto suma.</p>
+            </article>
+          </div>
+          <h3>Horario variable</h3>
+          <p>Actívalo cuando las horas cambian cada vez. Al pintarlo o ponerlo en un día, la app te pregunta de qué hora a qué hora, y esas son las horas que cuentan ese día. Para cambiarlas después, abre el día y toca el reloj junto al turno.</p>
+          <div class="help-cases">
+            <article>
+              <h3>Horas extra</h3>
+              <p class="help-when">Creas «Horas extra» con horario variable y pago por hora. Si se pagan aparte, apaga también «Cuenta para tu jornada anual».</p>
+              <p class="help-eg"><b>Ejemplo:</b> el martes te quedas de 15:00 a 18:00. Pintas Horas extra, eliges 15:00 y 18:00 y suma 3 h a ese precio.</p>
+            </article>
+            <article>
+              <h3>Plus con horario variable</h3>
+              <p class="help-when">Un plus que dura distinto cada vez. Sigue sin sumar horas de trabajo, pero se paga por las horas que elijas.</p>
+              <p class="help-eg"><b>Ejemplo:</b> guardia localizada de 20:00 a 8:00 un día y de 15:00 a 22:00 otro.</p>
+            </article>
+          </div>
+          <h3>Tramos con plus por hora (horas penosas, nocturnidad)</h3>
+          <p>Si te pagan un plus por cada hora que trabajas dentro de una franja, no hace falta pintarlo: créalo una vez en <strong>Reglas del calendario</strong> → <strong>Tramos con plus por hora</strong>. La app mira tus turnos y calcula sola cuántas horas caen dentro. Se aplica a todos los turnos de trabajo (no a pluses ni a libres) y el total sale en Estadísticas.</p>
+          <div class="help-cases">
+            <article>
+              <h3>Solo las horas de dentro</h3>
+              <p class="help-when">Lo normal. Pones el nombre, de qué hora a qué hora y cuánto se paga la hora.</p>
+              <p class="help-eg"><b>Ejemplo:</b> penosas de 22:00 a 6:00 a 3 €/h. Una tarde de 15:00 a 23:00 tiene 1 h dentro: suma 3 €.</p>
+            </article>
+            <article>
+              <h3>Turno entero si cubre al menos un %</h3>
+              <p class="help-when">Si en tu convenio, cuando una parte del turno cae en el tramo, se pagan todas sus horas. Pon el porcentaje.</p>
+              <p class="help-eg"><b>Ejemplo:</b> con 50 %, una noche de 20:00 a 4:00 tiene 6 de 8 h dentro (75 %): se pagan las 8 h como penosas, 24 €.</p>
+            </article>
+          </div>
+          <h3>Cambiar las horas de un día</h3>
+          <p>Si un día tu turno empieza antes o acaba más tarde, no crees un turno nuevo: abre el día y toca el reloj junto al turno (<strong>Cambiar horas de este día</strong>). Ese día cuenta con las horas nuevas: horas, importes, tramos y descansos. Con <strong>Horario de siempre</strong> vuelve a las horas del tipo.</p>
+          <p class="help-warn">Un plus no avisa de descanso corto ni cuenta como noche. Las horas extra sí cuentan como trabajo.</p>
         </section>
 
         <section id="pintar" class="help-section">
