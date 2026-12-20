@@ -252,6 +252,7 @@
             <li>Pick a shift in the row of types (swipe the row if you can't see it).</li>
             <li>Tap the days. Each one takes that shift's colour.</li>
           </ol>
+          <p class="help-warn">Painting Vacation, Personal day or Day off on a day that has a work shift <strong>replaces</strong> the shift, and the other way round. Two work shifts, such as Morning and On-call, can still share a day, and bonuses always add up.</p>
           <div class="help-cases">
             <article>
               <h3>Paint</h3>
@@ -273,7 +274,7 @@
             </article>
           </div>
           <p>If there are fewer than 12 hours of rest between two shifts, the app warns you. For example, an Afternoon ending at 22:00 followed by a Morning at 8:00 leaves only 10 h.</p>
-          <p>To change a single shift without painting, go back to <strong>Ver agenda</strong> (View planner), tap the day and use the shift's pencil.</p>
+          <p>To change a single shift without painting, go back to <strong>Ver agenda</strong> (View planner), tap the day and tap the shift (or <strong>Cambiar turno</strong> (Change shift), under it in Tu día).</p>
         </section>
 
         <section id="rotaciones" class="help-section">
@@ -327,7 +328,8 @@
               <p class="help-eg"><b>Example:</b> in March you move from rotating shifts to fixed mornings. Generate "Weekday mornings" from 1 March with this option on.</p>
             </article>
           </div>
-          <p>If you're already part-way through the cycle on the start date, pick which step you're on (for example, the second night).</p>
+          <p>Pick which step of the cycle you're on (for example, the second night). If the rotation starts before today, the app asks for <strong>today's</strong> step, which is the one you know, and works out the days before.</p>
+          <p class="help-eg"><b>Just installed the app mid-year?</b> On the balance card tap <strong>Rellenar desde enero</strong> (Fill from January): the rotation starts on 1 January and runs until three months after today.</p>
           <p>When you apply it, the app warns you if any day is left with less than 12 h of rest. If you don't like it, tap <strong>Deshacer rotación</strong> (Undo rotation). Then fix single days by painting over them.</p>
         </section>
 
@@ -461,7 +463,7 @@
               <li><b>Enter what a night counts for.</b> In Calendar rules, under "Do your nights count for more hours?", enter <em>12 h 0 min</em>. The app confirms: "A 10 h night counts as 12 h: you're given 2 h".</li>
               <li><b>Add the tier.</b> Tap <em>Añadir tramo</em> (Add tier): "From night number" <em>41</em> and <em>11 h 0 min</em>. From night 41, the gift drops to 1 h.</li>
               <li><b>Set the holiday extra.</b> Under "How the extra is paid" choose <em>Fixed amount per shift</em> and enter <em>20</em>.</li>
-              <li><b>Tick the holidays.</b> Tap <em>Seleccionar festivos</em> (Select holidays) and tick 1 and 6 January, 1 May, 25 December… all at once. Tap <em>Aplicar selección</em> (Apply).</li>
+              <li><b>Tick the holidays.</b> Tap <em>Seleccionar festivos</em> (Select holidays) and tick 1 and 6 January, 1 May, 25 December… all at once. Tap <em>Aplicar selección</em> (Apply). Those days show a star in the month.</li>
             </ol>
             <p><b>What the app does with this:</b></p>
             <div class="help-calc">
@@ -505,7 +507,7 @@
           <p>Open it with <strong>Indicar mi jornada</strong> on the balance card (or <strong>Ajustar jornada</strong> if you already did).</p>
           <dl class="help-terms">
             <dt>Working hours per year</dt>
-            <dd>The total hours you must work in the year, before taking off holidays. Usually in your work calendar, collective agreement or working-hours agreement. If you don't know it, ask HR.</dd>
+            <dd>The total hours you must work in the year, before taking off holidays. Decimals are fine, such as 1642.5. Usually in your work calendar, collective agreement or working-hours agreement. If you don't know it, ask HR.</dd>
             <dt>Hours per vacation day</dt>
             <dd>How many hours each vacation or personal day takes off your total. Usually the length of your normal shift. It's used for both vacation and personal days.</dd>
             <dt>Vacation days per year</dt>
@@ -514,7 +516,7 @@
             <dd>Same as above, for personal days.</dd>
           </dl>
           <p class="help-warn">Your hours only go down for days you have <strong>painted</strong> in the calendar with a Vacation or Personal day shift, not for the number in "days per year". If you have 22 days but haven't painted any yet, your hours don't go down. That's why, if you have days left to place, the card tells you how you'd end the year if you take them on days that are free now.</p>
-          <p class="help-warn">If a day has both a leave day and a work shift, it counts as worked: it doesn't lower your hours or use up allowance. The app warns you when you paint it.</p>
+          <p class="help-warn">Painting a leave day over a work shift replaces the shift. If a day still has both (for example, added with Añadir turno), it counts as worked: it doesn't lower your hours or use up allowance.</p>
 
           <h3>What each number on the card means</h3>
           <dl class="help-terms">
@@ -548,7 +550,7 @@
 
           <h3>Common mistakes</h3>
           <ul>
-            <li><strong>Starting in October without entering earlier months.</strong> The balance will say you're hundreds of hours short. Enter the past months with a <a href="#rotaciones">rotation</a> and fix single days.</li>
+            <li><strong>Starting in October without entering earlier months.</strong> The card will ask for those months before showing the totals. Tap <strong>Rellenar desde enero</strong> (Fill from January) and fix single days, or choose to see the totals anyway if you started the job this year.</li>
             <li><strong>Not marking vacations as leave.</strong> If your "Vacation" type doesn't have "Counts as leave", those days don't reduce your hours.</li>
             <li><strong>Entering a night's hours in "Hours per vacation day".</strong> Use your normal shift length or what your agreement says.</li>
             <li><strong>Leaving on-call duty or overtime counting towards your hours.</strong> Turn off "Counts towards your yearly hours" on that type.</li>
@@ -607,8 +609,9 @@
           <h2>Shift swaps</h2>
           <p class="help-when-block"><b>It's for you if</b> you swap shifts with colleagues and want to know who owes whom without keeping notes on paper.</p>
           <ul>
-            <li>Record a swap from a day (<strong>Registrar cambio</strong> button or the shift's arrows icon) or from <strong>Cambios de turno</strong> (Shift swaps), below the month summary.</li>
+            <li>Record a swap from a day (<strong>Registrar cambio</strong> button) or from <strong>Cambios de turno</strong> (Shift swaps), below the month summary.</li>
             <li>Enter the colleague and an optional note.</li>
+            <li>From the day, pick in <strong>¿Qué te queda ese día en tu calendario?</strong> (What's left on that day?) the shift you end up with, or none, and the app changes it for you.</li>
             <li><strong>Pendientes</strong> (Pending) shows who owes you and whom you owe. The history keeps every swap.</li>
           </ul>
           <div class="help-cases">
@@ -627,7 +630,7 @@
               <p class="help-when">Tick it once the shift has been paid back. It leaves Pending and stays in the history.</p>
             </article>
           </div>
-          <p class="help-warn">Recording a swap doesn't move shifts in the calendar. If your shift changes, paint it too.</p>
+          <p class="help-warn">If you leave «Dejarlo como está» (Leave it as it is), or record the swap from the Shift swaps screen, it only goes in the notebook: your calendar doesn't change.</p>
         </section>
 
         <section id="copias" class="help-section">
@@ -637,12 +640,12 @@
             <article>
               <h3>Backup</h3>
               <p class="help-when">So you don't lose anything, and to move your data to a new phone. It includes calendars, shifts, appointments, photos and rules (not custom alarm sounds or the Pro purchase, which you get back with Restore purchase).</p>
-              <p class="help-eg"><b>Example:</b> once a month, <strong>Mi calendario</strong> → <strong>Guardar copia de seguridad</strong> (Save backup) and store it in Google Drive. On a new phone, install the app, tap <strong>Restaurar copia</strong> (Restore backup) and pick that file.</p>
+              <p class="help-eg"><b>Example:</b> once a month, the <strong>⋮</strong> menu at the top right → <strong>Guardar copia de seguridad</strong> (Save backup) and store it in Google Drive. On a new phone, install the app, tap <strong>Restaurar copia</strong> (Restore backup) and pick that file.</p>
             </article>
             <article>
               <h3>Export (.ics)</h3>
               <p class="help-when">To see your shifts and appointments in another calendar, such as Google Calendar or Outlook, or share them with someone.</p>
-              <p class="help-eg"><b>Example:</b> <strong>Mi calendario</strong> → <strong>Guardar calendario (.ics)</strong> and import it into the Google Calendar you share with your partner.</p>
+              <p class="help-eg"><b>Example:</b> the <strong>⋮</strong> menu (or <strong>Mi calendario</strong>) → <strong>Guardar calendario (.ics)</strong> and import it into the Google Calendar you share with your partner.</p>
             </article>
           </div>
           <p class="help-warn">Restoring a backup replaces all current data and can't be undone. The .ics file isn't a backup: it can't be loaded back into Shift &amp; More and doesn't update when you change your planner.</p>
