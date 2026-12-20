@@ -251,6 +251,7 @@
             <li>Elige un turno en la fila de tipos (desliza la fila si no lo ves).</li>
             <li>Toca los días. Cada día toma el color de ese turno.</li>
           </ol>
+          <p class="help-warn">Si pintas Vacaciones, Asunto propio o Libre en un día que tiene turno de trabajo, <strong>sustituye</strong> al turno, y al revés. Dos turnos de trabajo, como Mañana y Guardia, sí pueden compartir día, y los pluses se suman siempre.</p>
           <div class="help-cases">
             <article>
               <h3>Pintar</h3>
@@ -272,7 +273,7 @@
             </article>
           </div>
           <p>Si entre dos turnos quedan menos de 12 h de descanso, la app te avisa. Por ejemplo, una Tarde que acaba a las 22:00 seguida de una Mañana a las 8:00 deja solo 10 h.</p>
-          <p>Para cambiar un turno concreto sin pintar, vuelve a <strong>Ver agenda</strong>, toca el día y usa el lápiz del turno.</p>
+          <p>Para cambiar un turno concreto sin pintar, vuelve a <strong>Ver agenda</strong>, toca el día y toca el turno (o <strong>Cambiar turno</strong>, debajo de él en Tu día).</p>
         </section>
 
         <section id="rotaciones" class="help-section">
@@ -326,7 +327,8 @@
               <p class="help-eg"><b>Ejemplo:</b> en marzo te pasan de rotatorio a mañanas fijas. Generas «Mañanas de lunes a viernes» desde el 1 de marzo con esta opción activada.</p>
             </article>
           </div>
-          <p>Si el día de inicio ya estás a mitad de ciclo, elige en qué paso estás (por ejemplo, la segunda noche) en «El día … me toca el paso».</p>
+          <p>Elige en qué paso del ciclo estás (por ejemplo, la segunda noche) en «El día … me toca el paso». Si la rotación empieza antes de hoy, la app te pregunta el paso <strong>de hoy</strong>, que es el que sabes, y calcula los días de atrás.</p>
+          <p class="help-eg"><b>¿Acabas de instalar la app a mitad de año?</b> En la tarjeta de balance toca <strong>Rellenar desde enero</strong>: la rotación empieza el 1 de enero y llega hasta tres meses después de hoy.</p>
           <p>Al aplicarla, la app te avisa si algún día queda con menos de 12 h de descanso. Si no te convence, pulsa <strong>Deshacer rotación</strong>. Después corrige los días sueltos pintando encima.</p>
         </section>
 
@@ -460,7 +462,7 @@
               <li><b>Pon cuánto le cuenta una noche.</b> En Reglas del calendario, en «¿Tus noches cuentan más horas?», escribe <em>12 h 0 min</em>. La app le confirma: «Una noche de 10 h te cuenta como 12 h: te regalan 2 h».</li>
               <li><b>Añade el tramo.</b> Toca <em>Añadir tramo</em>: «A partir de la noche número» <em>41</em> y <em>11 h 0 min</em>. Desde la noche 41, el regalo baja a 1 h.</li>
               <li><b>Pon el plus de festivo.</b> En «Cómo se paga el extra» elige <em>Importe fijo por turno</em> y escribe <em>20</em>.</li>
-              <li><b>Marca los festivos.</b> Toca <em>Seleccionar festivos</em> y marca de una vez el 1 y el 6 de enero, el 1 de mayo, el 25 de diciembre… Toca <em>Aplicar selección</em>.</li>
+              <li><b>Marca los festivos.</b> Toca <em>Seleccionar festivos</em> y marca de una vez el 1 y el 6 de enero, el 1 de mayo, el 25 de diciembre… Toca <em>Aplicar selección</em>. Esos días salen con una estrella en el mes.</li>
             </ol>
             <p><b>Qué hace la app con esto:</b></p>
             <div class="help-calc">
@@ -504,7 +506,7 @@
           <p>Se abre con <strong>Indicar mi jornada</strong> en la tarjeta de balance (o <strong>Ajustar jornada</strong> si ya lo hiciste).</p>
           <dl class="help-terms">
             <dt>Horas de jornada al año</dt>
-            <dd>El total de horas que tienes que trabajar en el año, sin descontar vacaciones. Suele aparecer en tu calendario laboral, en tu convenio o en el acuerdo de jornada de tu centro. Si no lo sabes, pregunta en recursos humanos.</dd>
+            <dd>El total de horas que tienes que trabajar en el año, sin descontar vacaciones. Admite decimales, como 1642,5. Suele aparecer en tu calendario laboral, en tu convenio o en el acuerdo de jornada de tu centro. Si no lo sabes, pregunta en recursos humanos.</dd>
             <dt>Horas por día de vacaciones</dt>
             <dd>Cuántas horas te quita de la jornada cada día de vacaciones o de asunto propio. Normalmente lo que dura tu turno normal. Sirve para los dos: vacaciones y asuntos propios.</dd>
             <dt>Días de vacaciones al año</dt>
@@ -513,7 +515,7 @@
             <dd>Igual que el anterior, para asuntos propios o días de libre disposición.</dd>
           </dl>
           <p class="help-warn">La jornada solo baja por los días que <strong>has pintado</strong> en el calendario con un turno de Vacaciones o de Asunto propio, no por los que pones en «Días al año». Si tienes 22 días pero aún no has pintado ninguno, la jornada no baja. Por eso, si te quedan días sin pintar, la tarjeta te dice con cuánto acabarías el año si los coges en días que ahora tienes libres.</p>
-          <p class="help-warn">Si un día tiene a la vez una ausencia y un turno de trabajo, cuenta como trabajado: no baja la jornada ni gasta cupo. La app te avisa al pintarlo.</p>
+          <p class="help-warn">Al pintar una ausencia sobre un día con turno, la ausencia sustituye al turno. Si aun así un día tiene las dos cosas (por ejemplo, añadidas con Añadir turno), cuenta como trabajado: no baja la jornada ni gasta cupo.</p>
 
           <h3>Qué significa cada número de la tarjeta</h3>
           <dl class="help-terms">
@@ -547,7 +549,7 @@
 
           <h3>Errores típicos</h3>
           <ul>
-            <li><strong>Empezar a usar la app en octubre sin meter los meses de antes.</strong> El balance dirá que te faltan cientos de horas. Mete los meses pasados con una <a href="#rotaciones">rotación</a> y corrige los días sueltos.</li>
+            <li><strong>Empezar a usar la app en octubre sin meter los meses de antes.</strong> La tarjeta te pedirá esos meses antes de enseñarte la cuenta. Toca <strong>Rellenar desde enero</strong> y corrige los días sueltos, o <strong>ver el cálculo igualmente</strong> si empezaste a trabajar este año.</li>
             <li><strong>No marcar las vacaciones como ausencia.</strong> Si tu tipo «Vacaciones» no tiene «Cuenta como ausencia», esos días no bajan la jornada.</li>
             <li><strong>Poner en «Horas por día de vacaciones» las horas de una noche.</strong> Pon lo que dura tu turno normal o lo que diga tu convenio.</li>
             <li><strong>Dejar las guardias o las horas extra sumando a la jornada.</strong> Desactiva «Cuenta para tu jornada anual» en ese tipo.</li>
@@ -606,8 +608,9 @@
           <h2>Cambios de turno</h2>
           <p class="help-when-block"><b>Te sirve si</b> cambias turnos con compañeras y compañeros y quieres saber quién debe a quién sin apuntarlo en el móvil o en un papel.</p>
           <ul>
-            <li>Registra un cambio desde el día (botón <strong>Registrar cambio</strong> o el icono de flechas del turno) o desde <strong>Cambios de turno</strong>, debajo del resumen del mes.</li>
+            <li>Registra un cambio desde el día (botón <strong>Registrar cambio</strong>) o desde <strong>Cambios de turno</strong>, debajo del resumen del mes.</li>
             <li>Indica la compañera o compañero y una nota si quieres.</li>
+            <li>Desde el día, elige en <strong>¿Qué te queda ese día en tu calendario?</strong> el turno que te queda (o «Nada, sin turno») y la app lo cambia por ti.</li>
             <li>En <strong>Pendientes</strong> ves quién te debe y a quién debes. El historial guarda todos los cambios.</li>
           </ul>
           <div class="help-cases">
@@ -626,7 +629,7 @@
               <p class="help-when">Márcalo cuando el turno ya se ha devuelto. Desaparece de Pendientes y queda en el historial.</p>
             </article>
           </div>
-          <p class="help-warn">Registrar un cambio no mueve turnos en el calendario. Si tu turno cambia, píntalo también.</p>
+          <p class="help-warn">Si dejas «Dejarlo como está», o registras el cambio desde la pantalla Cambios de turno, solo se apunta en la libreta: tu calendario no cambia.</p>
         </section>
 
         <section id="copias" class="help-section">
@@ -636,12 +639,12 @@
             <article>
               <h3>Copia de seguridad</h3>
               <p class="help-when">Para no perder nada y para pasar tus datos a un móvil nuevo. Incluye calendarios, turnos, citas, fotos y reglas (no los sonidos de alarma propios ni la compra Pro, que se recupera con Restaurar compra).</p>
-              <p class="help-eg"><b>Ejemplo:</b> una vez al mes, <strong>Mi calendario</strong> → <strong>Guardar copia de seguridad</strong> y la guardas en Google Drive. Si cambias de móvil, instalas la app, tocas <strong>Restaurar copia</strong> y eliges ese archivo.</p>
+              <p class="help-eg"><b>Ejemplo:</b> una vez al mes, menú <strong>⋮</strong> de arriba a la derecha → <strong>Guardar copia de seguridad</strong> y la guardas en Google Drive. Si cambias de móvil, instalas la app, tocas <strong>Restaurar copia</strong> y eliges ese archivo.</p>
             </article>
             <article>
               <h3>Exportar (.ics)</h3>
               <p class="help-when">Para ver tus turnos y citas en otro calendario, como Google Calendar u Outlook, o compartirlos con alguien.</p>
-              <p class="help-eg"><b>Ejemplo:</b> <strong>Mi calendario</strong> → <strong>Guardar calendario (.ics)</strong> y lo importas en el Google Calendar que compartes con tu pareja.</p>
+              <p class="help-eg"><b>Ejemplo:</b> menú <strong>⋮</strong> (o <strong>Mi calendario</strong>) → <strong>Guardar calendario (.ics)</strong> y lo importas en el Google Calendar que compartes con tu pareja.</p>
             </article>
           </div>
           <p class="help-warn">Restaurar una copia sustituye todos los datos actuales por los de la copia y no se puede deshacer. El archivo .ics no es una copia de seguridad: no se puede volver a cargar en Shift &amp; More y no se actualiza si cambias la agenda.</p>
